@@ -3,7 +3,7 @@ title: "Laravel RustでHello Worldを表示するまでに詰まった4つのこ
 emoji: "🦀"
 type: "tech"
 topics: ["laravel", "rust", "sqlite", "claudecode"]
-published: false
+published: true
 ---
 
 ## これは何か
@@ -132,7 +132,7 @@ DB_CONNECTION=sqlite
 DATABASE_URL=sqlite://storage/app/database.sqlite?mode=rwc
 ```
 
-`src/config/database.rs`には`postgres`という名前の接続の登録が残ります。クレートのソースを読むかぎり、接続は使うときに名前で作られ、使われるのは`DB_CONNECTION`で指定した接続です。そのため、この登録は書き換えなくても動作に影響しません。
+`src/config/database.rs`には`postgres`という名前の接続の登録が残りますが、書き換える必要はありません。接続は使うときに名前で作られ、使われるのは`DB_CONNECTION`で指定した接続だけです。手元でも、この登録を残したまま`/hello`と`/`の両方が表示されることを確かめました。`/`はセッションの保存にDBを使うので、SQLiteへの接続も動いています。
 
 ## ルートを足す
 
