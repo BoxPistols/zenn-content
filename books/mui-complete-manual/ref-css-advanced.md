@@ -1,9 +1,9 @@
 ---
-title: "カスタマイズ：CSSレイヤー・Shadow DOM・右から左への表示・フォーカスの表示（1/3）"
+title: "カスタマイズ：CSSレイヤー・Shadow DOM・右から左への表示・フォーカスの表示（1/4）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので4章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [CSS Layers](https://mui.com/material-ui/customization/css-layers/)
 - [Shadow DOM](https://mui.com/material-ui/customization/shadow-dom/)
 

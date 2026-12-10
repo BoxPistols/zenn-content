@@ -1,12 +1,11 @@
 ---
-title: "部品：Text Field・Textarea Autosize（12/13）制限（Limitations）"
+title: "部品：Text Field・Textarea Autosize（12/14）制限（Limitations）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので13章に分けています（これは12章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので14章に分けています（これは12章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Text Field](https://mui.com/material-ui/react-text-field/)
 - [Textarea Autosize](https://mui.com/material-ui/react-textarea-autosize/)
-- [FilledInput API](https://mui.com/material-ui/api/filled-input/)
 
 デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
@@ -311,7 +310,7 @@ Textarea Autosizeは、HTMLのネイティブの`<textarea>`の代わりにな�
 デモ「EmptyTextarea」（[公式サイトで動きを見る](https://mui.com/material-ui/react-textarea-autosize/#introduction)）
 
 ```html-embed
-<div class="mui-demo"><div aria-label="empty textarea" style="width: 200px; height: 21px; overflow: hidden; font-family: monospace; font-size: 13.3333px; line-height: normal; letter-spacing: normal; white-space: pre-wrap; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); cursor: text; padding: 2px; border-width: 1px; border-style: solid; border-color: rgb(118, 118, 118); overflow-wrap: break-word;"><span style="opacity: 1;">Empty</span></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+<div class="mui-demo"><div aria-label="empty textarea" style="width: 200px; height: 20px; overflow: hidden; font-family: monospace; font-size: 13.3333px; line-height: normal; letter-spacing: normal; white-space: pre-wrap; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); cursor: text; padding: 2px; border-width: 1px; border-style: solid; border-color: rgb(118, 118, 118); overflow-wrap: break-word;"><span style="opacity: 1;">Empty</span></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 ```tsx
@@ -353,7 +352,7 @@ import TextareaAutosize from '@mui/material/TextareaAutosize';
 デモ「MinHeightTextarea」（[公式サイトで動きを見る](https://mui.com/material-ui/react-textarea-autosize/#minimum-height)）
 
 ```html-embed
-<div class="mui-demo"><div aria-label="minimum height" style="width: 200px; height: 51px; font-family: monospace; font-size: 13.3333px; line-height: normal; letter-spacing: normal; white-space: pre-wrap; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); cursor: text; padding: 2px; border-width: 1px; border-style: solid; border-color: rgb(118, 118, 118); overflow: auto; overflow-wrap: break-word;"><span style="opacity: 1;">Minimum 3 rows</span></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+<div class="mui-demo"><div aria-label="minimum height" style="width: 200px; height: 48px; font-family: monospace; font-size: 13.3333px; line-height: normal; letter-spacing: normal; white-space: pre-wrap; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); cursor: text; padding: 2px; border-width: 1px; border-style: solid; border-color: rgb(118, 118, 118); overflow: auto; overflow-wrap: break-word;"><span style="opacity: 1;">Minimum 3 rows</span></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 ```tsx
@@ -388,6 +387,11 @@ export default function MinHeightTextarea() {
 
 デモ「MaxHeightTextarea」（[公式サイトで動きを見る](https://mui.com/material-ui/react-textarea-autosize/#maximum-height)）
 
+```html-embed
+<div class="mui-demo"><div aria-label="maximum height" style="width: 200px; height: 62px; font-family: monospace; font-size: 13.3333px; line-height: normal; letter-spacing: normal; white-space: pre-wrap; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); cursor: text; padding: 2px; border-width: 1px; border-style: solid; border-color: rgb(118, 118, 118); overflow: auto; overflow-wrap: break-word;">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+          ut labore et dolore magna aliqua.</div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```
+
 ```tsx
 <TextareaAutosize
   maxRows={4}
@@ -417,68 +421,3 @@ export default function MaxHeightTextarea() {
 }
 ```
 :::
-
-# APIリファレンス
-
-## FilledInput API
-
-ReactのFilledInputコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Text Field](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field#%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%83%89%EF%BC%88text-field%EF%BC%89)
-
-### インポート（Import）
-```jsx
-import FilledInput from '@mui/material/FilledInput';
-// or
-import { FilledInput } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-performance#%E3%83%90%E3%83%B3%E3%83%89%E3%83%AB%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%92%E5%B0%8F%E3%81%95%E3%81%8F%E3%81%99%E3%82%8B%EF%BC%88minimizing-bundle-size%EF%BC%89)を読んで、違いを確かめてください。
-
-### Props
-[InputBase](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#inputbase-api)コンポーネントのpropsも使えます。
-
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| autoComplete | string | \- | このpropは、特にモバイル端末で、利用者がフォームを速く入力できるようにします。名前は紛らわしいかもしれませんが、実際は自動入力（autofill）に近いものです。詳しくは[仕様](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)を参照してください。 |
-| autoFocus | bool | \- | trueの場合、最初のマウントのときにinput要素にフォーカスします。 |
-| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
-| color | 'primary'\| 'secondary'\| string | \- | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'primary'）です。 |
-| defaultValue | any | \- | 既定値です。コンポーネントが制御されていないときに使います。 |
-| disabled | bool | \- | trueの場合、コンポーネントは無効になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
-| disableUnderline | bool | false | trueの場合、inputに下線が付きません。 |
-| endAdornment | node | \- | このコンポーネントの末尾に置くInputAdornmentです。 |
-| error | bool | \- | trueの場合、inputはエラーを示します。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
-| fullWidth | bool | false | trueの場合、inputはコンテナの幅いっぱいに広がります。 |
-| hiddenLabel | bool | false | trueの場合、ラベルを隠します。FilledInputの密度を上げるために使います。input要素には必ずaria-labelを付けてください。 |
-| id | string | \- | input要素のidです。 |
-| inputComponent | elementType | 'input' | input要素に使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
-| inputProps | object | {} | input要素に適用される[属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#attributes)です。 |
-| inputRef | ref | \- | input要素にrefを渡します。 |
-| margin | 'dense'\| 'none' | \- | denseの場合、縦のスペーシングを調整します。通常はFormControlからコンテキストで受け取ります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'none'）です。 |
-| maxRows | number\| string | \- | multilineオプションがtrueのときに表示する最大の行数です。 |
-| minRows | number\| string | \- | multilineオプションがtrueのときに表示する最小の行数です。 |
-| multiline | bool | false | trueの場合、[TextareaAutosize](https://mui.com/material-ui/react-textarea-autosize/)要素をレンダーします。 |
-| name | string | \- | input要素のname属性です。 |
-| onChange | func | \- | 値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.ChangeEvent<HTMLTextAreaElement \| HTMLInputElement>) => void。event：コールバックのイベントの発生元です。event.target.value（string）にアクセスすると、新しい値を取り出せます。 |
-| placeholder | string | \- | 利用者が値を入力する前に、inputの中に表示される短いヒントです。 |
-| readOnly | bool | \- | 利用者がフィールドの値を変えられないようにします（フィールドの操作自体は妨げません）。 |
-| required | bool | \- | trueの場合、input要素は必須になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
-| rows | number\| string | \- | multilineオプションがtrueのときに表示する行数です。 |
-| slotProps | { input?: object, root?: object } | {} | スロットのコンポーネントに渡す追加のpropsです。既存のpropsを上書きすることも、新しいpropsを足すこともできます。 |
-| slots | { input?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| startAdornment | node | \- | このコンポーネントの先頭に置くInputAdornmentです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
-| type | string | 'text' | input要素の種類です。[有効なHTML5のinputの種類](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#input%5Ftypes)にしてください。 |
-| value | any | \- | input要素の値です。制御されたコンポーネントでは必須です。 |
-
-`ref`はルート要素に渡されます。
-
-#### 継承（Inheritance）
-上には明記していませんが、FilledInputでも[InputBase](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#inputbase-api)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-api-composition#%E5%B1%95%E9%96%8B%EF%BC%88spread%EF%BC%89)。
-
-#### テーマの既定のprops（Theme default props）
-`MuiFilledInput`を使うと、このコンポーネントの既定のpropsを[テーマで](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E6%97%A2%E5%AE%9A%E3%81%AEprops%EF%BC%88theme-default-props%EF%BC%89)変更できます。

@@ -12,10 +12,10 @@ title: "テーマのキー：palette.primary（1/2）"
 | `palette.primary.light` | `#42a5f5` | `#e3f2fd` | `--mui-palette-primary-light` |
 | `palette.primary.dark` | `#1565c0` | `#42a5f5` | `--mui-palette-primary-dark` |
 | `palette.primary.contrastText` | `#fff` | `rgba(0, 0, 0, 0.87)` | `--mui-palette-primary-contrastText` |
-| `palette.primary.mainChannel` | `25 118 210` | ライトと同じ | `--mui-palette-primary-mainChannel` |
-| `palette.primary.lightChannel` | `66 165 245` | ライトと同じ | `--mui-palette-primary-lightChannel` |
-| `palette.primary.darkChannel` | `21 101 192` | ライトと同じ | `--mui-palette-primary-darkChannel` |
-| `palette.primary.contrastTextChannel` | `255 255 255` | ライトと同じ | `--mui-palette-primary-contrastTextChannel` |
+| `palette.primary.mainChannel` | `25 118 210` | `144 202 249` | `--mui-palette-primary-mainChannel` |
+| `palette.primary.lightChannel` | `66 165 245` | `227 242 253` | `--mui-palette-primary-lightChannel` |
+| `palette.primary.darkChannel` | `21 101 192` | `66 165 245` | `--mui-palette-primary-darkChannel` |
+| `palette.primary.contrastTextChannel` | `255 255 255` | `0 0 0` | `--mui-palette-primary-contrastTextChannel` |
 
 `mainChannel`などの`Channel`で終わる4つのキーは、CSSテーマ変数を有効にしたとき（`cssVariables: true`）だけ作られます。
 

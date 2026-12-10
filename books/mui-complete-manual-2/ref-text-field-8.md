@@ -1,9 +1,9 @@
 ---
-title: "部品：Text Field・Textarea Autosize（8/13）"
+title: "部品：Text Field・Textarea Autosize（8/14）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので13章に分けています（これは8章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので14章に分けています（これは8章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Text Field](https://mui.com/material-ui/react-text-field/)
 
 デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
@@ -166,6 +166,6 @@ export default function StateTextFields() {
 
 ## コンポーネント（Components）
 
-`TextField`は、より小さなコンポーネント（[`FormControl`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#formcontrol-api)、[`Input`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#input-api)、[`FilledInput`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-12#filledinput-api)、[`InputLabel`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#inputlabel-api)、[`OutlinedInput`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#outlinedinput-api)、[`FormHelperText`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#formhelpertext-api)）から組み立てられています。これらを直接使うと、フォームの入力欄を大きくカスタマイズできます。
+`TextField`は、より小さなコンポーネント（[`FormControl`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#formcontrol-api)、[`Input`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#input-api)、[`FilledInput`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#filledinput-api)、[`InputLabel`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#inputlabel-api)、[`OutlinedInput`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#outlinedinput-api)、[`FormHelperText`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#formhelpertext-api)）から組み立てられています。これらを直接使うと、フォームの入力欄を大きくカスタマイズできます。
 
 `TextField`コンポーネントに、HTMLのinput要素のいくつかのネイティブの属性が無いことに気づいたかもしれません。これは意図したものです。このコンポーネントは、よく使われる属性を扱います。それ以外は、次のデモのように、中にあるコンポーネントを利用者が使います。それでも、決まりきった記述を避けたいときは、`slotProps.htmlInput`（と`slotProps.input`、`slotProps.inputLabel`）を使えます。

@@ -36,7 +36,7 @@ Material UIのコンポーネントに密度を当てる方法です。
 
 - [Button](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-12#button-api)
 - [Fab](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-12#fab-api)
-- [FilledInput](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-12#filledinput-api)
+- [FilledInput](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#filledinput-api)
 - [FormControl](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#formcontrol-api)
 - [FormHelperText](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-13#formhelpertext-api)
 - [IconButton](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-12#iconbutton-api)

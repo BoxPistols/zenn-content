@@ -9,6 +9,70 @@ title: "カスタマイズ：CSSテーマ変数（2/3）"
 デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
+デモ「NativeCssColors」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/native-color/#usage)）
+
+```html-embed
+<div class="mui-demo"><div class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-1bxccuq" style="--Paper-shadow: var(--nativeColor-shadows-1); --Paper-overlay: var(--nativeColor-overlays-1);"><div class="MuiCardContent-root css-15q2cw4"><div class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation0 MuiAlert-root MuiAlert-colorInfo MuiAlert-standard css-mjxc6r" role="alert" style="--Paper-shadow: var(--nativeColor-shadows-0); --Paper-overlay: var(--nativeColor-overlays-0);"><div class="MuiAlert-icon css-131is6g"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit css-v0hoi2" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="MuiAlert-message css-127h8j3">This theme uses the <code>oklch</code> color space.</div></div></div><div class="MuiCardActions-root MuiCardActions-spacing css-1il7awz"><span class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary css-t70pan" role="button" style="text-align: center;">Submit</span><span class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-sizeMedium MuiButton-colorPrimary css-dhyfdw" role="button" style="text-align: center;">Cancel</span></div></div></div><style>:root{--nativeColor-shape-borderRadius:4px;--nativeColor-shadows-0:none;--nativeColor-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);--nativeColor-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--nativeColor-shadows-4:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);--nativeColor-shadows-6:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12);--nativeColor-shadows-8:0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)}:root, [data-mui-color-scheme="light"]{--nativeColor-palette-primary-main:#1976d2;--nativeColor-palette-primary-dark:#1565c0;--nativeColor-palette-primary-contrastText:oklch(from #1976d2 var(--__l) 0 h / var(--__a));--nativeColor-palette-info-main:#0288d1;--nativeColor-palette-info-light:#03a9f4;--nativeColor-palette-text-primary:rgba(0, 0, 0, 0.87);--nativeColor-palette-background-paper:#fff;--nativeColor-palette-action-hoverOpacity:0.04;--nativeColor-palette-action-disabled:rgba(0, 0, 0, 0.26);--nativeColor-palette-action-disabledBackground:rgba(0, 0, 0, 0.12);--nativeColor-palette-Alert-infoColor:color-mix(in oklch, var(--nativeColor-palette-info-light), #000 60%);--nativeColor-palette-Alert-infoStandardBg:color-mix(in oklch, var(--nativeColor-palette-info-light), #fff 90%);--nativeColor-palette-Alert-infoIconColor:var(--nativeColor-palette-info-main, #0288d1);color-scheme:light}[data-mui-color-scheme="dark"]{--nativeColor-palette-primary-main:#90caf9;--nativeColor-palette-primary-dark:#42a5f5;--nativeColor-palette-primary-contrastText:oklch(from #90caf9 var(--__l) 0 h / var(--__a));--nativeColor-palette-info-main:#29b6f6;--nativeColor-palette-info-light:#4fc3f7;--nativeColor-palette-text-primary:#fff;--nativeColor-palette-background-paper:#121212;--nativeColor-palette-action-hoverOpacity:0.08;--nativeColor-palette-action-disabled:rgba(255, 255, 255, 0.3);--nativeColor-palette-action-disabledBackground:rgba(255, 255, 255, 0.12);--nativeColor-palette-Alert-infoColor:color-mix(in oklch, var(--nativeColor-palette-info-light), #fff 60%);--nativeColor-palette-Alert-infoStandardBg:color-mix(in oklch, var(--nativeColor-palette-info-light), #000 90%);--nativeColor-palette-Alert-infoIconColor:var(--nativeColor-palette-info-main, #29b6f6);--nativeColor-overlays-0:none;--nativeColor-overlays-1:linear-gradient(rgba(255 255 255 / 0.051), rgba(255 255 255 / 0.051));color-scheme:dark}:root{--__l-threshold:0.7;--__l:clamp(0, (l / var(--__l-threshold) - 1) * -infinity, 1);--__a:clamp(0.87, (l / var(--__l-threshold) - 1) * -infinity, 1)}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-t70pan{--variant-outlinedColor:var(--nativeColor-palette-primary-main);--variant-outlinedBorder:oklch(from var(--nativeColor-palette-primary-main) l c h / 0.5);--variant-containedColor:var(--nativeColor-palette-primary-contrastText);--variant-containedBg:var(--nativeColor-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--nativeColor-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--nativeColor-shadows-2)}.css-dhyfdw{--variant-outlinedColor:var(--nativeColor-palette-primary-main);--variant-outlinedBorder:oklch(from var(--nativeColor-palette-primary-main) l c h / 0.5);--variant-containedColor:var(--nativeColor-palette-primary-contrastText);--variant-containedBg:var(--nativeColor-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border-radius:var(--nativeColor-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1bxccuq{background-color:var(--nativeColor-palette-background-paper);color:var(--nativeColor-palette-text-primary);transition:box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;border-radius:var(--nativeColor-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);overflow:hidden}.css-15q2cw4{padding:16px}.css-15q2cw4:last-child{padding-bottom:24px}.css-mjxc6r{background-color:var(--nativeColor-palette-background-paper);color:var(--nativeColor-palette-text-primary);transition:box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;border-radius:var(--nativeColor-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px;color:var(--nativeColor-palette-Alert-infoColor);background-color:var(--nativeColor-palette-Alert-infoStandardBg)}.css-mjxc6r .MuiAlert-icon{color:var(--nativeColor-palette-Alert-infoIconColor)}.css-131is6g{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.css-v0hoi2{user-select:none;width:1em;height:1em;display:inline-block;flex-shrink:0;transition:fill 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:inherit}.css-127h8j3{padding:8px 0;min-width:0;overflow:auto}.css-1il7awz{display:flex;align-items:center;padding:8px;justify-content:flex-end}.css-1il7awz>:not(style)~:not(style){margin-left:8px}.css-t70pan.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-t70pan{color-adjust:exact}}.css-t70pan:hover{text-decoration:none}.css-t70pan.Mui-disabled{color:var(--nativeColor-palette-action-disabled)}.css-t70pan:hover{box-shadow:var(--nativeColor-shadows-4)}@media (hover: none){.css-t70pan:hover{box-shadow:var(--nativeColor-shadows-2)}}.css-t70pan:active{box-shadow:var(--nativeColor-shadows-8)}.css-t70pan.Mui-focusVisible{box-shadow:var(--nativeColor-shadows-6)}.css-t70pan.Mui-disabled{color:var(--nativeColor-palette-action-disabled);box-shadow:var(--nativeColor-shadows-0);background-color:var(--nativeColor-palette-action-disabledBackground)}@media (hover: hover){.css-t70pan:hover{--variant-containedBg:var(--nativeColor-palette-primary-dark);--variant-textBg:oklch(from var(--nativeColor-palette-primary-main) l c h / calc(var(--nativeColor-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--nativeColor-palette-primary-main);--variant-outlinedBg:oklch(from var(--nativeColor-palette-primary-main) l c h / calc(var(--nativeColor-palette-action-hoverOpacity)))}}.css-dhyfdw.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-dhyfdw{color-adjust:exact}}.css-dhyfdw:hover{text-decoration:none}.css-dhyfdw.Mui-disabled{color:var(--nativeColor-palette-action-disabled)}.css-dhyfdw.Mui-disabled{border:1px solid var(--nativeColor-palette-action-disabledBackground)}@media (hover: hover){.css-dhyfdw:hover{--variant-containedBg:var(--nativeColor-palette-primary-dark);--variant-textBg:oklch(from var(--nativeColor-palette-primary-main) l c h / calc(var(--nativeColor-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--nativeColor-palette-primary-main);--variant-outlinedBg:oklch(from var(--nativeColor-palette-primary-main) l c h / calc(var(--nativeColor-palette-action-hoverOpacity)))}}</style>
+```
+
+```tsx:NativeCssColors.tsx
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import CardActions from '@mui/material/CardActions';
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+
+const theme = createTheme({
+  cssVariables: {
+    nativeColor: true,
+    cssVarPrefix: 'nativeColor', // This is for the demo only, you don't need to set this to use the feature
+    colorSchemeSelector: 'data-mui-color-scheme',
+  },
+  colorSchemes: {
+    light: true,
+    dark: true,
+  },
+});
+
+export default function NativeCssColors() {
+  return (
+    <ThemeProvider theme={theme}>
+      <Card>
+        <CardContent>
+          <Alert severity="info">
+            This theme uses the <code>oklch</code> color space.
+          </Alert>
+        </CardContent>
+        <CardActions sx={{ justifyContent: 'flex-end' }}>
+          <Button variant="contained" color="primary">
+            Submit
+          </Button>
+          <Button variant="outlined" color="primary">
+            Cancel
+          </Button>
+        </CardActions>
+      </Card>
+    </ThemeProvider>
+  );
+}
+```
+
+## 新しい色空間（Modern color spaces）
+
+テーマのパレットは、`oklch`、`oklab`、`display-p3`を含む、すべての新しい色空間に対応しています。
+
+```js
+const theme = createTheme({
+  cssVariables: { nativeColor: true },
+  palette: {
+    primary: {
+      main: 'color(display-p3 0.5 0.8 0.2)',
+    },
+  },
+});
+```
+
 デモ「ModernColorSpaces」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/native-color/#modern-color-spaces)）
 
 ```html-embed
@@ -173,155 +237,3 @@ export default function AliasColorVariables() {
 テーマのオブジェクトには、`alpha()`、`lighten()`、`darken()`という色のユーティリティがあります。
 
 ネイティブの色を有効にすると、これらの関数は、JavaScriptで色を操作する代わりに、CSSの`color-mix()`と相対カラー構文を使います。
-
-デモ「ThemeColorFunctions」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/native-color/#theme-color-functions)）
-
-```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-je9he8"><div class="MuiBox-root css-1pq7iod"><span class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary css-1v42smq" role="button" style="text-align: center;">#2196f3</span><span class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-sizeMedium MuiButton-colorPrimary css-3rnsvn" role="button" style="text-align: center;">#9c27b0</span><span class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-sizeMedium MuiButton-colorPrimary css-169lprq" role="button" style="text-align: center;">#f44336</span><span class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-sizeMedium MuiButton-colorPrimary css-1k8hfkd" role="button" style="text-align: center;">#6d4c41</span><span class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-sizeMedium MuiButton-colorPrimary css-1gp2p1n" role="button" style="text-align: center;">#43a047</span><span class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-sizeMedium MuiButton-colorPrimary css-1mf1qxw" role="button" style="text-align: center;">#ff9800</span></div><div class="MuiBox-root css-e5ut9o"><div><h6 class="MuiTypography-root MuiTypography-subtitle2 MuiTypography-gutterBottom css-1pkrcsi">theme.alpha(color, 0.5)</h6><div class="MuiBox-root css-t6pj9s"><div class="MuiBox-root css-kyrt7"></div><span class="MuiTypography-root MuiTypography-caption css-1jcjmfv">oklch(from #2196f3 l c h / 0.5)</span></div></div><div><h6 class="MuiTypography-root MuiTypography-subtitle2 MuiTypography-gutterBottom css-1pkrcsi">theme.lighten(color, 0.5)</h6><div class="MuiBox-root css-t6pj9s"><div class="MuiBox-root css-1bptczz"></div><span class="MuiTypography-root MuiTypography-caption css-1jcjmfv">color-mix(in oklch, #2196f3, #fff 50%)</span></div></div><div><h6 class="MuiTypography-root MuiTypography-subtitle2 MuiTypography-gutterBottom css-1pkrcsi">theme.darken(color, 0.5)</h6><div class="MuiBox-root css-t6pj9s"><div class="MuiBox-root css-14tuisl"></div><span class="MuiTypography-root MuiTypography-caption css-1jcjmfv">color-mix(in oklch, #2196f3, #000 50%)</span></div></div></div></div></div><style>:root{--demo-spacing:8px;--demo-shape-borderRadius:4px;--demo-shadows-0:none;--demo-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--demo-shadows-4:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);--demo-shadows-6:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12);--demo-shadows-8:0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)}:root, [data-light]{--demo-palette-primary-main:#1976d2;--demo-palette-primary-dark:#1565c0;--demo-palette-text-secondary:rgba(0, 0, 0, 0.6);--demo-palette-divider:rgba(0, 0, 0, 0.12);--demo-palette-action-hoverOpacity:0.04;--demo-palette-action-disabled:rgba(0, 0, 0, 0.26);--demo-palette-action-disabledBackground:rgba(0, 0, 0, 0.12);color-scheme:light}[data-dark]{--demo-palette-primary-main:#90caf9;--demo-palette-primary-dark:#42a5f5;--demo-palette-text-secondary:rgba(255, 255, 255, 0.7);--demo-palette-divider:rgba(255, 255, 255, 0.12);--demo-palette-action-hoverOpacity:0.08;--demo-palette-action-disabled:rgba(255, 255, 255, 0.3);--demo-palette-action-disabledBackground:rgba(255, 255, 255, 0.12);color-scheme:dark}:root{--__l-threshold:0.7;--__l:clamp(0, (l / var(--__l-threshold) - 1) * -infinity, 1);--__a:clamp(0.87, (l / var(--__l-threshold) - 1) * -infinity, 1)}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-1v42smq{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;border:0px transparent;border-radius:var(--demo-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);box-shadow:var(--demo-shadows-2);width:56px;height:56px;min-width:56px;padding:0px;font-size:0.625rem;font-family:monospace;background-color:rgb(33,150,243);color:oklch(from #2196f3 var(--__l) 0 h / var(--__a))}.css-3rnsvn{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;border-radius:var(--demo-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);border:1px solid rgb(156,39,176);width:56px;height:56px;min-width:56px;padding:0px;font-size:0.625rem;font-family:monospace;background-color:transparent;color:rgb(156,39,176)}.css-169lprq{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;border-radius:var(--demo-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);border:1px solid rgb(244,67,54);width:56px;height:56px;min-width:56px;padding:0px;font-size:0.625rem;font-family:monospace;background-color:transparent;color:rgb(244,67,54)}.css-1k8hfkd{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;border-radius:var(--demo-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);border:1px solid rgb(109,76,65);width:56px;height:56px;min-width:56px;padding:0px;font-size:0.625rem;font-family:monospace;background-color:transparent;color:rgb(109,76,65)}.css-1gp2p1n{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;border-radius:var(--demo-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);border:1px solid rgb(67,160,71);width:56px;height:56px;min-width:56px;padding:0px;font-size:0.625rem;font-family:monospace;background-color:transparent;color:rgb(67,160,71)}.css-1mf1qxw{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;border-radius:var(--demo-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);border:1px solid rgb(255,152,0);width:56px;height:56px;min-width:56px;padding:0px;font-size:0.625rem;font-family:monospace;background-color:transparent;color:rgb(255,152,0)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-je9he8{padding:calc(2 * var(--demo-spacing))}.css-1pq7iod{display:flex;gap:var(--demo-spacing);margin-bottom:calc(3 * var(--demo-spacing));flex-wrap:wrap}.css-1v42smq.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-1v42smq{color-adjust:exact}}.css-1v42smq:hover{text-decoration:none}.css-1v42smq.Mui-disabled{color:var(--demo-palette-action-disabled)}.css-1v42smq:hover{box-shadow:var(--demo-shadows-4)}@media (hover: none){.css-1v42smq:hover{box-shadow:var(--demo-shadows-2)}}.css-1v42smq:active{box-shadow:var(--demo-shadows-8)}.css-1v42smq.Mui-focusVisible{box-shadow:var(--demo-shadows-6)}.css-1v42smq.Mui-disabled{color:var(--demo-palette-action-disabled);box-shadow:var(--demo-shadows-0);background-color:var(--demo-palette-action-disabledBackground)}@media (hover: hover){.css-1v42smq:hover{--variant-containedBg:var(--demo-palette-primary-dark);--variant-textBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--demo-palette-primary-main);--variant-outlinedBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)))}}.css-3rnsvn.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-3rnsvn{color-adjust:exact}}.css-3rnsvn:hover{text-decoration:none}.css-3rnsvn.Mui-disabled{color:var(--demo-palette-action-disabled)}.css-3rnsvn.Mui-disabled{border:1px solid var(--demo-palette-action-disabledBackground)}@media (hover: hover){.css-3rnsvn:hover{--variant-containedBg:var(--demo-palette-primary-dark);--variant-textBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--demo-palette-primary-main);--variant-outlinedBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)))}}.css-169lprq.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-169lprq{color-adjust:exact}}.css-169lprq:hover{text-decoration:none}.css-169lprq.Mui-disabled{color:var(--demo-palette-action-disabled)}.css-169lprq.Mui-disabled{border:1px solid var(--demo-palette-action-disabledBackground)}@media (hover: hover){.css-169lprq:hover{--variant-containedBg:var(--demo-palette-primary-dark);--variant-textBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--demo-palette-primary-main);--variant-outlinedBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)))}}.css-1k8hfkd.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-1k8hfkd{color-adjust:exact}}.css-1k8hfkd:hover{text-decoration:none}.css-1k8hfkd.Mui-disabled{color:var(--demo-palette-action-disabled)}.css-1k8hfkd.Mui-disabled{border:1px solid var(--demo-palette-action-disabledBackground)}@media (hover: hover){.css-1k8hfkd:hover{--variant-containedBg:var(--demo-palette-primary-dark);--variant-textBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--demo-palette-primary-main);--variant-outlinedBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)))}}.css-1gp2p1n.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-1gp2p1n{color-adjust:exact}}.css-1gp2p1n:hover{text-decoration:none}.css-1gp2p1n.Mui-disabled{color:var(--demo-palette-action-disabled)}.css-1gp2p1n.Mui-disabled{border:1px solid var(--demo-palette-action-disabledBackground)}@media (hover: hover){.css-1gp2p1n:hover{--variant-containedBg:var(--demo-palette-primary-dark);--variant-textBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--demo-palette-primary-main);--variant-outlinedBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)))}}.css-1mf1qxw.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-1mf1qxw{color-adjust:exact}}.css-1mf1qxw:hover{text-decoration:none}.css-1mf1qxw.Mui-disabled{color:var(--demo-palette-action-disabled)}.css-1mf1qxw.Mui-disabled{border:1px solid var(--demo-palette-action-disabledBackground)}@media (hover: hover){.css-1mf1qxw:hover{--variant-containedBg:var(--demo-palette-primary-dark);--variant-textBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--demo-palette-primary-main);--variant-outlinedBg:oklch(from var(--demo-palette-primary-main) l c h / calc(var(--demo-palette-action-hoverOpacity)))}}.css-e5ut9o{display:grid;gap:calc(2 * var(--demo-spacing));grid-template-columns:repeat(auto-fit, minmax(280px, 1fr))}.css-1pkrcsi{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em;margin-bottom:0.35em;font-weight:500}.css-t6pj9s{display:flex;align-items:center;gap:calc(2 * var(--demo-spacing))}.css-kyrt7{width:48px;height:48px;background-color:oklch(from #2196f3 l c h / 0.5);border-radius:var(--demo-shape-borderRadius);border:1px solid;border-color:var(--demo-palette-divider)}.css-1jcjmfv{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;color:var(--demo-palette-text-secondary);font-family:monospace;word-break:break-all}.css-1bptczz{width:48px;height:48px;background-color:color-mix(in oklch, #2196f3, #fff 50%);border-radius:var(--demo-shape-borderRadius);border:1px solid;border-color:var(--demo-palette-divider)}.css-14tuisl{width:48px;height:48px;background-color:color-mix(in oklch, #2196f3, #000 50%);border-radius:var(--demo-shape-borderRadius);border:1px solid;border-color:var(--demo-palette-divider)}</style>
-```
-
-:::details ThemeColorFunctions.tsx（コード、137行）
-```tsx:ThemeColorFunctions.tsx
-import * as React from 'react';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { blue, purple, red, green, orange, brown } from '@mui/material/colors';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-
-const theme = createTheme({
-  cssVariables: {
-    nativeColor: true,
-    // This is for the demo only, you don't need to set this to use the feature
-    cssVarPrefix: 'demo',
-    colorSchemeSelector: 'data',
-  },
-  colorSchemes: {
-    light: true,
-    dark: true,
-  },
-});
-
-const colorSwatches = [
-  { color: blue[500] },
-  { color: purple[500] },
-  { color: red[500] },
-  { color: brown[600] },
-  { color: green[600] },
-  { color: orange[500] },
-];
-
-function ColorDisplay({ color }: { color: string }) {
-  return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-      <Box
-        sx={{
-          width: 48,
-          height: 48,
-          bgcolor: color,
-          borderRadius: 1,
-          border: '1px solid',
-          borderColor: 'divider',
-        }}
-      />
-      <Typography
-        variant="caption"
-        sx={{
-          color: 'text.secondary',
-          fontFamily: 'monospace',
-          wordBreak: 'break-all',
-        }}
-      >
-        {color}
-      </Typography>
-    </Box>
-  );
-}
-
-export default function ThemeColorFunctions() {
-  const [selectedColor, setSelectedColor] = React.useState(colorSwatches[0]);
-
-  const colorValues = {
-    alpha: theme.alpha(selectedColor.color, 0.5),
-    lighten: theme.lighten(selectedColor.color, 0.5),
-    darken: theme.darken(selectedColor.color, 0.5),
-  };
-
-  return (
-    <ThemeProvider theme={theme}>
-      <Box sx={{ p: 2 }}>
-        <Box sx={{ display: 'flex', gap: 1, mb: 3, flexWrap: 'wrap' }}>
-          {colorSwatches.map((swatch) => {
-            const isSelected = selectedColor.color === swatch.color;
-            return (
-              <Button
-                key={swatch.color}
-                variant={isSelected ? 'contained' : 'outlined'}
-                onClick={() => setSelectedColor(swatch)}
-                sx={(t) => ({
-                  width: 56,
-                  height: 56,
-                  minWidth: 56,
-                  p: 0,
-                  fontSize: '0.625rem',
-                  fontFamily: 'monospace',
-                  borderColor: isSelected ? 'transparent' : swatch.color,
-                  bgcolor: isSelected ? swatch.color : 'transparent',
-                  color: isSelected
-                    ? t.palette.getContrastText(swatch.color)
-                    : swatch.color,
-                })}
-              >
-                {swatch.color}
-              </Button>
-            );
-          })}
-        </Box>
-        <Box
-          sx={{
-            display: 'grid',
-            gap: 2,
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          }}
-        >
-          <div>
-            <Typography
-              variant="subtitle2"
-              gutterBottom
-              sx={{ fontWeight: 'medium' }}
-            >
-              theme.alpha(color, 0.5)
-            </Typography>
-            <ColorDisplay color={colorValues.alpha} />
-          </div>
-          <div>
-            <Typography
-              variant="subtitle2"
-              gutterBottom
-              sx={{ fontWeight: 'medium' }}
-            >
-              theme.lighten(color, 0.5)
-            </Typography>
-            <ColorDisplay color={colorValues.lighten} />
-          </div>
-          <div>
-            <Typography
-              variant="subtitle2"
-              gutterBottom
-              sx={{ fontWeight: 'medium' }}
-            >
-              theme.darken(color, 0.5)
-            </Typography>
-            <ColorDisplay color={colorValues.darken} />
-          </div>
-        </Box>
-      </Box>
-    </ThemeProvider>
-  );
-}
-```
-:::
-
-:::message
-テーマの色の関数には後方互換性があります。ネイティブの色を有効にしていない場合は、JavaScriptで色を操作する方法に戻ります。
-:::

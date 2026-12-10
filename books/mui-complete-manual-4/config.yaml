@@ -8,6 +8,46 @@ chapters:
   - license
   - key-palette-primary
   - key-palette-primary-2
+  - key-palette-secondary
+  - key-palette-error
+  - key-palette-error-2
+  - key-palette-warning
+  - key-palette-info
+  - key-palette-success
+  - key-palette-text
+  - key-palette-background
+  - key-palette-action
+  - key-palette-action-2
+  - key-palette-common-grey
+  - key-palette-common-grey-2
+  - key-palette-common-grey-3
+  - key-palette-options
+  - key-palette-tokens-1
+  - key-palette-tokens-1-2
+  - key-palette-tokens-2
+  - key-palette-tokens-2-2
+  - key-color-schemes
+  - key-css-variables
+  - key-typography-base
+  - key-typography-base-2
+  - key-typography-base-3
+  - key-typography-headings
+  - key-typography-body
+  - key-typography-labels
+  - key-typography-labels-2
+  - key-spacing
+  - key-shape
+  - key-shadows
+  - key-breakpoints
+  - key-z-index
+  - key-transitions
+  - key-mixins-direction
+  - key-functions
+  - key-sx-overview
+  - key-sx-spacing
+  - key-sx-color-border
+  - key-sx-sizing-display
+  - key-sx-typography
   - choosing
   - one-off-sx
   - loop-sx-to-styled
