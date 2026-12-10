@@ -123,7 +123,7 @@ Fable 5の優位は2層に分けて考えられます。
 
 ゲート判定を行数基準ではなく自問形式にしているのには理由があって、着手前の時点でモデルは変更行数を知りようがないからです。最初は行数で書いていて、動かないことに後で気づきました(後述)。
 
-:::details運用ルールの全文(CLAUDE.snippet.md)
+:::details 運用ルールの全文(CLAUDE.snippet.md)
 ```md
 # fable-emu v2: Opus 4.8 運用ルール
 
@@ -279,7 +279,7 @@ model: inherit
 
 checkpointの起動は「サブタスク完了ごとに軽量版、コンパクション前にフル版」。時間ベース(30分ごと等)にしないのは、モデルが壁時計を持たないからです。
 
-:::details残りのファイル全文(planner / scout / judge / コマンド4つ / メモリ規則)
+:::details 残りのファイル全文(planner / scout / judge / コマンド4つ / メモリ規則)
 ````md:~/.claude/agents/planner.md
 ---
 name: planner

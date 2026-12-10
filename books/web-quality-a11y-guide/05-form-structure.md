@@ -105,7 +105,7 @@ SRは `fieldset` 内の各入力にフォーカスした際に `legend` を文�
 </fieldset>
 ```
 
-:::details理解度チェック: ラジオボタン群のグループ化
+:::details 理解度チェック: ラジオボタン群のグループ化
 **問題**: ラジオボタン群をグループ化する最も適切なHTMLはどれか。
 
 A. div + h3　B. fieldset + legend　C. section + aria-label　D. ul + li
@@ -320,7 +320,7 @@ function FormWithErrorSummary() {
 - `tabIndex={-1}` + `focus()` でプログラム的にフォーカスを移動する
 - 各エラーからフィールドへのアンカーリンクで該当箇所にジャンプできるようにする
 
-:::details理解度チェック: role="alert" の効果
+:::details 理解度チェック: role="alert" の効果
 **問題**: エラーメッセージに `role="alert"` を付ける効果はどれか。
 
 A. 赤色で表示　B. アニメーション付き表示　C. SRが即座に読み上げ　D. コンソールにログ出力
@@ -690,7 +690,7 @@ const { register, handleSubmit, formState: { errors } } = useForm<FormValues>();
 
 `register()` が `ref` + `onChange` + `onBlur` を自動設定し、ボイラープレートを大幅に削減する。
 
-:::details理解度チェック: React Hook Formが非制御ベースの理由
+:::details 理解度チェック: React Hook Formが非制御ベースの理由
 **問題**: 主な理由はどれか。
 
 A. コード記述量の削減　B. 入力ごとの再レンダリング回避　C. TS互換性　D. ネイティブバリデーション活用

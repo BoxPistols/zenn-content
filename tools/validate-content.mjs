@@ -142,6 +142,10 @@ function validateBody(file, text) {
   if (/zenn\.dev\/and_and\//.test(proseText)) {
     err(file, "旧ユーザー名の Zenn URL が残っています (zenn.dev/ait/ に統一)");
   }
+  // :::detailsと題の間に空白が無いと、Zennは折りたたみにせず記法を文字のまま出す。空白を詰める整形で消えやすい
+  for (const l of prose) {
+    if (/^:::(details|message)\S/.test(l)) err(file, `:::の記法の後ろに空白がありません: ${l.slice(0, 40)}`);
+  }
 }
 
 // --- 記事 ---

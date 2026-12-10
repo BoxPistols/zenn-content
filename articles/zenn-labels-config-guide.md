@@ -169,7 +169,7 @@ EOF
 source ~/.zshrc
 ```
 
-:::detailsシェル関数を使わない場合
+:::details シェル関数を使わない場合
 以下のようにコマンド置換で直接実行することもできます。
 ```bash
 REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)

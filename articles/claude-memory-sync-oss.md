@@ -336,7 +336,7 @@ LLM記憶の有力OSSとして [mem0](https://github.com/mem0ai/mem0) と [Letta
 | ライセンス | MIT | Apache 2.0 |
 | Claude Code固有機能との統合 | 公式hook + CLAUDE.mdに乗る | アプリ側で独自実装必要 |
 
-差別化は**「Claude Code専用に最適化され、既存ワークフロー (CLAUDE.md + git) にそのまま乗る」**こと。Claudeのcontext windowが1Mトークン級まで拡張できる現状では、数KB程度の全文注入は実務上問題にならず、検索レイヤ不在というシンプルさが逆に強みになります (1Mはtier / beta扱いの条件付き機能なので、運用環境で利用できるかは別途確認してください)。
+差別化は「**Claude Code専用に最適化され、既存ワークフロー (CLAUDE.md + git) にそのまま乗る**」こと。Claudeのcontext windowが1Mトークン級まで拡張できる現状では、数KB程度の全文注入は実務上問題にならず、検索レイヤ不在というシンプルさが逆に強みになります (1Mはtier / beta扱いの条件付き機能なので、運用環境で利用できるかは別途確認してください)。
 
 逆に言えば、以下のいずれかが当てはまるなら本ツールではなくmem0 / Lettaを選ぶのが適切です。
 

@@ -723,7 +723,7 @@ function StatusBadge({ status }: { status: 'active' | 'inactive' | 'pending' }) 
 
 ## 理解度チェック
 
-:::detailsクイズ: aria-labelとaria-labelledbyの使い分けとして正しいものはどれか
+:::details クイズ: aria-labelとaria-labelledbyの使い分けとして正しいものはどれか
 **選択肢:**
 1. aria-labelは見出し要素にのみ使い、aria-labelledbyはすべての要素に使える
 2. aria-labelledbyは画面上に既にテキストがある場合にその要素を参照し、aria-labelは画面上にテキストがない場合に直接名前を指定する
@@ -735,7 +735,7 @@ function StatusBadge({ status }: { status: 'active' | 'inactive' | 'pending' }) 
 aria-labelledbyは画面上に表示されている別の要素のテキストを参照して名前を付ける。aria-labelは画面上にテキストが存在しない場合（アイコンボタンなど）に直接文字列で名前を指定する。画面上にテキストがある場合はaria-labelledbyを優先して使うことで、画面表示と支援技術への情報が一致する。
 :::
 
-:::detailsクイズ: tabindex属性に正の値（tabindex="5" など）を設定することが推奨されない理由はどれか
+:::details クイズ: tabindex属性に正の値（tabindex="5" など）を設定することが推奨されない理由はどれか
 **選択肢:**
 1. ブラウザのパフォーマンスが低下するから
 2. HTMLの仕様で正の値は非推奨と定められているから
@@ -747,7 +747,7 @@ aria-labelledbyは画面上に表示されている別の要素のテキスト�
 tabindexに正の値を設定すると、その要素がすべてのtabindex="0" の要素よりも先にフォーカスを受ける。複数の要素に異なる正の値を設定すると、画面上の視覚的な順序とTabキーでのフォーカス順序が一致しなくなり、特にキーボードユーザーにとって操作が予測不能になる。DOMの自然な順序（ソースコード順）でフォーカスが移動するのが最も直感的である。
 :::
 
-:::detailsクイズ: 「ARIAを使わないのが最良のARIA」とはどういう意味か
+:::details クイズ: 「ARIAを使わないのが最良のARIA」とはどういう意味か
 **選択肢:**
 1. ARIAはバグが多いため、使用を完全に避けるべきだという意味
 2. ネイティブHTML要素が適切なセマンティクスを持つ場合はそれを使い、ARIAはHTMLだけでは表現できない場合にのみ使うべきだという意味

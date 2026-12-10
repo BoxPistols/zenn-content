@@ -362,7 +362,7 @@ function DeleteButton() {
 }
 ```
 
-:::detailsクイズ: HTMLのネイティブdialog要素でshowModal() を使って表示した場合、自動的に提供される機能はどれか
+:::details クイズ: HTMLのネイティブdialog要素でshowModal() を使って表示した場合、自動的に提供される機能はどれか
 **選択肢:**
 1. backdropクリックによる閉じ機能
 2. ESCキーによる閉じ機能とフォーカストラップ
@@ -714,7 +714,7 @@ function GoodSaveHandler() {
 }
 ```
 
-:::detailsクイズ: 以下の場面のうち、Dialog（モーダル）の使用が最も適切なものはどれか
+:::details クイズ: 以下の場面のうち、Dialog（モーダル）の使用が最も適切なものはどれか
 **選択肢:**
 1. 商品の詳細情報を表示するとき
 2. データの保存が成功したことを通知するとき
@@ -945,7 +945,7 @@ function AccessibleDialog({
 **ネイティブdialogを使うのが最善**: アクセシビリティ対応の観点では、ネイティブ `<dialog>` + `showModal()` を使うのが最も確実である。`role="dialog"`、`aria-modal="true"`、フォーカストラップ、ESCキーハンドリングがブラウザによって自動的に提供される。ライブラリを使う場合でも、内部で `<dialog>` を使っているもの（Radix UI Dialogなど）を選ぶことを推奨する。
 :::
 
-:::detailsクイズ: スクロールロックの実装でoverflow: hiddenだけでは不十分な理由として正しいものはどれか
+:::details クイズ: スクロールロックの実装でoverflow: hiddenだけでは不十分な理由として正しいものはどれか
 **選択肢:**
 1. Firefoxでスクロールロックが効かないから
 2. スクロールバーが消えてレイアウトがガタつき、iOS Safariでは効かないことがあるから
