@@ -230,21 +230,21 @@ const theme = createTheme({
 
 #### @mui/material
 
-- [Accordion](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-accordion#accordion-api) - `HTMLDivElement`
-- [Alert](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-alert#alert-api) - `HTMLDivElement`
-- [Avatar](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-data-display#avatar-api) - `HTMLDivElement`
-- [ButtonGroup](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-buttons#buttongroup-api) - `HTMLDivElement`
-- [Card](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-cards#card-api) - `HTMLDivElement`
-- [Dialog](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-dialogs#dialog-api) - `HTMLDivElement`
-- [ImageList](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-image-list#imagelist-api) - `HTMLUListElement`
-- [List](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-lists#list-api) - `HTMLUListElement`
-- [Tab](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-tabs#tab-api) - `HTMLDivElement`
-- [Tabs](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-tabs#tabs-api) - `HTMLDivElement`
-- [ToggleButton](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-buttons#togglebutton-api) - `HTMLButtonElement`
+- [Accordion](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-accordion-8#accordion-api) - `HTMLDivElement`
+- [Alert](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-alert-4#alert-api) - `HTMLDivElement`
+- [Avatar](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-data-display-9#avatar-api) - `HTMLDivElement`
+- [ButtonGroup](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-12#buttongroup-api) - `HTMLDivElement`
+- [Card](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-cards-3#card-api) - `HTMLDivElement`
+- [Dialog](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-dialogs-4#dialog-api) - `HTMLDivElement`
+- [ImageList](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-image-list-9#imagelist-api) - `HTMLUListElement`
+- [List](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-lists-6#list-api) - `HTMLUListElement`
+- [Tab](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-tabs-4#tab-api) - `HTMLDivElement`
+- [Tabs](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-tabs-5#tabs-api) - `HTMLDivElement`
+- [ToggleButton](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-12#togglebutton-api) - `HTMLButtonElement`
 
 #### @mui/lab
 
-- [Timeline](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-image-list#timeline-api) - `HTMLUListElement`
+- [Timeline](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-image-list-10#timeline-api) - `HTMLUListElement`
 
 ## スタイルのライブラリ（Style library）
 
@@ -735,7 +735,7 @@ Material UI v5はJSSを使わないので、JSSに基づく`withStyles`ユーテ
 
 ### withWidthを外す［codemod対応］（Remove withWidth）
 
-このHOCは削除されました。この機能が必要な場合は、[`useMediaQuery`フックを使う代わりの方法](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-css-baseline#withwidth()%E3%81%8B%E3%82%89%E3%81%AE%E7%A7%BB%E8%A1%8C%EF%BC%88migrating-from-withwidth()%EF%BC%89)を試してください。
+このHOCは削除されました。この機能が必要な場合は、[`useMediaQuery`フックを使う代わりの方法](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-css-baseline#withwidth()%E3%81%8B%E3%82%89%E3%81%AE%E7%A7%BB%E8%A1%8C%EF%BC%88migrating-from-withwidth()%EF%BC%89)を試してください。
 
 ## @mui/icons-material
 

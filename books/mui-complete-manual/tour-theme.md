@@ -100,11 +100,11 @@ export default function TaskHeader() {
 }
 ```
 
-画面の幅で文字の大きさを変えたいときは、variantの中にメディアクエリを書くか、`responsiveFontSizes(theme)`を使います。新しいvariant（たとえば`poster`）を足したり、使わないvariantを`undefined`で外したりもできます。その場合の型の宣言は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。部品の側で文字の大きさを選ぶ書き方は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual/viewer/typography-variant)を見てください。
+画面の幅で文字の大きさを変えたいときは、variantの中にメディアクエリを書くか、`responsiveFontSizes(theme)`を使います。新しいvariant（たとえば`poster`）を足したり、使わないvariantを`undefined`で外したりもできます。その場合の型の宣言は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。部品の側で文字の大きさを選ぶ書き方は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/typography-variant)を見てください。
 
 ## spacingとshape
 
-`spacing`は余白の倍率です。既定は8で、`theme.spacing(2)`は`'16px'`を返します。`spacing`には数（`4`）、関数、配列を渡せます。配列にした場合は正の整数しか受け付けず、`theme.spacing(0.5)`や`theme.spacing(1, 'auto')`は使えません。`theme.spacing(1, 2)`のように4つまで引数を渡すと、`'8px 16px'`のような値をまとめて作れます。sxの`p`や`m`も、この倍率を掛けた値になります。余白を倍数で書く理由は[余白は'16px'でなく、テーマの間隔の倍数で書く](https://zenn.dev/ait/books/mui-complete-manual/viewer/raw-length-spacing)にあります。
+`spacing`は余白の倍率です。既定は8で、`theme.spacing(2)`は`'16px'`を返します。`spacing`には数（`4`）、関数、配列を渡せます。配列にした場合は正の整数しか受け付けず、`theme.spacing(0.5)`や`theme.spacing(1, 'auto')`は使えません。`theme.spacing(1, 2)`のように4つまで引数を渡すと、`'8px 16px'`のような値をまとめて作れます。sxの`p`や`m`も、この倍率を掛けた値になります。余白を倍数で書く理由は[余白は'16px'でなく、テーマの間隔の倍数で書く](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/raw-length-spacing)にあります。
 
 `shape`は角の丸みで、持っている値は`borderRadius`（既定は4px）の1つです。いくつかの部品がこの値を使います。`borderRadiusLg`のような値を自分で足すこともできます。sxの`borderRadius: 2`は、`theme.shape.borderRadius`の2倍になります。
 
@@ -260,7 +260,7 @@ export default theme;
 
 ## variantsでpropsに応じた見た目を決める
 
-propsの値に応じた見た目は、スロットの中に`variants`の配列を書き、`props`と`style`の組で指定します。`props`が一致したときに`style`が当たります。`props`には関数も渡せるので、「`color`が`secondary`でない」のような条件も書けます。配列の後ろにあるものほど優先されます。前の節の例では、`variant="outlined"`のCardだけ枠が太くなります。以前の書き方の`root: ({ ownerState, theme }) => ({ ... })`のように、関数で`ownerState`を受け取る形は非推奨になり、`variants`に置き換えるよう案内されています。新しいvariantの名前を足す方法と、どの見た目をvariantsにまとめるかの判断は[何度も出てくる見た目は、テーマのvariantsにまとめる](https://zenn.dev/ait/books/mui-complete-manual/viewer/theme-variants)にあります。
+propsの値に応じた見た目は、スロットの中に`variants`の配列を書き、`props`と`style`の組で指定します。`props`が一致したときに`style`が当たります。`props`には関数も渡せるので、「`color`が`secondary`でない」のような条件も書けます。配列の後ろにあるものほど優先されます。前の節の例では、`variant="outlined"`のCardだけ枠が太くなります。以前の書き方の`root: ({ ownerState, theme }) => ({ ... })`のように、関数で`ownerState`を受け取る形は非推奨になり、`variants`に置き換えるよう案内されています。新しいvariantの名前を足す方法と、どの見た目をvariantsにまとめるかの判断は[何度も出てくる見た目は、テーマのvariantsにまとめる](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/theme-variants)にあります。
 
 ## 自分で作る部品をテーマに対応させる
 
@@ -309,12 +309,12 @@ export const TaskSummary = React.forwardRef<HTMLDivElement, TaskSummaryProps>(
 
 ## 公式の4段階との対応
 
-公式の「How to customize」は、見た目を変える方法を、狭い範囲から広い範囲の順に4つ挙げています。この章が扱うのは3つめです。どれを選ぶかの判断は[sx・styled・テーマの使い分け](https://zenn.dev/ait/books/mui-complete-manual/viewer/choosing)にあります。
+公式の「How to customize」は、見た目を変える方法を、狭い範囲から広い範囲の順に4つ挙げています。この章が扱うのは3つめです。どれを選ぶかの判断は[sx・styled・テーマの使い分け](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/choosing)にあります。
 
 | 公式の段階 | 主な道具 | この本の章 |
 | --- | --- | --- |
-| 1. One-off customization | `sx`、`className` | [1か所だけの調整はsxのまま残す](https://zenn.dev/ait/books/mui-complete-manual/viewer/one-off-sx) |
-| 2. Reusable component | `styled()` | [ループの中のsxは、名前の付いたstyledの部品にする](https://zenn.dev/ait/books/mui-complete-manual/viewer/loop-sx-to-styled) |
+| 1. One-off customization | `sx`、`className` | [1か所だけの調整はsxのまま残す](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/one-off-sx) |
+| 2. Reusable component | `styled()` | [ループの中のsxは、名前の付いたstyledの部品にする](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/loop-sx-to-styled) |
 | 3. Global theme overrides | テーマの`components` | この章 |
 | 4. Global CSS override | `GlobalStyles`、`MuiCssBaseline`の`styleOverrides` | この章では扱いません |
 
@@ -344,7 +344,7 @@ export const TaskSummary = React.forwardRef<HTMLDivElement, TaskSummaryProps>(
 
 ## 何を扱うか
 
-MUIのテーマにダークの配色を用意する方法と、利用者がライトとダークを切り替えられるようにする方法を説明します。あわせて、テーマの値をCSS変数として書き出す`cssVariables`の設定で何が変わるかを扱います。ダークのときだけ部品の見た目を変える書き方は、[ダークの見た目はpalette.modeの分岐でなく、theme.applyStylesで書く](https://zenn.dev/ait/books/mui-complete-manual/viewer/palette-mode-apply-styles)にあります。
+MUIのテーマにダークの配色を用意する方法と、利用者がライトとダークを切り替えられるようにする方法を説明します。あわせて、テーマの値をCSS変数として書き出す`cssVariables`の設定で何が変わるかを扱います。ダークのときだけ部品の見た目を変える書き方は、[ダークの見た目はpalette.modeの分岐でなく、theme.applyStylesで書く](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/palette-mode-apply-styles)にあります。
 
 ## ダークを用意する2つの方法
 
@@ -452,7 +452,7 @@ Reactが画面を引き継いだあと（hydrationのあと）、`mode`は`'syst
 
 サーバーで描画するアプリでは、サーバーは利用者が選んだモードを知りません。ダークを選んでいる利用者がページを読み込み直すと、一瞬ライトで描かれ、そのあとダークに変わります。これを防ぐ手順は次のとおりです。
 
-1. コードから`theme.palette.mode === 'dark'`の分岐を無くし、`theme.applyStyles`に直す（[ダークの見た目はpalette.modeの分岐でなく、theme.applyStylesで書く](https://zenn.dev/ait/books/mui-complete-manual/viewer/palette-mode-apply-styles)）
+1. コードから`theme.palette.mode === 'dark'`の分岐を無くし、`theme.applyStyles`に直す（[ダークの見た目はpalette.modeの分岐でなく、theme.applyStylesで書く](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/palette-mode-apply-styles)）
 2. `colorSchemeSelector`をメディアクエリ以外（`'class'`や`'data'`）にしているときは、`InitColorSchemeScript`を`<body>`の最初の子に置く。このスクリプトはReactより先に動き、利用者の設定に合うクラスや属性を`<html>`に付ける
 3. `InitColorSchemeScript`の`attribute`を`colorSchemeSelector`と同じ値にし、`defaultMode`を変えたときは`ThemeProvider`と同じ値にする
 
@@ -564,7 +564,7 @@ export const theme = createTheme(base, {
 
 ### typographyにvariantを足す
 
-タスクの名前に使うvariant`taskTitle`を足します。テーマ側の型（`TypographyVariants`）と、Typographyの`variant`に渡せる値（`TypographyPropsVariantOverrides`）の両方を宣言します。`TypographyPropsVariantOverrides`で既定のvariantを`false`にすると、そのvariantを型の上で使えなくできます。variantを使う理由は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual/viewer/typography-variant)にあります。
+タスクの名前に使うvariant`taskTitle`を足します。テーマ側の型（`TypographyVariants`）と、Typographyの`variant`に渡せる値（`TypographyPropsVariantOverrides`）の両方を宣言します。`TypographyPropsVariantOverrides`で既定のvariantを`false`にすると、そのvariantを型の上で使えなくできます。variantを使う理由は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/typography-variant)にあります。
 
 ```tsx
 // theme.ts
@@ -587,7 +587,7 @@ export const theme = createTheme({
 
 ### 部品のvariantを足す
 
-テーマの`components`に新しい`variant`の見た目を登録したら、その名前を部品の`...PropsVariantOverrides`に足します。Buttonなら`ButtonPropsVariantOverrides`に`taskAction: true`のように書きます。テーマ側の書き方と、Chipでの例は[何度も出てくる見た目は、テーマのvariantsにまとめる](https://zenn.dev/ait/books/mui-complete-manual/viewer/theme-variants)にあります。
+テーマの`components`に新しい`variant`の見た目を登録したら、その名前を部品の`...PropsVariantOverrides`に足します。Buttonなら`ButtonPropsVariantOverrides`に`taskAction: true`のように書きます。テーマ側の書き方と、Chipでの例は[何度も出てくる見た目は、テーマのvariantsにまとめる](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/theme-variants)にあります。
 
 ### ブレークポイントを足す、替える
 

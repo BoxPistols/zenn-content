@@ -49,7 +49,7 @@ Sebastian Markbageが[指摘したように](https://2014.jsconf.eu/speakers/seb
 <MenuItem disableRipple />
 ```
 
-`disableRipple` propは、[`MenuItem`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-menus#menuitem-api) > [`ListItem`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-lists#listitem-api) > [`ButtonBase`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-buttons#buttonbase-api)の順に渡っていきます。
+`disableRipple` propは、[`MenuItem`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-menus-4#menuitem-api) > [`ListItem`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-lists-6#listitem-api) > [`ButtonBase`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-12#buttonbase-api)の順に渡っていきます。
 
 ### ネイティブのプロパティ（Native properties）
 

@@ -48,7 +48,7 @@ Material UIのコンポーネントは、何も設定しなくてもライブラ
 - [`.spacing`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-scales#%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B7%E3%83%B3%E3%82%B0%EF%BC%88spacing%EF%BC%89)
 - [`.breakpoints`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-scales#%E3%83%96%E3%83%AC%E3%83%BC%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%EF%BC%88breakpoints%EF%BC%89)
 - [`.zIndex`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-scales#z-index)
-- [`.transitions`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-scales#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%EF%BC%88transitions%EF%BC%89)
+- [`.transitions`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-scales-2#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%EF%BC%88transitions%EF%BC%89)
 - [`.components`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%A7%E3%81%AE%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A%EF%BC%88themed-components%EF%BC%89)
 
 既定のテーマの全体は、[既定のテーマの節](#%E6%97%A2%E5%AE%9A%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E3%83%93%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%BC%EF%BC%88default-theme-viewer%EF%BC%89)で確かめられます。

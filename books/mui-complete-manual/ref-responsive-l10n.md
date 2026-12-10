@@ -25,10 +25,10 @@ Material Designのレイアウトは、統一された要素とスペーシン�
 
 Material Designの[レスポンシブなレイアウト](https://m2.material.io/design/layout/responsive-layout-grid.html)は、あらゆる画面の大きさに合わせて変わります。UIをレスポンシブにするために、次の道具を用意しています。
 
-- [Grid](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-layout#%E3%82%B0%E3%83%AA%E3%83%83%E3%83%89%EF%BC%88grid%EF%BC%89)：Material Designのレスポンシブなレイアウトのグリッドは、画面の大きさと向きに合わせて変わり、レイアウトの一貫性を保ちます。
-- [Container](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-layout#%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%83%BC%EF%BC%88container%EF%BC%89)：Containerは、内容を横方向の中央に置きます。最も基本のレイアウトの要素です。
+- [Grid](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout#%E3%82%B0%E3%83%AA%E3%83%83%E3%83%89%EF%BC%88grid%EF%BC%89)：Material Designのレスポンシブなレイアウトのグリッドは、画面の大きさと向きに合わせて変わり、レイアウトの一貫性を保ちます。
+- [Container](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout#%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%83%BC%EF%BC%88container%EF%BC%89)：Containerは、内容を横方向の中央に置きます。最も基本のレイアウトの要素です。
 - [Breakpoints](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-scales#%E3%83%96%E3%83%AC%E3%83%BC%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%EF%BC%88breakpoints%EF%BC%89)：さまざまな場面でブレークポイントを使えるようにするAPIです。
-- [useMediaQuery](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-css-baseline#usemediaquery)：React用の、CSSのメディアクエリのフックです。CSSのメディアクエリに一致するかを監視します。
+- [useMediaQuery](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-css-baseline#usemediaquery)：React用の、CSSのメディアクエリのフックです。CSSのメディアクエリに一致するかを監視します。
 
 # ローカライズ（Localization）
 
@@ -199,7 +199,7 @@ export default function Locales() {
 
 ## 右から左に書く言語への対応（RTL Support）
 
-アラビア語、ペルシア語、ヘブライ語、クルド語など、右から左に書く言語に対応しています。使うには[このガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-css-advanced#%E5%8F%B3%E3%81%8B%E3%82%89%E5%B7%A6%E3%81%B8%E3%81%AE%E5%AF%BE%E5%BF%9C%EF%BC%88right-to-left-support%EF%BC%89)に従ってください。
+アラビア語、ペルシア語、ヘブライ語、クルド語など、右から左に書く言語に対応しています。使うには[このガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-css-advanced-2#%E5%8F%B3%E3%81%8B%E3%82%89%E5%B7%A6%E3%81%B8%E3%81%AE%E5%AF%BE%E5%BF%9C%EF%BC%88right-to-left-support%EF%BC%89)に従ってください。
 
 # テスト（Testing）
 

@@ -544,7 +544,7 @@ export default App;
 
 ### Autocomplete
 
-Material UIは、この問題を解くための高水準のAPIを提供していません。[Reactのコミュニティが作った解決策](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-autocomplete#%E3%82%AA%E3%83%BC%E3%83%88%E3%82%B3%E3%83%B3%E3%83%97%E3%83%AA%E3%83%BC%E3%83%88%EF%BC%88autocomplete%EF%BC%89)を調べてみてください。
+Material UIは、この問題を解くための高水準のAPIを提供していません。[Reactのコミュニティが作った解決策](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-autocomplete#%E3%82%AA%E3%83%BC%E3%83%88%E3%82%B3%E3%83%B3%E3%83%97%E3%83%AA%E3%83%BC%E3%83%88%EF%BC%88autocomplete%EF%BC%89)を調べてみてください。
 
 今後、単純な用途に対応する簡単なコンポーネントを提供することを検討します：[#9997](https://github.com/mui/material-ui/issues/9997)。
 

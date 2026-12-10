@@ -524,7 +524,7 @@ export function TaskList({ initialTasks }: { initialTasks: Task[] }) {
 - `ListItemButton`: 項目の中に置く、押せる要素。`selected`で選んだ状態の見た目になり、`href`を渡すと`<a>`になる
 - `ListItemIcon`、`ListItemAvatar`、`ListItemText`: 先頭のアイコン、アバター、文字。`ListItemText`は`primary`と`secondary`の2行を持てる。ほかに区切りの`Divider`と、入れ子の一覧の見出しの`ListSubheader`がある
 
-押せる行は、`ListItem`に`disablePadding`を付けて余白を外し、中に`ListItemButton`を置きます。`secondaryAction`に置いたボタンは、行とは別の押す対象になります。行そのものをチェックボックスとして使うときは、公式の例のように`ListItemButton`に`role="checkbox"`と`aria-checked`を付けます。次の例は行の区切りを`divider`で付けています。余白や背景などを行に足すときは、`.map()`の中にsxを書かず、`TaskRow`のような名前の付いたstyledの部品にします（[ループの中のsxは、名前の付いたstyledの部品にする](https://zenn.dev/ait/books/mui-complete-manual/viewer/loop-sx-to-styled)）。
+押せる行は、`ListItem`に`disablePadding`を付けて余白を外し、中に`ListItemButton`を置きます。`secondaryAction`に置いたボタンは、行とは別の押す対象になります。行そのものをチェックボックスとして使うときは、公式の例のように`ListItemButton`に`role="checkbox"`と`aria-checked`を付けます。次の例は行の区切りを`divider`で付けています。余白や背景などを行に足すときは、`.map()`の中にsxを書かず、`TaskRow`のような名前の付いたstyledの部品にします（[ループの中のsxは、名前の付いたstyledの部品にする](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/loop-sx-to-styled)）。
 
 ```tsx
 import List from '@mui/material/List';
@@ -576,7 +576,7 @@ Skeletonは`variant="text"`（既定）のとき文字の大きさから高さ�
 
 ## タスクの表の例
 
-並べ替え、ページ送り、見出しの固定、読み込み中のSkeletonを1つにまとめた例です。`TableContainer`の`maxHeight`は、見出しを固定するためにスクロールの範囲を決める1か所だけの指定なので、sxのままにしています（[1か所だけの調整はsxのまま残す](https://zenn.dev/ait/books/mui-complete-manual/viewer/one-off-sx)）。
+並べ替え、ページ送り、見出しの固定、読み込み中のSkeletonを1つにまとめた例です。`TableContainer`の`maxHeight`は、見出しを固定するためにスクロールの範囲を決める1か所だけの指定なので、sxのままにしています（[1か所だけの調整はsxのまま残す](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/one-off-sx)）。
 
 ```tsx
 import { useState, type ChangeEvent } from 'react';

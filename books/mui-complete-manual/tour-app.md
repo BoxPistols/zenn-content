@@ -262,13 +262,13 @@ export default function TaskList({ tasks }: { tasks: Task[] }) {
 }
 ```
 
-値が頻繁に大きく変わるもの（色を選ぶ画面の見本など）は、毎回ちがう値を`sx`に渡すのではなく、インラインのCSS変数で渡すよう公式は勧めています。不要な`style`要素がDOMに増えるのを避けるためです。行ごとに変わる値の渡し方は[ループの変数で変わる見た目は、propsかCSS変数で渡す](https://zenn.dev/ait/books/mui-complete-manual/viewer/dynamic-sx-in-loop)で扱います。
+値が頻繁に大きく変わるもの（色を選ぶ画面の見本など）は、毎回ちがう値を`sx`に渡すのではなく、インラインのCSS変数で渡すよう公式は勧めています。不要な`style`要素がDOMに増えるのを避けるためです。行ごとに変わる値の渡し方は[ループの変数で変わる見た目は、propsかCSS変数で渡す](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/dynamic-sx-in-loop)で扱います。
 
-mui-migrateで同じ比較を測った結果と、そこから言えることは[よくある疑問](https://zenn.dev/ait/books/mui-complete-manual/viewer/qa)の「styledにすると速くなりますか」に書いています。測った値は https://mui-migrate.netlify.app/#bench で見られます。
+mui-migrateで同じ比較を測った結果と、そこから言えることは[よくある疑問](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/qa)の「styledにすると速くなりますか」に書いています。測った値は https://mui-migrate.netlify.app/#bench で見られます。
 
 ## どこに見た目を書くかとの関係
 
-表の上ではstyledのほうが`sx`より速くなりますが、この本は速さを主な理由に書く場所を選んでいません。`sx`・`styled`・テーマの使い分けは[sx・styled・テーマの使い分け](https://zenn.dev/ait/books/mui-complete-manual/viewer/choosing)で扱います。
+表の上ではstyledのほうが`sx`より速くなりますが、この本は速さを主な理由に書く場所を選んでいません。`sx`・`styled`・テーマの使い分けは[sx・styled・テーマの使い分け](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/choosing)で扱います。
 
 ## つまずきやすい点
 
@@ -406,7 +406,7 @@ export const theme = createTheme({
 
 パレットの`contrastText`は、`contrastThreshold`の値を使って、背景との差が大きくなるよう計算されます。既定値は3で、3:1の最小のコントラスト比を表します。公式は、WCAG 2.2の1.4.3が求める4.5:1を満たすには、上の例のように`contrastThreshold`を4.5にするよう書いています。ただし、この値は逆の効果を生むことがあるので、APCAの方式でコントラストが良くなったかを確かめるよう添えています。
 
-公式の報告は、既定のパレットの一部の色が最小のコントラストに届かないことも既知の課題に挙げ、当たる色をパレットで上書きするよう書いています。Windowsのハイコントラストモード（強制カラー）では、v9.1.0からの`enhanceHighContrast`に作ったテーマを渡すと、`@media (forced-colors: active)`の上書きが当たる部品に加わります。パレットの組み方は[直書きの色はテーマの色にする](https://zenn.dev/ait/books/mui-complete-manual/viewer/raw-color-token)にあります。
+公式の報告は、既定のパレットの一部の色が最小のコントラストに届かないことも既知の課題に挙げ、当たる色をパレットで上書きするよう書いています。Windowsのハイコントラストモード（強制カラー）では、v9.1.0からの`enhanceHighContrast`に作ったテーマを渡すと、`@media (forced-colors: active)`の上書きが当たる部品に加わります。パレットの組み方は[直書きの色はテーマの色にする](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/raw-color-token)にあります。
 
 ## つまずきやすい点
 
@@ -495,7 +495,7 @@ export const theme = createTheme({
 
 `<html>`の文字の大きさを変えているときは、`typography.htmlFontSize`でその値をMUIに伝えます。公式は、`<html>`の文字の大きさを変えると、ブラウザで文字を大きくしている利用者の設定を損なうことがあると書いています。
 
-フォントのファイルを自分の配信元から読み込むときは、`woff2`のファイルをimportし、`@font-face`をCssBaselineのスタイルの上書きで宣言します。`@font-face`を複数書くときは、先に書いた宣言が置き換わらないよう、文字列のCSSで書きます。文字の大きさをsxで上書きしない理由は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual/viewer/typography-variant)にあります。
+フォントのファイルを自分の配信元から読み込むときは、`woff2`のファイルをimportし、`@font-face`をCssBaselineのスタイルの上書きで宣言します。`@font-face`を複数書くときは、先に書いた宣言が置き換わらないよう、文字列のCSSで書きます。文字の大きさをsxで上書きしない理由は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/typography-variant)にあります。
 
 ## テストについて公式が書いていること
 
@@ -636,7 +636,7 @@ npx @mui/codemod@latest deprecations/all <path>
 3. 各段階のcodemodを実行し、codemodが扱わない箇所を手で直します。たとえばGridのcodemodは、`styled(Grid)`や`Grid`を包んだ部品を書き換えません
 4. Gridの移行は、Material UIのバージョンを上げ終えてから行うよう、Gridの手引きが書いています
 
-v6で入った`theme.applyStyles()`は、ダークの見た目を`theme.palette.mode`の分岐で書く代わりの書き方です。v7からは、CSS変数とライト・ダークの両方を持つテーマで、モードを切り替えても`theme.palette.mode`が変わらなくなりました。書き方は[ダークの見た目はpalette.modeの分岐でなく、theme.applyStylesで書く](https://zenn.dev/ait/books/mui-complete-manual/viewer/palette-mode-apply-styles)で扱います。
+v6で入った`theme.applyStyles()`は、ダークの見た目を`theme.palette.mode`の分岐で書く代わりの書き方です。v7からは、CSS変数とライト・ダークの両方を持つテーマで、モードを切り替えても`theme.palette.mode`が変わらなくなりました。書き方は[ダークの見た目はpalette.modeの分岐でなく、theme.applyStylesで書く](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/palette-mode-apply-styles)で扱います。
 
 v9で削除されたsystem propsは、codemodで`sx`に移せます。
 

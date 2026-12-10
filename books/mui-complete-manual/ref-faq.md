@@ -143,7 +143,7 @@ const ref = React.createRef();
 const element = ref.current;
 ```
 
-対象のMaterial UIのコンポーネントがrefを転送するかどうかわからない場合は、APIのドキュメントの「Props」の下で確かめられます。[ButtonのAPI](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-buttons#props)のように、次の文が見つかるはずです。
+対象のMaterial UIのコンポーネントがrefを転送するかどうかわからない場合は、APIのドキュメントの「Props」の下で確かめられます。[ButtonのAPI](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-12#props)のように、次の文が見つかるはずです。
 
 > refはルート要素に転送されます。
 
@@ -159,7 +159,7 @@ const element = ref.current;
 
 ## コンポーネントXのpropに、refのオブジェクトではなくDOMのノードが要るのはなぜですか（Why does component X require a DOM node in a prop instead of a ref object?）
 
-[Portal](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-utils#props-7)や[Popper](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-utils#props-6)などのコンポーネントは、それぞれ`container`か`anchorEl`のpropにDOMのノードを求めます。これらのpropにrefのオブジェクトをそのまま渡し、Material UIに現在の値を読ませるほうが便利に見えます。
+[Portal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-5#props-1)や[Popper](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-5#props)などのコンポーネントは、それぞれ`container`か`anchorEl`のpropにDOMのノードを求めます。これらのpropにrefのオブジェクトをそのまま渡し、Material UIに現在の値を読ませるほうが便利に見えます。
 
 単純な場面では、これでも動きます。
 

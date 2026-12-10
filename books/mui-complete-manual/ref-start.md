@@ -154,7 +154,7 @@ pnpm add @mui/material @mui/styled-engine-sc styled-components
 yarn add @mui/material @mui/styled-engine-sc styled-components
 ```
 
-次に、[styled-componentsの使い方のガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-routing#styled-components%E3%82%92%E4%BD%BF%E3%81%86%EF%BC%88using-styled-components%EF%BC%89)に従い、`@mui/styled-engine-sc`を使えるようにバンドラーを正しく設定します。
+次に、[styled-componentsの使い方のガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-routing-2#styled-components%E3%82%92%E4%BD%BF%E3%81%86%EF%BC%88using-styled-components%EF%BC%89)に従い、`@mui/styled-engine-sc`を使えるようにバンドラーを正しく設定します。
 
 :::message alert
 2021年の終わりの時点で、[styled-components](https://github.com/styled-components/styled-components)は、サーバーで描画するMaterial UIのプロジェクトと互換性がありません。これは、`babel-plugin-styled-components`が`@mui`のパッケージの中の`styled()`ユーティリティを扱えないためです。詳しくは[このGitHubのissue](https://github.com/mui/material-ui/issues/29742)を見てください。
@@ -206,7 +206,7 @@ Google Web FontsのCDNからRobotoを入れるには、プロジェクトの`<he
 
 ## アイコン（Icons）
 
-[フォントのIconコンポーネント](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-icons#icon%E3%81%AB%E3%82%88%E3%82%8B%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%EF%BC%88icon-(font-icons)%EF%BC%89)や、作り込まれたSVGのMaterial Icons（[アイコンのデモ](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-icons#%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%EF%BC%88icons%EF%BC%89)にあるものなど）を使うには、先に[Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons)のフォントをインストールする必要があります。npmか、Google Web FontsのCDNでインストールできます。
+[フォントのIconコンポーネント](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-icons#icon%E3%81%AB%E3%82%88%E3%82%8B%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%EF%BC%88icon-(font-icons)%EF%BC%89)や、作り込まれたSVGのMaterial Icons（[アイコンのデモ](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-icons#%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%EF%BC%88icons%EF%BC%89)にあるものなど）を使うには、先に[Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons)のフォントをインストールする必要があります。npmか、Google Web FontsのCDNでインストールできます。
 
 ```bash:npm
 npm install @mui/icons-material
@@ -228,7 +228,7 @@ yarn add @mui/icons-material
 
 Google Web FontsのCDNを使ってプロジェクトにMaterial Iconsのフォントを入れるには、プロジェクトの`<head />`タグの中に次のコードを加えます。
 
-フォントの`Icon`コンポーネントを使うには、先に[Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons)のフォントを加える必要があります。やり方は[こちらの説明](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-icons#icon%E3%81%AB%E3%82%88%E3%82%8B%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%EF%BC%88icon-(font-icons)%EF%BC%89)にあります。たとえば、Google Web Fontsを使う場合は次のとおりです。
+フォントの`Icon`コンポーネントを使うには、先に[Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons)のフォントを加える必要があります。やり方は[こちらの説明](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-icons#icon%E3%81%AB%E3%82%88%E3%82%8B%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%EF%BC%88icon-(font-icons)%EF%BC%89)にあります。たとえば、Google Web Fontsを使う場合は次のとおりです。
 
 ```html
 <link
@@ -261,7 +261,7 @@ Material UIのコンポーネントを使う基本を説明します。
 
 ## すぐに始める（Quickstart）
 
-[インストール](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%EF%BC%88installation%EF%BC%89)したあとは、Material UIのどのコンポーネントでも読み込んで試せます。たとえば、[Button](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-buttons#%E3%83%9C%E3%82%BF%E3%83%B3%EF%BC%88button%EF%BC%89)の`variant`を`outlined`に変えて、スタイルがどう変わるかを確かめてみてください。
+[インストール](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%EF%BC%88installation%EF%BC%89)したあとは、Material UIのどのコンポーネントでも読み込んで試せます。たとえば、[Button](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons#%E3%83%9C%E3%82%BF%E3%83%B3%EF%BC%88button%EF%BC%89)の`variant`を`outlined`に変えて、スタイルがどう変わるかを確かめてみてください。
 
 デモ「ButtonUsage」（[公式サイトで動きを見る](https://mui.com/material-ui/getting-started/usage/#quickstart)）
 
@@ -299,7 +299,7 @@ Material UIは「モバイルファースト」のコンポーネントのライ
 
 ### CssBaseline
 
-Material UIには、任意で使える[CssBaseline](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-css-baseline#css%E3%81%AE%E5%9F%BA%E6%BA%96%EF%BC%88css-baseline%EF%BC%89)コンポーネントがあります。これは、ブラウザや端末の間のいくつかの違いを直し、[normalize.css](https://github.com/necolas/normalize.css/)のようなほかのグローバルなスタイルシートよりもMaterial UIに合ったリセットを行います。
+Material UIには、任意で使える[CssBaseline](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-css-baseline#css%E3%81%AE%E5%9F%BA%E6%BA%96%EF%BC%88css-baseline%EF%BC%89)コンポーネントがあります。これは、ブラウザや端末の間のいくつかの違いを直し、[normalize.css](https://github.com/necolas/normalize.css/)のようなほかのグローバルなスタイルシートよりもMaterial UIに合ったリセットを行います。
 
 ### 既定のフォント（Default font）
 

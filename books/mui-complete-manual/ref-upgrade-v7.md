@@ -418,7 +418,7 @@ v5で非推奨になったAPIは、v7で削除されました。
 
 #### DialogのonBackdropClick prop（Dialog's onBackdropClick prop）
 
-非推奨の`onBackdropClick` propは、`Dialog`コンポーネントから削除されました。代わりに[`onClose`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-dialogs#dialog-api)コールバックを使ってください。このコールバックは、イベントと、ダイアログが閉じる理由を受け取ります。使い方の例は次のとおりです。
+非推奨の`onBackdropClick` propは、`Dialog`コンポーネントから削除されました。代わりに[`onClose`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-dialogs-4#dialog-api)コールバックを使ってください。このコールバックは、イベントと、ダイアログが閉じる理由を受け取ります。使い方の例は次のとおりです。
 
 ```jsx
 function Example() {
@@ -474,7 +474,7 @@ function Example() {
 
 #### ModalのonBackdropClick prop（Modal's onBackdropClick prop）
 
-非推奨の`onBackdropClick` propは、`Modal`コンポーネントから削除されました。代わりに[`onClose`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-dialogs#modal-api)コールバックを使ってください。このコールバックは、イベントと、モーダルが閉じる理由を受け取ります。使い方の例は次のとおりです。
+非推奨の`onBackdropClick` propは、`Modal`コンポーネントから削除されました。代わりに[`onClose`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-dialogs-4#modal-api)コールバックを使ってください。このコールバックは、イベントと、モーダルが閉じる理由を受け取ります。使い方の例は次のとおりです。
 
 ```jsx
 function Example() {

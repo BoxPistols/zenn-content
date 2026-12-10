@@ -166,7 +166,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 ## 使い方（Usage）
 
 - コンポーネントのルート要素にTailwind CSSのクラスを当てるには、`className` propを使います。
-- コンポーネントの[内側のスロット](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-customize#%E5%86%85%E5%81%B4%E3%81%AE%E3%82%B9%E3%83%AD%E3%83%83%E3%83%88%EF%BC%88interior-slots%EF%BC%89)にTailwind CSSのクラスを当てるには、`slotProps.{slotName}.className`を使います。
+- コンポーネントの[内側のスロット](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-customize-2#%E5%86%85%E5%81%B4%E3%81%AE%E3%82%B9%E3%83%AD%E3%83%83%E3%83%88%EF%BC%88interior-slots%EF%BC%89)にTailwind CSSのクラスを当てるには、`slotProps.{slotName}.className`を使います。
 
 デモ「TextFieldTailwind」（[公式サイトで動きを見る](https://mui.com/material-ui/integrations/tailwindcss/tailwindcss-v4/#usage)）
 

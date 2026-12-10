@@ -71,7 +71,7 @@ Containerは内容を横の中央に置き、幅の上限を決めます。
 
 ## Box
 
-Boxは、既定で`<div>`として描かれる入れ物です。`component`で描く要素を変えられます。`component="section"`と書けば`<section>`になります。見た目は`sx`で書き、`bgcolor: 'primary.main'`のようにテーマの値を参照できます。どの場面で`sx`を使い、どの場面で`styled`やテーマに移すかは[sx・styled・テーマの使い分け](https://zenn.dev/ait/books/mui-complete-manual/viewer/choosing)にあります。
+Boxは、既定で`<div>`として描かれる入れ物です。`component`で描く要素を変えられます。`component="section"`と書けば`<section>`になります。見た目は`sx`で書き、`bgcolor: 'primary.main'`のようにテーマの値を参照できます。どの場面で`sx`を使い、どの場面で`styled`やテーマに移すかは[sx・styled・テーマの使い分け](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/choosing)にあります。
 
 ## タスク一覧の画面を組む
 

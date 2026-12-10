@@ -33,7 +33,7 @@ Material UIを初めて使う方へ。厳選した学習の資料で、すばや
 
 ## 最初のコンポーネント（Your first component）
 
-次のデモは、`<Button>`コンポーネントを使った基本のMaterial UIのアプリです。[Button](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-buttons#%E3%83%9C%E3%82%BF%E3%83%B3%EF%BC%88button%EF%BC%89)の`variant`を`outlined`に変えて、スタイルがどう変わるかを試してください。
+次のデモは、`<Button>`コンポーネントを使った基本のMaterial UIのアプリです。[Button](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons#%E3%83%9C%E3%82%BF%E3%83%B3%EF%BC%88button%EF%BC%89)の`variant`を`outlined`に変えて、スタイルがどう変わるかを試してください。
 
 デモ「ButtonUsage」（[公式サイトで動きを見る](https://mui.com/material-ui/getting-started/learn/#your-first-component)）
 

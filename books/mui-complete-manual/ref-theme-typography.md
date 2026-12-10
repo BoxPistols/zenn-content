@@ -58,7 +58,7 @@ const theme = createTheme({
 import RalewayWoff2 from './fonts/Raleway-Regular.woff2';
 ```
 
-次に、この新しいフォントを使うようにテーマを変えます。Ralewayをフォントフェイスとして全体に定義するには、[`CssBaseline`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-css-baseline#css%E3%81%AE%E5%9F%BA%E6%BA%96%EF%BC%88css-baseline%EF%BC%89)コンポーネント（または好みのほかのCSSの手段）を使えます。
+次に、この新しいフォントを使うようにテーマを変えます。Ralewayをフォントフェイスとして全体に定義するには、[`CssBaseline`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-css-baseline#css%E3%81%AE%E5%9F%BA%E6%BA%96%EF%BC%88css-baseline%EF%BC%89)コンポーネント（または好みのほかのCSSの手段）を使えます。
 
 ```jsx
 import RalewayWoff2 from './fonts/Raleway-Regular.woff2';
@@ -417,7 +417,7 @@ export default function FontSizeTheme() {
 
 ## バリアント（Variants）
 
-typographyのオブジェクトには、既定で[13のバリアント](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-typography#%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%EF%BC%88component%EF%BC%89)があります。
+typographyのオブジェクトには、既定で[13のバリアント](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-typography#%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%EF%BC%88component%EF%BC%89)があります。
 
 - h1
 - h2

@@ -1,0 +1,153 @@
+---
+title: "部品：Drawer（7/7）APIリファレンス"
+---
+
+:::message
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので7章に分けています（これは7章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+- [Drawer API](https://mui.com/material-ui/api/drawer/)
+- [SwipeableDrawer API](https://mui.com/material-ui/api/swipeable-drawer/)
+:::
+
+# APIリファレンス
+
+## Drawer API
+
+ReactのDrawerコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Drawer](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-drawer#%E3%83%89%E3%83%AD%E3%83%AF%E3%83%BC%EF%BC%88drawer%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import Drawer from '@mui/material/Drawer';
+// or
+import { Drawer } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-performance#%E3%83%90%E3%83%B3%E3%83%89%E3%83%AB%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%92%E5%B0%8F%E3%81%95%E3%81%8F%E3%81%99%E3%82%8B%EF%BC%88minimizing-bundle-size%EF%BC%89)を読んで、違いを確かめてください。
+
+`variant="temporary"`が設定されているときは、[Modal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-dialogs-4#modal-api)コンポーネントのpropsを使えます。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| anchor | 'bottom'\| 'left'\| 'right'\| 'top' | 'left' | ドロワーが現れる側です。 |
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| elevation | integer | 16 | ドロワーのエレベーションです。 |
+| hideBackdrop | bool | false | trueの場合、背景（backdrop）をレンダーしません。 |
+| ModalProps | object | {} | [Modal](https://mui.com/material-ui/api/modal/)要素に適用されるpropsです。 |
+| onClose | func | \- | コンポーネントが閉じることを要求したときに呼ばれるコールバックです。reason引数を使って、onCloseへの対応を制御できます。シグネチャ:function(event: object, reason: string) => void。event：コールバックのイベントの発生元です。reason："escapeKeyDown"、"backdropClick"のいずれかです。 |
+| open | bool | false | trueの場合、コンポーネントが表示されます。 |
+| slotProps | { backdrop?: func\| object, docked?: func\| object, paper?: func\| object, root?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { backdrop?: elementType, docked?: elementType, paper?: elementType, root?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| transitionDuration | number\| { appear?: number, enter?: number, exit?: number } | { enter: theme.transitions.duration.enteringScreen, exit: theme.transitions.duration.leavingScreen, } | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。 |
+| variant | 'permanent'\| 'persistent'\| 'temporary' | 'temporary' | 使用するバリアントです。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiDrawer`を使うと、このコンポーネントの既定のpropsを[テーマで](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E6%97%A2%E5%AE%9A%E3%81%AEprops%EF%BC%88theme-default-props%EF%BC%89)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiDrawer-root | Modal | variantがtemporaryのときに、ルートに使うコンポーネントです。 |
+| backdrop |  | Backdrop | Modalの背景（backdrop）に使うコンポーネントです。 |
+| docked | .MuiDrawer-docked | div | variantがpermanentまたはpersistentのときに、ルート要素に使うコンポーネントです。 |
+| paper | .MuiDrawer-paper | Paper | paperに使うコンポーネントです。 |
+| transition |  | Slide | トランジションに使うコンポーネントです。[このガイドに沿って](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-4#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E3%82%B9%E3%83%AD%E3%83%83%E3%83%88%EF%BC%88transition-slots%EF%BC%89)、このコンポーネントの要件を確かめてください。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiDrawer-anchorBottom | anchorBottom | anchor="bottom"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-anchorLeft | anchorLeft | anchor="left"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-anchorRight | anchorRight | anchor="right"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-anchorTop | anchorTop | anchor="top"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-modal | modal | Modalコンポーネントに適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-interoperability#%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%81%AAcss%EF%BC%88global-css%EF%BC%89)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8A%E6%9B%B8%E3%81%8D%EF%BC%88theme-style-overrides%EF%BC%89)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Drawer/Drawer.js)を見ることを検討してください。
+
+## SwipeableDrawer API
+
+ReactのSwipeableDrawerコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Drawer](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-drawer#%E3%83%89%E3%83%AD%E3%83%AF%E3%83%BC%EF%BC%88drawer%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import SwipeableDrawer from '@mui/material/SwipeableDrawer';
+// or
+import { SwipeableDrawer } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-performance#%E3%83%90%E3%83%B3%E3%83%89%E3%83%AB%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%92%E5%B0%8F%E3%81%95%E3%81%8F%E3%81%99%E3%82%8B%EF%BC%88minimizing-bundle-size%EF%BC%89)を読んで、違いを確かめてください。
+
+### Props
+[Drawer](#drawer-api)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| onClose\* | func | \- | コンポーネントが閉じるよう求めたときに呼ばれるコールバックです。シグネチャ:function(event: React.SyntheticEvent<{}> \| Event) => voidevent: コールバックの元になったイベントです。 |
+| onOpen\* | func | \- | コンポーネントが開くよう求めたときに呼ばれるコールバックです。シグネチャ:function(event: React.SyntheticEvent<{}> \| Event) => voidevent: コールバックの元になったイベントです。 |
+| allowSwipeInChildren | func\| bool | false | trueにすると、ドロワーの子要素の上でスワイプを始めても、スワイプのイベントでドロワーが開きます。ドロワーが一部だけ見えている場面で役立ちます。どの子要素の上からドラッグしてドロワーを開けるかを決めるコールバックを渡して、さらに細かく決めることもできます（たとえば、スライダーのようにタッチの移動のイベントを扱うほかの要素を除くため）。 |
+| children | node | \- | コンポーネントの中身です。 |
+| disableBackdropTransition | bool | false | 背景（backdrop）のトランジションを無効にします。性能の低い端末でFPSが上がることがあります。 |
+| disableDiscovery | bool | false | trueの場合、ドロワーの端の近くで画面に触れても、ドロワーが少しだけ出てくる動きをしません。この動きは、スワイプの操作に偶然気づいてもらうためのものです。 |
+| disableSwipeToOpen | bool\| typeof navigator !== 'undefined' && /iPad\|iPhone | iPod/.test(navigator.userAgent) | trueの場合、スワイプで開く操作を無効にします。スワイプでページの移動が起きるブラウザで役立ちます。iOSのブラウザでは、既定でスワイプで開く操作が無効です。 |
+| hysteresis | number | 0.52 | ドロワーの状態を切り替えるのに、どこまで開く、または閉じる必要があるかを決めます。ドロワーの幅に対する割合（0〜1）で指定します。 |
+| minFlingVelocity | number | 450 | ヒステリシスに達していなくても、どの（平均の）速度からスワイプを完了とみなすかを定めます。目安は250〜1000px/sです。 |
+| open | bool | false | trueの場合、コンポーネントが表示されます。 |
+| slotProps | { backdrop?: func\| object, docked?: func\| object, paper?: func\| object, root?: func\| object, swipeArea?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { backdrop?: elementType, docked?: elementType, paper?: elementType, root?: elementType, swipeArea?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| swipeAreaWidth | number | 20 | ドロワーをスワイプで開ける、左端（または右端）の領域の幅（px）です。 |
+| transitionDuration | number\| { appear?: number, enter?: number, exit?: number } | { enter: theme.transitions.duration.enteringScreen, exit: theme.transitions.duration.leavingScreen, } | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、SwipeableDrawerでも[Drawer](#drawer-api)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-api-composition#%E5%B1%95%E9%96%8B%EF%BC%88spread%EF%BC%89)。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| swipeArea |  | div | swipeAreaスロットに使うコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiDrawer-anchorBottom | anchorBottom | anchor="bottom"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-anchorLeft | anchorLeft | anchor="left"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-anchorRight | anchorRight | anchor="right"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-anchorTop | anchorTop | anchor="top"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-docked | docked | variant="permanent or persistent"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDrawer-modal | modal | Modalコンポーネントに適用されるスタイルです。 |
+| .MuiDrawer-paper | paper | Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDrawer-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-interoperability#%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%81%AAcss%EF%BC%88global-css%EF%BC%89)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8A%E6%9B%B8%E3%81%8D%EF%BC%88theme-style-overrides%EF%BC%89)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/SwipeableDrawer/SwipeableDrawer.js)を見ることを検討してください。

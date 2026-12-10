@@ -236,7 +236,7 @@ function App() {
 
 ### メディアのprefers-color-schemeを参照する（Accessing media prefers-color-scheme）
 
-この設定は、[`useMediaQuery`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-css-baseline#usemediaquery)フックと[`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme)のメディアクエリーで使えます。
+この設定は、[`useMediaQuery`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-css-baseline#usemediaquery)フックと[`prefers-color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme)のメディアクエリーで使えます。
 
 次のデモは、利用者のOSやブラウザの設定にある好みを確かめる方法を示します。
 
