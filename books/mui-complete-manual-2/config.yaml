@@ -1,7 +1,7 @@
 title: "MUI完全日本語マニュアル（2）部品：入力とデータの表示"
 summary: "MUI（Material UI）v9.6の公式ドキュメントを日本語に訳し、注釈を足したリファレンスの2冊めです。部品のうち、入力（Autocomplete、Button、Checkbox、Select、Slider、Text Fieldなど）とデータの表示（Avatar、Chip、List、Table、Typographyなど）のページと、そのAPIリファレンスを収めています。デモは画面の見本とコードで載せています。MUI公式の翻訳ではなく、有志による非公式の翻訳です。"
 topics: ["mui", "react", "typescript", "css", "frontend"]
-published: false
+published: true
 price: 0
 chapters:
   - intro
