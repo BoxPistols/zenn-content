@@ -72,6 +72,7 @@ chapters:
   - ref-migrating-from-jss
   - ref-migration-old
   - ref-discover
+  - key-palette-primary
   - choosing
   - one-off-sx
   - loop-sx-to-styled
