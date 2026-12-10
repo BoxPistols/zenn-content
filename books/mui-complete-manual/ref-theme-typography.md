@@ -5,6 +5,8 @@ title: "カスタマイズ：タイポグラフィ"
 :::message
 この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Typography](https://mui.com/material-ui/customization/typography/)
+
+デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # タイポグラフィ（Typography）
@@ -143,6 +145,10 @@ const theme = createTheme({
 ```
 
 デモ「CustomResponsiveFontSizes」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/typography/#responsive-font-sizes)）
+
+```html-embed
+<div class="mui-demo"><h3 class="MuiTypography-root MuiTypography-h3 css-1emk2jq">Responsive h3</h3></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1emk2jq{margin:0px;font-size:1.2rem}@media (min-width: 600px){.css-1emk2jq{font-size:1.5rem}}@media (min-width: 900px){.css-1emk2jq{font-size:2rem}}</style>
+```
 
 ```tsx
 <ThemeProvider theme={theme}>
@@ -306,6 +312,10 @@ theme = responsiveFontSizes(theme);
 
 デモ「ResponsiveFontSizes」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/typography/#responsive-font-sizes)）
 
+```html-embed
+<div class="mui-demo"><div><h3 class="MuiTypography-root MuiTypography-h3 css-g1s2t4">Responsive h3</h3><h4 class="MuiTypography-root MuiTypography-h4 css-ie0da9">Responsive h4</h4><h5 class="MuiTypography-root MuiTypography-h5 css-1rc606w">Responsive h5</h5></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-g1s2t4{margin:0px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:2rem;line-height:1.167;letter-spacing:0em}@media (min-width: 600px){.css-g1s2t4{font-size:2.5707rem}}@media (min-width: 900px){.css-g1s2t4{font-size:2.7849rem}}@media (min-width: 1200px){.css-g1s2t4{font-size:3rem}}.css-ie0da9{margin:0px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1.5625rem;line-height:1.235;letter-spacing:0.00735em}@media (min-width: 600px){.css-ie0da9{font-size:1.8219rem}}@media (min-width: 900px){.css-ie0da9{font-size:2.0243rem}}@media (min-width: 1200px){.css-ie0da9{font-size:2.125rem}}.css-1rc606w{margin:0px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1.25rem;line-height:1.334;letter-spacing:0em}@media (min-width: 600px){.css-1rc606w{font-size:1.3118rem}}@media (min-width: 900px){.css-1rc606w{font-size:1.4993rem}}@media (min-width: 1200px){.css-1rc606w{font-size:1.5rem}}</style>
+```
+
 ```tsx
 <ThemeProvider theme={theme}>
   <Typography variant="h3">Responsive h3</Typography>
@@ -373,6 +383,10 @@ html {
 
 デモ「FontSizeTheme」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/typography/#html-font-size)）
 
+```html-embed
+<div class="mui-demo"><p class="MuiTypography-root MuiTypography-body1 css-cc27j1">body1</p></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-cc27j1{margin:0px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1.6rem;line-height:1.5;letter-spacing:0.00938em}</style>
+```
+
 ```tsx
 <ThemeProvider theme={theme}>
   <Typography>body1</Typography>
@@ -438,6 +452,10 @@ const theme = createTheme({
 ```
 
 デモ「TypographyVariants」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/typography/#variants)）
+
+```html-embed
+<div class="mui-demo"><div><h6 class="MuiTypography-root MuiTypography-subtitle1 css-a4ob6d">subtitle</h6><p class="MuiTypography-root MuiTypography-body1 css-1xtdmd">body1</p><span class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1a959z4" role="button" style="text-align: center;">Button</span></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-1a959z4{--variant-textColor:#1976d2;display:inline-flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-style:italic;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.css-1a959z4:hover{--variant-textBg:rgba(25, 118, 210, 0.04)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-a4ob6d{margin:0px;font-size:12px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;line-height:1.75;letter-spacing:0.00938em}.css-1xtdmd{margin:0px;font-weight:500;font-family:Roboto,Helvetica,Arial,sans-serif;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.css-1a959z4.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-1a959z4{print-color-adjust:exact}}.css-1a959z4:hover{text-decoration:none}.css-1a959z4.Mui-disabled{color:rgba(0,0,0,0.26)}</style>
+```
 
 ```tsx
 <ThemeProvider theme={theme}>
@@ -563,6 +581,10 @@ declare module '@mui/material/Typography' {
 手順4. 新しいバリアントを使う
 
 デモ「TypographyCustomVariant」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/typography/#adding-disabling-variants)）
+
+```html-embed
+<div class="mui-demo"><div class="MuiBox-root css-16y0hlj"><h1 class="MuiTypography-root MuiTypography-poster css-1xjtgt5">poster</h1><h3 class="MuiTypography-root MuiTypography-h3 css-54ro1u">h3</h3></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-16y0hlj > *{display:block}.css-1xjtgt5{margin:0px;font-size:4rem;color:indianred}.css-54ro1u{margin:0px}</style>
+```
 
 ```tsx
 <ThemeProvider theme={theme}>

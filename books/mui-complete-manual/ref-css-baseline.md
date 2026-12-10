@@ -10,6 +10,8 @@ title: "部品：CSS Baseline・InitColorSchemeScript・useMediaQuery"
 - [CssBaseline API](https://mui.com/material-ui/api/css-baseline/)
 - [InitColorSchemeScript API](https://mui.com/material-ui/api/init-color-scheme-script/)
 - [ScopedCssBaseline API](https://mui.com/material-ui/api/scoped-css-baseline/)
+
+デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # CSSの基準（CSS Baseline）
@@ -301,6 +303,10 @@ const theme = createTheme({
 
 デモ「SimpleMediaQuery」（[公式サイトで動きを見る](https://mui.com/material-ui/react-use-media-query/#basic-media-query)）
 
+```html-embed
+<div class="mui-demo"><span>(min-width:600px) matches: true</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```
+
 ```tsx
 <span>{`(min-width:600px) matches: ${matches}`}</span>
 ```
@@ -338,6 +344,10 @@ function MyComponent() {
 ```
 
 デモ「ThemeHelper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-use-media-query/#using-breakpoint-helpers)）
+
+```html-embed
+<div class="mui-demo"><span>theme.breakpoints.up('sm') matches: true</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```
 
 ```tsx
 <ThemeProvider theme={theme}>
@@ -388,6 +398,10 @@ function MyComponent() {
 [json2mq](https://github.com/akiran/json2mq)を使うと、JavaScriptのオブジェクトからメディアクエリの文字列を作れます。
 
 デモ「JavaScriptMedia」（[公式サイトで動きを見る](https://mui.com/material-ui/react-use-media-query/#using-javascript-syntax)）
+
+```html-embed
+<div class="mui-demo"><span>{ minWidth: 600 } matches: true</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```
 
 ```tsx
 <span>{`{ minWidth: 600 } matches: ${matches}`}</span>
@@ -523,6 +537,10 @@ function handleRender(req, res) {
 
 デモ「ServerSide」（[公式サイトで動きを見る](https://mui.com/material-ui/react-use-media-query/#server-side-rendering)）
 
+```html-embed
+<div class="mui-demo"><span>(min-width:600px) matches: true</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```
+
 ```tsx
 <ThemeProvider<Theme>
   theme={{
@@ -584,6 +602,10 @@ export default function ServerSide() {
 高階コンポーネントの`withWidth()`は、ページの画面の幅を注入します。同じ動きは、`useWidth`のフックで再現できます。
 
 デモ「UseWidth」（[公式サイトで動きを見る](https://mui.com/material-ui/react-use-media-query/#migrating-from-withwidth)）
+
+```html-embed
+<div class="mui-demo"><span>width: sm</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;box-sizing:border-box;text-size-adjust:100%}*,::before,::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0px;color:var(--mui-palette-text-primary);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```
 
 ```tsx
 <ThemeProvider theme={theme}>
