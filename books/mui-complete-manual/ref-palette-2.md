@@ -9,241 +9,10 @@ title: "カスタマイズ：カラーとパレット（2/2）"
 デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
-デモ「TonalOffset」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/palette/#tonal-offset)）
-
-```html-embed
-<div class="mui-demo"><div class="MuiStack-root css-1byxp99"><div class="MuiStack-root css-zwd3xv"><span><b>Default tonal offset</b></span><span>0.2</span><div class="MuiStack-root css-5ax1kt"><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">light</p><div class="MuiBox-root css-b1yc6e"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">main</p><div class="MuiBox-root css-ymjuyb"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">dark</p><div class="MuiBox-root css-1bcxhq5"></div></div></div></div><div class="MuiStack-root css-zwd3xv"><span><b>Higher tonal offset</b></span><span>0.5</span><div class="MuiStack-root css-5ax1kt"><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">light</p><div class="MuiBox-root css-10uy2f8"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">main</p><div class="MuiBox-root css-ymjuyb"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">dark</p><div class="MuiBox-root css-1r65ye6"></div></div></div></div><div class="MuiStack-root css-zwd3xv"><span><b>Asymmetric tonal offset</b></span><span>{ light: 0.1, dark: 0.9 }</span><div class="MuiStack-root css-5ax1kt"><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">light</p><div class="MuiBox-root css-4raq13"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">main</p><div class="MuiBox-root css-ymjuyb"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">dark</p><div class="MuiBox-root css-1hvgltv"></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1byxp99{display:flex;flex-direction:column;gap:calc(8 * var(--mui-spacing))}@media (min-width:0px){.css-1byxp99{flex-direction:column}}@media (min-width:600px){.css-1byxp99{flex-direction:row}}.css-zwd3xv{display:flex;flex-direction:column;gap:8px;align-items:center}.css-5ax1kt{display:flex;flex-direction:row;gap:8px}.css-dvxtzn{display:flex;flex-direction:column;align-items:center}.css-bxmwoh{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.css-b1yc6e{background-color:rgb(77, 171, 245);width:40px;height:20px}.css-ymjuyb{background-color:#2196f3;width:40px;height:20px}.css-1bcxhq5{background-color:rgb(23, 105, 170);width:40px;height:20px}.css-10uy2f8{background-color:rgb(144, 202, 249);width:40px;height:20px}.css-1r65ye6{background-color:rgb(8, 37, 60);width:40px;height:20px}.css-4raq13{background-color:rgb(55, 160, 244);width:40px;height:20px}.css-1hvgltv{background-color:rgb(3, 14, 24);width:40px;height:20px}</style>
-```
-
-```tsx
-<ThemeProvider theme={defaultTonalOffsetTheme}>
-  <ColorShowcase title="Default tonal offset" color="primary" />
-</ThemeProvider>
-<ThemeProvider theme={higherTonalOffsetTheme}>
-  <ColorShowcase title="Higher tonal offset" color="primary" />
-</ThemeProvider>
-<ThemeProvider theme={asymmetricTonalOffsetTheme}>
-  <ColorShowcase title="Asymmetric tonal offset" color="primary" />
-</ThemeProvider>
-```
-
-:::details TonalOffset.tsx（コードの全体、86行）
-```tsx:TonalOffset.tsx
-import { createTheme, ThemeProvider, useTheme } from '@mui/material/styles';
-import { blue } from '@mui/material/colors';
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-
-const defaultTonalOffsetTheme = createTheme({
-  palette: {
-    primary: {
-      main: blue[500],
-    },
-  },
-});
-
-const higherTonalOffsetTheme = createTheme({
-  palette: {
-    primary: {
-      main: blue[500],
-    },
-    tonalOffset: 0.5,
-  },
-});
-
-const asymmetricTonalOffsetTheme = createTheme({
-  palette: {
-    primary: {
-      main: blue[500],
-    },
-    tonalOffset: {
-      light: 0.1,
-      dark: 0.9,
-    },
-  },
-});
-
-function ColorShowcase({ title, color }: { title: string; color: string }) {
-  const {
-    palette: { tonalOffset },
-  } = useTheme();
-
-  let caption;
-  if (typeof tonalOffset === 'number') {
-    caption = tonalOffset;
-  } else {
-    caption = `{ light: ${tonalOffset.light}, dark: ${tonalOffset.dark} }`;
-  }
-
-  return (
-    <Stack sx={{ gap: 1, alignItems: 'center' }}>
-      <span>
-        <b>{title}</b>
-      </span>
-      <span>{caption}</span>
-      <Stack direction="row" sx={{ gap: 1 }}>
-        <Stack sx={{ alignItems: 'center' }}>
-          <Typography variant="body2">light</Typography>
-          <Box sx={{ bgcolor: `${color}.light`, width: 40, height: 20 }} />
-        </Stack>
-        <Stack sx={{ alignItems: 'center' }}>
-          <Typography variant="body2">main</Typography>
-          <Box sx={{ bgcolor: `${color}.main`, width: 40, height: 20 }} />
-        </Stack>
-        <Stack sx={{ alignItems: 'center' }}>
-          <Typography variant="body2">dark</Typography>
-          <Box sx={{ bgcolor: `${color}.dark`, width: 40, height: 20 }} />
-        </Stack>
-      </Stack>
-    </Stack>
-  );
-}
-
-export default function TonalOffset() {
-  return (
-    <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ gap: 8 }}>
-      <ThemeProvider theme={defaultTonalOffsetTheme}>
-        <ColorShowcase title="Default tonal offset" color="primary" />
-      </ThemeProvider>
-      <ThemeProvider theme={higherTonalOffsetTheme}>
-        <ColorShowcase title="Higher tonal offset" color="primary" />
-      </ThemeProvider>
-      <ThemeProvider theme={asymmetricTonalOffsetTheme}>
-        <ColorShowcase title="Asymmetric tonal offset" color="primary" />
-      </ThemeProvider>
-    </Stack>
-  );
-}
-```
-:::
-
-## 独自の色（Custom colors）
-
-:::message alert
-[既定の色](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-palette#%E6%97%A2%E5%AE%9A%E3%81%AE%E8%89%B2%EF%BC%88default-colors%EF%BC%89)と違い、独自の色のトークンは自動では計算されません。
-:::
-
-独自の色を足すには、トークンを手で書くか、`augmentColor`のユーティリティで作る必要があります。
-
-### トークンを手で書く（Provide tokens manually）
-
-最も単純な方法は、すべてのトークン（`main`・`light`・`dark`・`contrastText`）を手で書くことです。
-
-```jsx
-import { createTheme } from '@mui/material/styles';
-
-const theme = createTheme({
-  palette: {
-    ochre: {
-      main: '#E3D026',
-      light: '#E9DB5D',
-      dark: '#A29415',
-      contrastText: '#242105',
-    },
-  },
-});
-```
-
-デモ「ManuallyProvideCustomColor」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/palette/#provide-tokens-manually)）
-
-```html-embed
-<div class="mui-demo"><div class="MuiStack-root css-mlggcq"><span class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorOchre css-auh1ln" role="button" style="text-align: center;">Ochre</span><div class="MuiStack-root css-5ax1kt"><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">light</p><div class="MuiBox-root css-1rzyd18"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">main</p><div class="MuiBox-root css-1hyl7pn"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">dark</p><div class="MuiBox-root css-53fo87"></div></div></div></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-auh1ln{--variant-containedColor:#242105;--variant-containedBg:#E3D026;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-mlggcq{display:flex;flex-direction:column;gap:16px;align-items:center}.css-auh1ln.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-auh1ln{color-adjust:exact}}.css-auh1ln:hover{text-decoration:none}.css-auh1ln.Mui-disabled{color:rgba(0, 0, 0, 0.26)}.css-auh1ln:hover{box-shadow:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12)}@media (hover: none){.css-auh1ln:hover{box-shadow:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}}.css-auh1ln:active{box-shadow:0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)}.css-auh1ln.Mui-focusVisible{box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12)}.css-auh1ln.Mui-disabled{color:rgba(0, 0, 0, 0.26);box-shadow:none;background-color:rgba(0, 0, 0, 0.12)}@media (hover: hover){.css-auh1ln:hover{--variant-containedBg:#A29415;--variant-textBg:rgba(227, 208, 38, 0.04);--variant-outlinedBorder:#E3D026;--variant-outlinedBg:rgba(227, 208, 38, 0.04)}}.css-5ax1kt{display:flex;flex-direction:row;gap:8px}.css-dvxtzn{display:flex;flex-direction:column;align-items:center}.css-bxmwoh{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.css-1rzyd18{background-color:#E9DB5D;width:40px;height:20px}.css-1hyl7pn{background-color:#E3D026;width:40px;height:20px}.css-53fo87{background-color:#A29415;width:40px;height:20px}</style>
-```
-
-:::details ManuallyProvideCustomColor.tsx（コード、60行）
-```tsx:ManuallyProvideCustomColor.tsx
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import Button from '@mui/material/Button';
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-
-// Augment the palette to include an ochre color
-declare module '@mui/material/styles' {
-  interface Palette {
-    ochre: Palette['primary'];
-  }
-
-  interface PaletteOptions {
-    ochre?: PaletteOptions['primary'];
-  }
-}
-
-// Update the Button's color options to include an ochre option
-declare module '@mui/material/Button' {
-  interface ButtonPropsColorOverrides {
-    ochre: true;
-  }
-}
-
-const theme = createTheme({
-  palette: {
-    ochre: {
-      main: '#E3D026',
-      light: '#E9DB5D',
-      dark: '#A29415',
-      contrastText: '#242105',
-    },
-  },
-});
-
-export default function ManuallyProvideCustomColor() {
-  return (
-    <ThemeProvider theme={theme}>
-      <Stack sx={{ gap: 2, alignItems: 'center' }}>
-        <Button variant="contained" color="ochre">
-          Ochre
-        </Button>
-        <Stack direction="row" sx={{ gap: 1 }}>
-          <Stack sx={{ alignItems: 'center' }}>
-            <Typography variant="body2">light</Typography>
-            <Box sx={{ bgcolor: 'ochre.light', width: 40, height: 20 }} />
-          </Stack>
-          <Stack sx={{ alignItems: 'center' }}>
-            <Typography variant="body2">main</Typography>
-            <Box sx={{ bgcolor: 'ochre.main', width: 40, height: 20 }} />
-          </Stack>
-          <Stack sx={{ alignItems: 'center' }}>
-            <Typography variant="body2">dark</Typography>
-            <Box sx={{ bgcolor: 'ochre.dark', width: 40, height: 20 }} />
-          </Stack>
-        </Stack>
-      </Stack>
-    </ThemeProvider>
-  );
-}
-```
-:::
-
-:::message
-対応している色の形式は、`hex`・`rgb`・`hsl`です。`oklch`のようなほかの形式を使いたいときは、[ネイティブの色](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-css-variables#css%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E%E5%A4%89%E6%95%B0%E3%81%A8%E3%83%8D%E3%82%A4%E3%83%86%E3%82%A3%E3%83%96%E3%81%AE%E8%89%B2%EF%BC%88css-theme-variables---native-color%EF%BC%89)の機能を有効にする必要があります。
-:::
-
-色を加工する必要があるときのために、`@mui/material/styles`は[いくつかのユーティリティ](https://github.com/mui/material-ui/blob/v9.x/packages/mui-material/src/styles/index.d.ts#L52-L67)を用意しています。次の例は、`alpha()`と`getContrastRatio()`のユーティリティを使い、不透明度でトークンを決める例です。
-
-```jsx
-import { createTheme, alpha, getContrastRatio } from '@mui/material/styles';
-
-const violetBase = '#7F00FF';
-const violetMain = alpha(violetBase, 0.7);
-
-const theme = createTheme({
-  palette: {
-    violet: {
-      main: violetMain,
-      light: alpha(violetBase, 0.5),
-      dark: alpha(violetBase, 0.9),
-      contrastText: getContrastRatio(violetMain, '#fff') > 4.5 ? '#fff' : '#111',
-    },
-  },
-});
-```
-
 デモ「UsingStylesUtils」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/palette/#provide-tokens-manually)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiStack-root css-mlggcq"><span class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorViolet css-daz35q" role="button" style="text-align: center;">Violet</span><div class="MuiStack-root css-5ax1kt"><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">light</p><div class="MuiBox-root css-1y6jfdj"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">main</p><div class="MuiBox-root css-1kblyps"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">dark</p><div class="MuiBox-root css-qq6rog"></div></div></div></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-daz35q{--variant-containedColor:#fff;--variant-containedBg:rgba(127, 0, 255, 0.7);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-mlggcq{display:flex;flex-direction:column;gap:16px;align-items:center}.css-daz35q.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-daz35q{color-adjust:exact}}.css-daz35q:hover{text-decoration:none}.css-daz35q.Mui-disabled{color:rgba(0, 0, 0, 0.26)}.css-daz35q:hover{box-shadow:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12)}@media (hover: none){.css-daz35q:hover{box-shadow:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}}.css-daz35q:active{box-shadow:0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)}.css-daz35q.Mui-focusVisible{box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12)}.css-daz35q.Mui-disabled{color:rgba(0, 0, 0, 0.26);box-shadow:none;background-color:rgba(0, 0, 0, 0.12)}@media (hover: hover){.css-daz35q:hover{--variant-containedBg:rgba(127, 0, 255, 0.9);--variant-textBg:rgba(127, 0, 255, 0.04);--variant-outlinedBorder:rgba(127, 0, 255, 0.7);--variant-outlinedBg:rgba(127, 0, 255, 0.04)}}.css-5ax1kt{display:flex;flex-direction:row;gap:8px}.css-dvxtzn{display:flex;flex-direction:column;align-items:center}.css-bxmwoh{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.css-1y6jfdj{background-color:rgba(127, 0, 255, 0.5);width:40px;height:20px}.css-1kblyps{background-color:rgba(127, 0, 255, 0.7);width:40px;height:20px}.css-qq6rog{background-color:rgba(127, 0, 255, 0.9);width:40px;height:20px}</style>
+<div class="mui-demo"><div class="x1"><span class="x0" role="button" style="text-align: center;">Violet</span><div class="x2"><div class="x3"><p class="x4">light</p><div class="x5"></div></div><div class="x3"><p class="x4">main</p><div class="x6"></div></div><div class="x3"><p class="x4">dark</p><div class="x7"></div></div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:rgba(127,0,255,0.7);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x3,.x2{display:flex}.x1,.x3{flex-direction:column}.x1{gap:16px;align-items:center}.x3{align-items:center}.x2{flex-direction:row;gap:8px}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x5{background-color:rgba(127,0,255,0.5);width:40px;height:20px}.x6{background-color:rgba(127,0,255,0.7);width:40px;height:20px}.x7{background-color:rgba(127,0,255,0.9);width:40px;height:20px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 :::details UsingStylesUtils.tsx（コード、68行）
@@ -347,7 +116,7 @@ theme = createTheme(theme, {
 デモ「UsingAugmentColor」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/palette/#generate-tokens-using-augmentcolor-utility)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiStack-root css-mlggcq"><span class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorSalmon css-zjsn75" role="button" style="text-align: center;">Salmon</span><div class="MuiStack-root css-5ax1kt"><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">light</p><div class="MuiBox-root css-qnaivh"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">main</p><div class="MuiBox-root css-1du0hq1"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">dark</p><div class="MuiBox-root css-1wtklea"></div></div></div></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-zjsn75{--variant-containedColor:#fff;--variant-containedBg:#FF5733;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-mlggcq{display:flex;flex-direction:column;gap:16px;align-items:center}.css-zjsn75.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-zjsn75{color-adjust:exact}}.css-zjsn75:hover{text-decoration:none}.css-zjsn75.Mui-disabled{color:rgba(0, 0, 0, 0.26)}.css-zjsn75:hover{box-shadow:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12)}@media (hover: none){.css-zjsn75:hover{box-shadow:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}}.css-zjsn75:active{box-shadow:0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)}.css-zjsn75.Mui-focusVisible{box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12)}.css-zjsn75.Mui-disabled{color:rgba(0, 0, 0, 0.26);box-shadow:none;background-color:rgba(0, 0, 0, 0.12)}@media (hover: hover){.css-zjsn75:hover{--variant-containedBg:rgb(178, 60, 35);--variant-textBg:rgba(255, 87, 51, 0.04);--variant-outlinedBorder:#FF5733;--variant-outlinedBg:rgba(255, 87, 51, 0.04)}}.css-5ax1kt{display:flex;flex-direction:row;gap:8px}.css-dvxtzn{display:flex;flex-direction:column;align-items:center}.css-bxmwoh{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.css-qnaivh{background-color:rgb(255, 120, 91);width:40px;height:20px}.css-1du0hq1{background-color:#FF5733;width:40px;height:20px}.css-1wtklea{background-color:rgb(178, 60, 35);width:40px;height:20px}</style>
+<div class="mui-demo"><div class="x1"><span class="x0" role="button" style="text-align: center;">Salmon</span><div class="x2"><div class="x3"><p class="x4">light</p><div class="x5"></div></div><div class="x3"><p class="x4">main</p><div class="x6"></div></div><div class="x3"><p class="x4">dark</p><div class="x7"></div></div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:#FF5733;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x3,.x2{display:flex}.x1,.x3{flex-direction:column}.x1{gap:16px;align-items:center}.x3{align-items:center}.x2{flex-direction:row;gap:8px}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x5{background-color:rgb(255,120,91);width:40px;height:20px}.x6{background-color:#FF5733;width:40px;height:20px}.x7{background-color:rgb(178,60,35);width:40px;height:20px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 :::details UsingAugmentColor.tsx（コード、66行）
@@ -486,7 +255,7 @@ const theme = createTheme({
 デモ「AddingColorTokens」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/palette/#adding-color-tokens)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiStack-root css-5ax1kt"><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">light</p><div class="MuiBox-root css-f1l708"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">main</p><div class="MuiBox-root css-ymjuyb"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">dark</p><div class="MuiBox-root css-vefgja"></div></div><div class="MuiStack-root css-dvxtzn"><p class="MuiTypography-root MuiTypography-body2 css-bxmwoh">darker</p><div class="MuiBox-root css-1vulueu"></div></div></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-5ax1kt{display:flex;flex-direction:row;gap:8px}.css-dvxtzn{display:flex;flex-direction:column;align-items:center}.css-bxmwoh{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.css-f1l708{background-color:#64b5f6;width:40px;height:20px}.css-ymjuyb{background-color:#2196f3;width:40px;height:20px}.css-vefgja{background-color:#1976d2;width:40px;height:20px}.css-1vulueu{background-color:#0d47a1;width:40px;height:20px}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><p class="x2">light</p><div class="x3"></div></div><div class="x1"><p class="x2">main</p><div class="x4"></div></div><div class="x1"><p class="x2">dark</p><div class="x5"></div></div><div class="x1"><p class="x2">darker</p><div class="x6"></div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:row;gap:8px}.x1{flex-direction:column;align-items:center}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x3{background-color:#64b5f6;width:40px;height:20px}.x4{background-color:#2196f3;width:40px;height:20px}.x5{background-color:#1976d2;width:40px;height:20px}.x6{background-color:#0d47a1;width:40px;height:20px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 :::details AddingColorTokens.tsx（コード、51行）

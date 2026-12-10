@@ -1,119 +1,18 @@
 ---
-title: "部品：Stepper・Speed Dial（2/7）"
+title: "部品：Stepper・Speed Dial（2/5）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので7章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので5章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Stepper](https://mui.com/material-ui/react-stepper/)
 
 デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
-デモ「HorizontalLinearAlternativeLabelStepper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stepper/#alternative-label)）
-
-```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-8atqhb"><ol class="MuiStepper-root MuiStepper-horizontal MuiStepper-alternativeLabel css-1ji4vc9"><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel Mui-completed css-10oaqdv"><span class="MuiStepLabel-root MuiStepLabel-horizontal MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-completed MuiStepLabel-alternativeLabel css-y60zf6"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiStepIcon-root Mui-completed css-m2njby" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-2 17l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"></path></svg></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-completed MuiStepLabel-alternativeLabel css-2brfpq">Select master blaster campaign settings</span></span></span></li><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-10oaqdv"><div class="MuiStepConnector-root MuiStepConnector-horizontal MuiStepConnector-alternativeLabel Mui-active css-1ssdz5r"><span class="MuiStepConnector-line css-mvc7ld"></span></div><span class="MuiStepLabel-root MuiStepLabel-horizontal MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-active MuiStepLabel-alternativeLabel css-y60zf6"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiStepIcon-root Mui-active css-m2njby" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="MuiStepIcon-text css-1bwcqui" x="12" y="12" text-anchor="middle" dominant-baseline="central">2</text></svg></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-active MuiStepLabel-alternativeLabel css-2brfpq">Create an ad group</span></span></span></li><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-10oaqdv"><div class="MuiStepConnector-root MuiStepConnector-horizontal MuiStepConnector-alternativeLabel Mui-disabled css-1ssdz5r"><span class="MuiStepConnector-line css-mvc7ld"></span></div><span class="MuiStepLabel-root MuiStepLabel-horizontal Mui-disabled MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-disabled MuiStepLabel-alternativeLabel css-y60zf6"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiStepIcon-root css-m2njby" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="MuiStepIcon-text css-1bwcqui" x="12" y="12" text-anchor="middle" dominant-baseline="central">3</text></svg></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-disabled MuiStepLabel-alternativeLabel css-2brfpq">Create an ad</span></span></span></li></ol></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-error-main:#d32f2f;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-text-secondary:rgba(0, 0, 0, 0.6);--mui-palette-text-disabled:rgba(0, 0, 0, 0.38);--mui-palette-background-default:#fff;--mui-palette-StepConnector-border:var(--mui-palette-grey-400, #bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0, 0, 0, 0.87);--mui-palette-error-main:#f44336;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255, 255, 255, 0.7);--mui-palette-text-disabled:rgba(255, 255, 255, 0.5);--mui-palette-background-default:#121212;--mui-palette-StepConnector-border:var(--mui-palette-grey-600, #757575);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-8atqhb{width:100%}.css-1ji4vc9{display:flex;list-style:none;margin:0;padding:0;flex-direction:row;align-items:center;align-items:flex-start}.css-10oaqdv{flex:1;position:relative}.css-190asdv{display:flex;align-items:center;flex-direction:column}.css-190asdv.Mui-disabled{cursor:default}.css-y60zf6{flex-shrink:0;display:flex;padding-right:8px}.css-y60zf6.MuiStepLabel-alternativeLabel{padding-right:0}.css-m2njby{user-select:none;width:1em;height:1em;display:inline-block;flex-shrink:0;transition:fill 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:1.5rem;display:block;transition:color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;color:var(--mui-palette-text-disabled)}.css-m2njby.Mui-completed,.css-m2njby.Mui-active{color:var(--mui-palette-primary-main)}.css-m2njby.Mui-error{color:var(--mui-palette-error-main)}.css-n26x4x{width:100%;color:var(--mui-palette-text-secondary)}.css-n26x4x.MuiStepLabel-alternativeLabel{text-align:center}.css-2brfpq{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block;transition:color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms}.css-2brfpq.Mui-active,.css-2brfpq.Mui-completed{color:var(--mui-palette-text-primary);font-weight:500}.css-2brfpq.MuiStepLabel-alternativeLabel{margin-top:16px}.css-2brfpq.Mui-error{color:var(--mui-palette-error-main)}.css-1ssdz5r{flex:1 1 auto;position:absolute;top:12px;left:calc(-50% + 20px);right:calc(50% + 20px)}.css-mvc7ld{display:block;border-color:var(--mui-palette-StepConnector-border);border-top-style:solid;border-top-width:1px}.css-1bwcqui{fill:var(--mui-palette-primary-contrastText);font-size:0.75rem;font-family:"Roboto","Helvetica","Arial",sans-serif}</style>
-```
-
-```tsx
-<Stepper activeStep={1} alternativeLabel>
-  {steps.map((label) => (
-    <Step key={label}>
-      <StepLabel>{label}</StepLabel>
-    </Step>
-  ))}
-</Stepper>
-```
-
-:::details HorizontalLinearAlternativeLabelStepper.tsx（コードの全体、24行）
-```tsx:HorizontalLinearAlternativeLabelStepper.tsx
-import Box from '@mui/material/Box';
-import Stepper from '@mui/material/Stepper';
-import Step from '@mui/material/Step';
-import StepLabel from '@mui/material/StepLabel';
-
-const steps = [
-  'Select master blaster campaign settings',
-  'Create an ad group',
-  'Create an ad',
-];
-
-export default function HorizontalLinearAlternativeLabelStepper() {
-  return (
-    <Box sx={{ width: '100%' }}>
-      <Stepper activeStep={1} alternativeLabel>
-        {steps.map((label) => (
-          <Step key={label}>
-            <StepLabel>{label}</StepLabel>
-          </Step>
-        ))}
-      </Stepper>
-    </Box>
-  );
-}
-```
-:::
-
-### エラーのあるステップ（Error step）
-
-デモ「HorizontalStepperWithError」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stepper/#error-step)）
-
-```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-8atqhb"><ol class="MuiStepper-root MuiStepper-horizontal css-1ljusek"><li class="MuiStep-root MuiStep-horizontal Mui-completed css-1mpe3oq"><span class="MuiStepLabel-root MuiStepLabel-horizontal css-1rpwit6"><span class="MuiStepLabel-iconContainer Mui-completed css-y60zf6"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiStepIcon-root Mui-completed css-m2njby" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-2 17l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"></path></svg></span><span class="MuiStepLabel-labelContainer css-n26x4x"><span class="MuiStepLabel-label Mui-completed css-2brfpq">Select campaign settings</span></span></span></li><li class="MuiStep-root MuiStep-horizontal css-1bf99ip"><div class="MuiStepConnector-root MuiStepConnector-horizontal Mui-active css-xnsvr3"><span class="MuiStepConnector-line css-mvc7ld"></span></div><span class="MuiStepLabel-root MuiStepLabel-horizontal Mui-error css-1rpwit6"><span class="MuiStepLabel-iconContainer Mui-active Mui-error css-y60zf6"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiStepIcon-root Mui-active Mui-error css-m2njby" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path></svg></span><span class="MuiStepLabel-labelContainer css-n26x4x"><span class="MuiStepLabel-label Mui-active Mui-error css-2brfpq">Create an ad group</span><span class="MuiTypography-root MuiTypography-caption css-1moqa4e">Alert message</span></span></span></li><li class="MuiStep-root MuiStep-horizontal css-uygpy"><div class="MuiStepConnector-root MuiStepConnector-horizontal Mui-disabled css-xnsvr3"><span class="MuiStepConnector-line css-mvc7ld"></span></div><span class="MuiStepLabel-root MuiStepLabel-horizontal Mui-disabled css-1rpwit6"><span class="MuiStepLabel-iconContainer Mui-disabled css-y60zf6"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiStepIcon-root css-m2njby" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="MuiStepIcon-text css-1bwcqui" x="12" y="12" text-anchor="middle" dominant-baseline="central">3</text></svg></span><span class="MuiStepLabel-labelContainer css-n26x4x"><span class="MuiStepLabel-label Mui-disabled css-2brfpq">Create an ad</span></span></span></li></ol></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-error-main:#d32f2f;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-text-secondary:rgba(0, 0, 0, 0.6);--mui-palette-text-disabled:rgba(0, 0, 0, 0.38);--mui-palette-background-default:#fff;--mui-palette-StepConnector-border:var(--mui-palette-grey-400, #bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0, 0, 0, 0.87);--mui-palette-error-main:#f44336;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255, 255, 255, 0.7);--mui-palette-text-disabled:rgba(255, 255, 255, 0.5);--mui-palette-background-default:#121212;--mui-palette-StepConnector-border:var(--mui-palette-grey-600, #757575);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-8atqhb{width:100%}.css-1ljusek{display:flex;list-style:none;margin:0;padding:0;flex-direction:row;align-items:center;gap:8px}.css-1mpe3oq{padding-left:8px}.css-1rpwit6{display:flex;align-items:center}.css-1rpwit6.Mui-disabled{cursor:default}.css-y60zf6{flex-shrink:0;display:flex;padding-right:8px}.css-y60zf6.MuiStepLabel-alternativeLabel{padding-right:0}.css-m2njby{user-select:none;width:1em;height:1em;display:inline-block;flex-shrink:0;transition:fill 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:1.5rem;display:block;transition:color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;color:var(--mui-palette-text-disabled)}.css-m2njby.Mui-completed,.css-m2njby.Mui-active{color:var(--mui-palette-primary-main)}.css-m2njby.Mui-error{color:var(--mui-palette-error-main)}.css-n26x4x{width:100%;color:var(--mui-palette-text-secondary)}.css-n26x4x.MuiStepLabel-alternativeLabel{text-align:center}.css-2brfpq{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block;transition:color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms}.css-2brfpq.Mui-active,.css-2brfpq.Mui-completed{color:var(--mui-palette-text-primary);font-weight:500}.css-2brfpq.MuiStepLabel-alternativeLabel{margin-top:16px}.css-2brfpq.Mui-error{color:var(--mui-palette-error-main)}.css-1bf99ip{flex:1 1 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.css-xnsvr3{flex:1 1 auto}.css-mvc7ld{display:block;border-color:var(--mui-palette-StepConnector-border);border-top-style:solid;border-top-width:1px}.css-1moqa4e{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;color:var(--mui-palette-error-main)}.css-uygpy{padding-right:8px;flex:1 1 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.css-1bwcqui{fill:var(--mui-palette-primary-contrastText);font-size:0.75rem;font-family:"Roboto","Helvetica","Arial",sans-serif}</style>
-```
-
-```tsx:HorizontalStepperWithError.tsx
-import * as React from 'react';
-import Box from '@mui/material/Box';
-import Stepper from '@mui/material/Stepper';
-import Step from '@mui/material/Step';
-import StepLabel from '@mui/material/StepLabel';
-import Typography from '@mui/material/Typography';
-
-const steps = ['Select campaign settings', 'Create an ad group', 'Create an ad'];
-
-export default function HorizontalStepperWithError() {
-  const isStepFailed = (step: number) => {
-    return step === 1;
-  };
-
-  return (
-    <Box sx={{ width: '100%' }}>
-      <Stepper activeStep={1}>
-        {steps.map((label, index) => {
-          const labelProps: {
-            optional?: React.ReactNode;
-            error?: boolean;
-          } = {};
-          if (isStepFailed(index)) {
-            labelProps.optional = (
-              <Typography variant="caption" color="error">
-                Alert message
-              </Typography>
-            );
-            labelProps.error = true;
-          }
-
-          return (
-            <Step key={label}>
-              <StepLabel {...labelProps}>{label}</StepLabel>
-            </Step>
-          );
-        })}
-      </Stepper>
-    </Box>
-  );
-}
-```
-
-### 横のステッパーをカスタマイズする（Customized horizontal stepper）
-
-コンポーネントをカスタマイズする例を示します。詳しくは[上書きのドキュメントのページ](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-customize#%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA%E3%81%AE%E6%96%B9%E6%B3%95%EF%BC%88how-to-customize%EF%BC%89)を参照してください。
-
 デモ「CustomizedSteppers」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stepper/#customized-horizontal-stepper)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiStack-root css-10pwqzs"><ol class="MuiStepper-root MuiStepper-horizontal MuiStepper-alternativeLabel css-1ji4vc9"><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel Mui-completed css-10oaqdv"><span class="MuiStepLabel-root MuiStepLabel-horizontal MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-completed MuiStepLabel-alternativeLabel css-y60zf6"><div class="css-u6gx95"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium QontoStepIcon-completedIcon css-iguwhy" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg></div></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-completed MuiStepLabel-alternativeLabel css-2brfpq">Select campaign settings</span></span></span></li><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-10oaqdv"><div class="MuiStepConnector-root MuiStepConnector-horizontal MuiStepConnector-alternativeLabel Mui-active css-1m77b7z"><span class="MuiStepConnector-line css-mvc7ld"></span></div><span class="MuiStepLabel-root MuiStepLabel-horizontal MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-active MuiStepLabel-alternativeLabel css-y60zf6"><div class="css-ky5owr"><div class="QontoStepIcon-circle"></div></div></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-active MuiStepLabel-alternativeLabel css-2brfpq">Create an ad group</span></span></span></li><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-10oaqdv"><div class="MuiStepConnector-root MuiStepConnector-horizontal MuiStepConnector-alternativeLabel Mui-disabled css-1m77b7z"><span class="MuiStepConnector-line css-mvc7ld"></span></div><span class="MuiStepLabel-root MuiStepLabel-horizontal Mui-disabled MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-disabled MuiStepLabel-alternativeLabel css-y60zf6"><div class="css-u6gx95"><div class="QontoStepIcon-circle"></div></div></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-disabled MuiStepLabel-alternativeLabel css-2brfpq">Create an ad</span></span></span></li></ol><ol class="MuiStepper-root MuiStepper-horizontal MuiStepper-alternativeLabel css-1ji4vc9"><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel Mui-completed css-10oaqdv"><span class="MuiStepLabel-root MuiStepLabel-horizontal MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-completed MuiStepLabel-alternativeLabel css-y60zf6"><div class="css-1fske78"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-iguwhy" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"></path></svg></div></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-completed MuiStepLabel-alternativeLabel css-2brfpq">Select campaign settings</span></span></span></li><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-10oaqdv"><div class="MuiStepConnector-root MuiStepConnector-horizontal MuiStepConnector-alternativeLabel Mui-active css-1p7727s"><span class="MuiStepConnector-line css-mvc7ld"></span></div><span class="MuiStepLabel-root MuiStepLabel-horizontal MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-active MuiStepLabel-alternativeLabel css-y60zf6"><div class="css-pemedv"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-iguwhy" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 9V7h-2v2h-2v2h2v2h2v-2h2V9zM8 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 1c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4m4.51-8.95C13.43 5.11 14 6.49 14 8s-.57 2.89-1.49 3.95C14.47 11.7 16 10.04 16 8s-1.53-3.7-3.49-3.95m4.02 9.78C17.42 14.66 18 15.7 18 17v3h2v-3c0-1.45-1.59-2.51-3.47-3.17"></path></svg></div></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-active MuiStepLabel-alternativeLabel css-2brfpq">Create an ad group</span></span></span></li><li class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-10oaqdv"><div class="MuiStepConnector-root MuiStepConnector-horizontal MuiStepConnector-alternativeLabel Mui-disabled css-1p7727s"><span class="MuiStepConnector-line css-mvc7ld"></span></div><span class="MuiStepLabel-root MuiStepLabel-horizontal Mui-disabled MuiStepLabel-alternativeLabel css-190asdv"><span class="MuiStepLabel-iconContainer Mui-disabled MuiStepLabel-alternativeLabel css-y60zf6"><div class="css-1qwb4ox"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-iguwhy" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 13H3V5h18z"></path></svg></div></span><span class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-n26x4x"><span class="MuiStepLabel-label Mui-disabled MuiStepLabel-alternativeLabel css-2brfpq">Create an ad</span></span></span></li></ol></div></div><style>:root{--mui-spacing:8px}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-error-main:#d32f2f;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-text-secondary:rgba(0, 0, 0, 0.6);--mui-palette-background-default:#fff;--mui-palette-StepConnector-border:var(--mui-palette-grey-400, #bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-error-main:#f44336;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255, 255, 255, 0.7);--mui-palette-background-default:#121212;--mui-palette-StepConnector-border:var(--mui-palette-grey-600, #757575);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-10pwqzs{display:flex;flex-direction:column;width:100%}.css-10pwqzs>:not(style):not(style){margin:0}.css-10pwqzs>:not(style)~:not(style){margin-top:calc(4 * var(--mui-spacing))}.css-1ji4vc9{display:flex;list-style:none;margin:0;padding:0;flex-direction:row;align-items:center;align-items:flex-start}.css-10oaqdv{flex:1;position:relative}.css-190asdv{display:flex;align-items:center;flex-direction:column}.css-190asdv.Mui-disabled{cursor:default}.css-y60zf6{flex-shrink:0;display:flex;padding-right:8px}.css-y60zf6.MuiStepLabel-alternativeLabel{padding-right:0}.css-u6gx95{color:#eaeaf0;display:flex;height:22px;align-items:center}.css-u6gx95 .QontoStepIcon-completedIcon{color:#784af4;z-index:1;font-size:18px}.css-u6gx95 .QontoStepIcon-circle{width:8px;height:8px;border-radius:50%;background-color:currentColor}*:where([data-theme="dark"]) .css-u6gx95{color:#616161}.css-iguwhy{user-select:none;width:1em;height:1em;display:inline-block;flex-shrink:0;transition:fill 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:1.5rem}.css-n26x4x{width:100%;color:var(--mui-palette-text-secondary)}.css-n26x4x.MuiStepLabel-alternativeLabel{text-align:center}.css-2brfpq{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block;transition:color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms}.css-2brfpq.Mui-active,.css-2brfpq.Mui-completed{color:var(--mui-palette-text-primary);font-weight:500}.css-2brfpq.MuiStepLabel-alternativeLabel{margin-top:16px}.css-2brfpq.Mui-error{color:var(--mui-palette-error-main)}.css-1m77b7z{flex:1 1 auto;position:absolute;top:12px;left:calc(-50% + 20px);right:calc(50% + 20px)}.css-1m77b7z.MuiStepConnector-alternativeLabel{top:10px;left:calc(-50% + 16px);right:calc(50% + 16px)}.css-1m77b7z.Mui-active .MuiStepConnector-line{border-color:#784af4}.css-1m77b7z.Mui-completed .MuiStepConnector-line{border-color:#784af4}.css-1m77b7z .MuiStepConnector-line{border-color:#eaeaf0;border-top-width:3px;border-radius:1px}*:where([data-theme="dark"]) .css-1m77b7z .MuiStepConnector-line{border-color:#424242}.css-mvc7ld{display:block;border-color:var(--mui-palette-StepConnector-border);border-top-style:solid;border-top-width:1px}.css-ky5owr{color:#eaeaf0;display:flex;height:22px;align-items:center;color:#784af4}.css-ky5owr .QontoStepIcon-completedIcon{color:#784af4;z-index:1;font-size:18px}.css-ky5owr .QontoStepIcon-circle{width:8px;height:8px;border-radius:50%;background-color:currentColor}*:where([data-theme="dark"]) .css-ky5owr{color:#616161}.css-1fske78{background-color:#ccc;z-index:1;color:#fff;width:50px;height:50px;display:flex;border-radius:50%;justify-content:center;align-items:center;background-image:linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)}*:where([data-theme="dark"]) .css-1fske78{background-color:#616161}.css-1p7727s{flex:1 1 auto;position:absolute;top:12px;left:calc(-50% + 20px);right:calc(50% + 20px)}.css-1p7727s.MuiStepConnector-alternativeLabel{top:22px}.css-1p7727s.Mui-active .MuiStepConnector-line{background-image:linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)}.css-1p7727s.Mui-completed .MuiStepConnector-line{background-image:linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)}.css-1p7727s .MuiStepConnector-line{height:3px;border:0;background-color:#eaeaf0;border-radius:1px}*:where([data-theme="dark"]) .css-1p7727s .MuiStepConnector-line{background-color:#424242}.css-pemedv{background-color:#ccc;z-index:1;color:#fff;width:50px;height:50px;display:flex;border-radius:50%;justify-content:center;align-items:center;background-image:linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%);box-shadow:0 4px 10px 0 rgba(0,0,0,.25)}*:where([data-theme="dark"]) .css-pemedv{background-color:#616161}.css-1qwb4ox{background-color:#ccc;z-index:1;color:#fff;width:50px;height:50px;display:flex;border-radius:50%;justify-content:center;align-items:center}*:where([data-theme="dark"]) .css-1qwb4ox{background-color:#616161}</style>
+<div class="mui-demo"><div class="x0"><ol class="x1"><li class="Mui-completed x2"><span class="MuiStepLabel-alternativeLabel x3"><span class="Mui-completed MuiStepLabel-alternativeLabel x4"><div class="x5"><svg class="QontoStepIcon-completedIcon x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="Mui-completed MuiStepLabel-alternativeLabel x8">Select campaign settings</span></span></span></li><li class="x2"><div class="MuiStepConnector-alternativeLabel Mui-active x9"><span class="MuiStepConnector-line xa"></span></div><span class="MuiStepLabel-alternativeLabel x3"><span class="Mui-active MuiStepLabel-alternativeLabel x4"><div class="xb"><div class="QontoStepIcon-circle"></div></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="Mui-active MuiStepLabel-alternativeLabel x8">Create an ad group</span></span></span></li><li class="x2"><div class="MuiStepConnector-alternativeLabel x9"><span class="MuiStepConnector-line xa"></span></div><span class="MuiStepLabel-alternativeLabel x3"><span class="MuiStepLabel-alternativeLabel x4"><div class="x5"><div class="QontoStepIcon-circle"></div></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="MuiStepLabel-alternativeLabel x8">Create an ad</span></span></span></li></ol><ol class="x1"><li class="Mui-completed x2"><span class="MuiStepLabel-alternativeLabel x3"><span class="Mui-completed MuiStepLabel-alternativeLabel x4"><div class="xc"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"></path></svg></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="Mui-completed MuiStepLabel-alternativeLabel x8">Select campaign settings</span></span></span></li><li class="x2"><div class="MuiStepConnector-alternativeLabel Mui-active xd"><span class="MuiStepConnector-line xa"></span></div><span class="MuiStepLabel-alternativeLabel x3"><span class="Mui-active MuiStepLabel-alternativeLabel x4"><div class="xe"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 9V7h-2v2h-2v2h2v2h2v-2h2V9zM8 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 1c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4m4.51-8.95C13.43 5.11 14 6.49 14 8s-.57 2.89-1.49 3.95C14.47 11.7 16 10.04 16 8s-1.53-3.7-3.49-3.95m4.02 9.78C17.42 14.66 18 15.7 18 17v3h2v-3c0-1.45-1.59-2.51-3.47-3.17"></path></svg></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="Mui-active MuiStepLabel-alternativeLabel x8">Create an ad group</span></span></span></li><li class="x2"><div class="MuiStepConnector-alternativeLabel xd"><span class="MuiStepConnector-line xa"></span></div><span class="MuiStepLabel-alternativeLabel x3"><span class="MuiStepLabel-alternativeLabel x4"><div class="xf"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 13H3V5h18z"></path></svg></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="MuiStepLabel-alternativeLabel x8">Create an ad</span></span></span></li></ol></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-StepConnector-border:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-StepConnector-border:var(--mui-palette-grey-600,#757575);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1,.x3{display:flex}.x0{flex-direction:column;width:100%}.x1{list-style:none;margin:0;padding:0;flex-direction:row;align-items:center;align-items:flex-start}.x3{align-items:center;flex-direction:column}.x2{flex:1;position:relative}.x4{flex-shrink:0;display:flex;padding-right:8px}.x5,.xb{color:#eaeaf0;display:flex;height:22px;align-items:center}.xb{color:#784af4}.x6{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x7{width:100%;color:var(--mui-palette-text-secondary)}.x8{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block}.x9,.xd{flex:1 1 auto;position:absolute;top:12px;left:calc(-50% + 20px);right:calc(50% + 20px)}.xa{display:block;border-color:var(--mui-palette-StepConnector-border);border-top-style:solid;border-top-width:1px}.xf,.xc,.xe{background-color:#ccc;z-index:1;color:#fff;width:50px;height:50px;display:flex;border-radius:50%;justify-content:center;align-items:center}.xc,.xe{background-image:linear-gradient( 136deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)}.xe{box-shadow:0 4px 10px 0 rgba(0,0,0,.25)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(4 * var(--mui-spacing))}.x4.MuiStepLabel-alternativeLabel{padding-right:0}.x5 .QontoStepIcon-completedIcon{color:#784af4;z-index:1;font-size:18px}.x5 .QontoStepIcon-circle{width:8px;height:8px;border-radius:50%;background-color:currentColor}*:where([data-theme="dark"]) .x5{color:#616161}.x7.MuiStepLabel-alternativeLabel{text-align:center}.x8.Mui-active,.x8.Mui-completed{color:var(--mui-palette-text-primary);font-weight:500}.x8.MuiStepLabel-alternativeLabel{margin-top:16px}.x9.MuiStepConnector-alternativeLabel{top:10px;left:calc(-50% + 16px);right:calc(50% + 16px)}.x9.Mui-active .MuiStepConnector-line{border-color:#784af4}.x9.Mui-completed .MuiStepConnector-line{border-color:#784af4}.x9 .MuiStepConnector-line{border-color:#eaeaf0;border-top-width:3px;border-radius:1px}*:where([data-theme="dark"]) .x9 .MuiStepConnector-line{border-color:#424242}.xb .QontoStepIcon-completedIcon{color:#784af4;z-index:1;font-size:18px}.xb .QontoStepIcon-circle{width:8px;height:8px;border-radius:50%;background-color:currentColor}*:where([data-theme="dark"]) .xb{color:#616161}*:where([data-theme="dark"]) .xc{background-color:#616161}.xd.MuiStepConnector-alternativeLabel{top:22px}.xd.Mui-active .MuiStepConnector-line{background-image:linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)}.xd.Mui-completed .MuiStepConnector-line{background-image:linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)}.xd .MuiStepConnector-line{height:3px;border:0;background-color:#eaeaf0;border-radius:1px}*:where([data-theme="dark"]) .xd .MuiStepConnector-line{background-color:#424242}*:where([data-theme="dark"]) .xe{background-color:#616161}*:where([data-theme="dark"]) .xf{background-color:#616161}</style>
 ```
 
 ```tsx
@@ -324,3 +223,282 @@ export default function CustomizedSteppers() {
 ## 縦のステッパー（Vertical stepper）
 
 縦のステッパーは、幅の狭い画面に向けて作られていて、モバイルに向いています。横のステッパーの機能はすべて実装できます。
+
+デモ「VerticalLinearStepper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stepper/#vertical-stepper)）
+
+```html-embed
+<div class="mui-demo"><div class="x1"><ol class="x2"><li><span class="x3"><span class="Mui-active x4"><svg class="Mui-active x5" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x6" x="12" y="12" text-anchor="middle" dominant-baseline="central">1</text></svg></span><span class="x7"><span class="Mui-active x8">Select campaign settings</span></span></span><div class="x9"><div class="xa" style="min-height: 0px;"><div class="xb"><div class="xc"><p class="xd">For each ad campaign that you create, you can control how much
+              you're willing to spend on clicks and conversions, which networks
+              and geographical locations you want your ads to show on, and more.</p><div class="xe"><span class="x0" role="button" style="text-align: center;">Continue</span></div></div></div></div></div></li><li><div class="Mui-disabled xf"><span class="xg"></span></div><span class="Mui-disabled x3"><span class="Mui-disabled x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x6" x="12" y="12" text-anchor="middle" dominant-baseline="central">2</text></svg></span><span class="x7"><span class="Mui-disabled x8">Create an ad group</span></span></span><div class="x9"></div></li><li><div class="Mui-disabled xf"><span class="xg"></span></div><span class="Mui-disabled x3"><span class="Mui-disabled x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x6" x="12" y="12" text-anchor="middle" dominant-baseline="central">3</text></svg></span><span class="x7"><span class="Mui-disabled x8">Create an ad</span><span class="xh">Last step</span></span></span><div class="xi"></div></li></ol></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-0:none;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledBackground:rgba(0,0,0,0.12);--mui-palette-StepConnector-border:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-StepContent-border:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledBackground:rgba(255,255,255,0.12);--mui-palette-StepConnector-border:var(--mui-palette-grey-600,#757575);--mui-palette-StepContent-border:var(--mui-palette-grey-600,#757575);color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin-bottom:0px;margin-left:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2);margin-top:var(--mui-spacing);margin-right:var(--mui-spacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{max-width:400px}.x2,.x3,.xb{display:flex}.x2{list-style:none;margin:0;padding:0;flex-direction:column}.x3{align-items:center;text-align:left;padding:8px 0}.xb{width:100%}.x4{flex-shrink:0;display:flex;padding-right:8px}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem;display:block;color:var(--mui-palette-text-disabled)}.x6{fill:var(--mui-palette-primary-contrastText);font-size:0.75rem;font-family:"Roboto","Helvetica","Arial",sans-serif}.xc,.x7{width:100%}.x7{color:var(--mui-palette-text-secondary)}.x8{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block}.x9,.xi{margin-left:12px;padding-left:20px;padding-right:8px;border-left:1px solid var(--mui-palette-StepContent-border)}.xi{border-left:none}.xa{height:0;overflow:hidden;height:auto;overflow:visible}.xd,.xh{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xd{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.xh{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.xe{margin-bottom:calc(2 * var(--mui-spacing))}.xf{flex:1 1 auto;margin-left:12px}.xg{display:block;border-color:var(--mui-palette-StepConnector-border);border-left-style:solid;border-left-width:1px;min-height:24px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x5.Mui-active{color:var(--mui-palette-primary-main)}.x8.Mui-active{color:var(--mui-palette-text-primary);font-weight:500}.x0.Mui-disabled{color:var(--mui-palette-action-disabled)}.x0.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}</style>
+```
+
+:::details VerticalLinearStepper.tsx（コード、134行）
+```tsx:VerticalLinearStepper.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Stepper from '@mui/material/Stepper';
+import Step from '@mui/material/Step';
+import StepLabel from '@mui/material/StepLabel';
+import StepContent from '@mui/material/StepContent';
+import Button from '@mui/material/Button';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+
+const steps = [
+  {
+    label: 'Select campaign settings',
+    description: `For each ad campaign that you create, you can control how much
+              you're willing to spend on clicks and conversions, which networks
+              and geographical locations you want your ads to show on, and more.`,
+  },
+  {
+    label: 'Create an ad group',
+    description:
+      'An ad group contains one or more ads which target a shared set of keywords.',
+  },
+  {
+    label: 'Create an ad',
+    description: `Try out different ad text to see what brings in the most customers,
+              and learn how to enhance your ads using features like ad extensions.
+              If you run into any problems with your ads, find out how to tell if
+              they're running and how to resolve approval issues.`,
+  },
+];
+
+export default function VerticalLinearStepper() {
+  const [activeStep, setActiveStep] = React.useState(0);
+
+  const handleNext = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+  };
+
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
+
+  const handleReset = () => {
+    setActiveStep(0);
+  };
+
+  const previousActiveStepRef = React.useRef(activeStep);
+  const continueButtonRef = React.useRef<HTMLButtonElement>(null);
+  const backButtonRef = React.useRef<HTMLButtonElement>(null);
+  const resetButtonRef = React.useRef<HTMLButtonElement>(null);
+
+  // Manage focus when the active step changes.
+  React.useEffect(() => {
+    const previousActiveStep = previousActiveStepRef.current;
+    previousActiveStepRef.current = activeStep;
+
+    // The step didn't change, for example on mount. Leave the focus where it is.
+    if (previousActiveStep === activeStep) {
+      return;
+    }
+
+    // If the user is going forward.
+    if (previousActiveStep < activeStep) {
+      if (activeStep === steps.length) {
+        // If the user has completed all steps and hits "Finish", focus the "Reset" button.
+        resetButtonRef.current!.focus();
+      } else {
+        // Focus the "Continue" button otherwise.
+        continueButtonRef.current!.focus();
+      }
+      return;
+    }
+    // Otherwise, the user is going back.
+
+    if (activeStep === 0) {
+      // If the user hit "Back" on the second step, or hit "Reset", focus the "Continue" button.
+      continueButtonRef.current!.focus();
+      return;
+    }
+
+    // Focus the "Back" button otherwise.
+    backButtonRef.current!.focus();
+  }, [activeStep]);
+
+  return (
+    <Box sx={{ maxWidth: 400 }}>
+      <Stepper activeStep={activeStep} orientation="vertical">
+        {steps.map((step, index) => (
+          <Step key={step.label}>
+            <StepLabel
+              optional={
+                index === steps.length - 1 ? (
+                  <Typography variant="caption">Last step</Typography>
+                ) : null
+              }
+            >
+              {step.label}
+            </StepLabel>
+            <StepContent>
+              <Typography>{step.description}</Typography>
+              <Box sx={{ mb: 2 }}>
+                <Button
+                  variant="contained"
+                  onClick={handleNext}
+                  sx={{ mt: 1, mr: 1 }}
+                  ref={continueButtonRef}
+                >
+                  {index === steps.length - 1 ? 'Finish' : 'Continue'}
+                </Button>
+                {index !== 0 && (
+                  <Button
+                    onClick={handleBack}
+                    sx={{ mt: 1, mr: 1 }}
+                    ref={backButtonRef}
+                  >
+                    Back
+                  </Button>
+                )}
+              </Box>
+            </StepContent>
+          </Step>
+        ))}
+      </Stepper>
+      {activeStep === steps.length && (
+        <Paper square elevation={0} sx={{ p: 3 }}>
+          <Typography>All steps completed - you&apos;re finished</Typography>
+          <Button onClick={handleReset} sx={{ mt: 1, mr: 1 }} ref={resetButtonRef}>
+            Reset
+          </Button>
+        </Paper>
+      )}
+    </Box>
+  );
+}
+```
+:::
+
+### ラベルを下に置く（Alternative label）
+
+縦の`Stepper`コンポーネントで`alternativeLabel`のpropを使うと、ラベルと内容の配置を逆にできます。
+
+デモ「VerticalLinearAlternativeLabelStepper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stepper/#alternative-label-2)）
+
+```html-embed
+<div class="mui-demo"><div class="x2"><ol class="x3"><li class="x4"><span class="MuiStepLabel-alternativeLabel x5"><span class="Mui-active MuiStepLabel-alternativeLabel x6"><svg class="Mui-active x7" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x8" x="12" y="12" text-anchor="middle" dominant-baseline="central">1</text></svg></span><span class="MuiStepLabel-alternativeLabel x9"><span class="Mui-active MuiStepLabel-alternativeLabel xa">Select campaign settings</span></span></span><div class="xb"><div class="xc" style="min-height: 0px;"><div class="xd"><div class="xe"><p class="xf">For each ad campaign that you create, you can control how much
+              you're willing to spend on clicks and conversions, which networks
+              and geographical locations you want your ads to show on, and more.</p><div class="xg"><span class="x0" role="button" style="text-align: center;">Continue</span><span class="Mui-disabled x1" role="button" style="text-align: center;">Back</span></div></div></div></div></div></li><li class="x4"><div class="Mui-disabled xh"><span class="xi"></span></div><span class="Mui-disabled MuiStepLabel-alternativeLabel x5"><span class="Mui-disabled MuiStepLabel-alternativeLabel x6"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x8" x="12" y="12" text-anchor="middle" dominant-baseline="central">2</text></svg></span><span class="MuiStepLabel-alternativeLabel x9"><span class="Mui-disabled MuiStepLabel-alternativeLabel xa">Create an ad group</span></span></span><div class="xb"></div></li><li class="x4"><div class="Mui-disabled xh"><span class="xi"></span></div><span class="Mui-disabled MuiStepLabel-alternativeLabel x5"><span class="Mui-disabled MuiStepLabel-alternativeLabel x6"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x8" x="12" y="12" text-anchor="middle" dominant-baseline="central">3</text></svg></span><span class="MuiStepLabel-alternativeLabel x9"><span class="Mui-disabled MuiStepLabel-alternativeLabel xa">Create an ad</span><span class="xj">Last step</span></span></span><div class="xk"></div></li></ol></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-0:none;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledBackground:rgba(0,0,0,0.12);--mui-palette-StepConnector-border:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-StepContent-border:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledBackground:rgba(255,255,255,0.12);--mui-palette-StepConnector-border:var(--mui-palette-grey-600,#757575);--mui-palette-StepContent-border:var(--mui-palette-grey-600,#757575);color-scheme:dark}.x0,.x1{--variant-textColor:var(--mui-palette-primary-main);--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin-bottom:0px;margin-left:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2);margin-top:var(--mui-spacing);margin-right:var(--mui-spacing)}.x1{border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg);margin-top:var(--mui-spacing);margin-right:var(--mui-spacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{max-width:400px}.x3,.x4,.x5,.xd{display:flex}.x3{list-style:none;margin:0;padding:0;flex-direction:column;align-items:flex-start;align-items:flex-end}.x4{flex-direction:column}.x5{align-items:center;text-align:left;padding:8px 0;flex-direction:column;flex-direction:row-reverse}.xd{width:100%}.x6{flex-shrink:0;display:flex;padding-right:8px;padding-right:0;padding-left:8px}.x7{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem;display:block;color:var(--mui-palette-text-disabled)}.x8{fill:var(--mui-palette-primary-contrastText);font-size:0.75rem;font-family:"Roboto","Helvetica","Arial",sans-serif}.xe,.x9{width:100%}.x9{color:var(--mui-palette-text-secondary)}.xa{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block}.xb,.xk{margin-left:12px;padding-left:20px;padding-right:8px;border-left:1px solid var(--mui-palette-StepContent-border)}.xb{margin-left:0;margin-right:12px;padding-left:8px;padding-right:20px;border-left:none;border-right:1px solid var(--mui-palette-StepContent-border);text-align:right}.xk{border-left:none;margin-left:0;margin-right:12px;padding-left:8px;padding-right:20px;border-left:none;border-right:1px solid var(--mui-palette-StepContent-border);border-right:none;text-align:right}.xc{height:0;overflow:hidden;height:auto;overflow:visible}.xf,.xj{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xf{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.xj{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.xg{margin-bottom:calc(2 * var(--mui-spacing))}.xh{flex:1 1 auto;margin-left:12px;margin-left:auto;margin-right:12px}.xi{display:block;border-color:var(--mui-palette-StepConnector-border);border-left-style:solid;border-left-width:1px;min-height:24px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x6.MuiStepLabel-alternativeLabel{padding-right:0}.x7.Mui-active{color:var(--mui-palette-primary-main)}.x9.MuiStepLabel-alternativeLabel{text-align:center}.x9.MuiStepLabel-alternativeLabel{text-align:right}.xa.Mui-active{color:var(--mui-palette-text-primary);font-weight:500}.xa.MuiStepLabel-alternativeLabel{margin-top:16px}.xa.MuiStepLabel-alternativeLabel{margin-top:0}.x0.Mui-disabled{color:var(--mui-palette-action-disabled)}.x0.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}.x1.Mui-disabled{color:var(--mui-palette-action-disabled)}</style>
+```
+
+:::details VerticalLinearAlternativeLabelStepper.tsx（コード、93行）
+```tsx:VerticalLinearAlternativeLabelStepper.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Stepper from '@mui/material/Stepper';
+import Step from '@mui/material/Step';
+import StepLabel from '@mui/material/StepLabel';
+import StepContent from '@mui/material/StepContent';
+import Button from '@mui/material/Button';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+
+const steps = [
+  {
+    label: 'Select campaign settings',
+    description: `For each ad campaign that you create, you can control how much
+              you're willing to spend on clicks and conversions, which networks
+              and geographical locations you want your ads to show on, and more.`,
+  },
+  {
+    label: 'Create an ad group',
+    description:
+      'An ad group contains one or more ads which target a shared set of keywords.',
+  },
+  {
+    label: 'Create an ad',
+    description: `Try out different ad text to see what brings in the most customers,
+              and learn how to enhance your ads using features like ad extensions.
+              If you run into any problems with your ads, find out how to tell if
+              they're running and how to resolve approval issues.`,
+  },
+];
+
+export default function VerticalLinearAlternativeLabelStepper() {
+  const [activeStep, setActiveStep] = React.useState(0);
+
+  const handleNext = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+  };
+
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
+
+  const handleReset = () => {
+    setActiveStep(0);
+  };
+
+  return (
+    <Box sx={{ maxWidth: 400 }}>
+      <Stepper activeStep={activeStep} orientation="vertical" alternativeLabel>
+        {steps.map((step, index) => (
+          <Step key={step.label}>
+            <StepLabel
+              optional={
+                index === steps.length - 1 ? (
+                  <Typography variant="caption">Last step</Typography>
+                ) : null
+              }
+            >
+              {step.label}
+            </StepLabel>
+            <StepContent sx={{ textAlign: 'right' }}>
+              <Typography>{step.description}</Typography>
+              <Box sx={{ mb: 2 }}>
+                <Button
+                  variant="contained"
+                  onClick={handleNext}
+                  sx={{ mt: 1, mr: 1 }}
+                >
+                  {index === steps.length - 1 ? 'Finish' : 'Continue'}
+                </Button>
+                <Button
+                  disabled={index === 0}
+                  onClick={handleBack}
+                  sx={{ mt: 1, mr: 1 }}
+                >
+                  Back
+                </Button>
+              </Box>
+            </StepContent>
+          </Step>
+        ))}
+      </Stepper>
+      {activeStep === steps.length && (
+        <Paper square elevation={0} sx={{ p: 3 }}>
+          <Typography>All steps completed - you&apos;re finished</Typography>
+          <Button onClick={handleReset} sx={{ mt: 1, mr: 1 }}>
+            Reset
+          </Button>
+        </Paper>
+      )}
+    </Box>
+  );
+}
+```
+:::
+
+## トランジション（Transition）
+
+`StepContent`は、既定で[Collapse](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-2#collapse)を使います。ほかのトランジションに替えたり、トランジションにpropsを渡したりするには、`slots.transition`と`slotProps.transition`を使います。
+
+## 性能（Performance）
+
+ステップの内容は、閉じるとアンマウントされます。内容を検索エンジンに読ませたい場合や、操作への応答の速さを保ちつつ重いコンポーネントのツリーをモーダルの中でレンダーしたい場合は、次のようにしてステップをマウントしたままにするとよいでしょう。
+
+```jsx
+<StepContent slotProps={{ transition: { unmountOnExit: false } }} />
+```
+
+## モバイルのステッパー（Mobile stepper）
+
+このコンポーネントは、モバイルの端末に合った小さなステッパーを実装します。機能は縦のステッパーより限られています。元になった考え方は、[モバイルのステップ](https://m1.material.io/components/steppers.html#steppers-types-of-steps)を参照してください。
+
+モバイルのステッパーは、ステップの進み具合を表示する3つのバリアントに対応しています。文、点、進捗バーです。
+
+### 文（Text）
+
+いまのステップとステップの総数を文で表示します。

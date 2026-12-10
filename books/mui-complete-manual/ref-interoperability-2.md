@@ -1,329 +1,13 @@
 ---
-title: "連携：ほかのスタイルの書き方との併用（2/3）テーマ（Theme）"
+title: "連携：ほかのスタイルの書き方との併用（2/2）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Style library interoperability](https://mui.com/material-ui/integrations/interoperability/)
 
 デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
-
-### テーマ（Theme）
-
-Material UIのテーマプロバイダーを使うと、スタイルエンジン（設定によってEmotionかstyled-components）のテーマのコンテキストからも、そのテーマを使えるようになります。
-
-:::message alert
-styled-componentsやEmotionで独自のテーマをすでに使っている場合、そのテーマはMaterial UIのテーマの仕様と合わないことがあります。合わない場合は、Material UIのThemeProviderを先にレンダーする必要があります。こうすると、2つのテーマの構造が互いに分かれたままになります。コードベースにMaterial UIのコンポーネントを少しずつ取り入れていく場合に向いた方法です。
-:::
-
-Material UIとプロジェクトのほかの部分とで、同じテーマのオブジェクトを共有することをおすすめします。
-
-```jsx
-const CustomizedSlider = styled(Slider)(
-  ({ theme }) => `
-  color: ${theme.palette.primary.main};
-
-  :hover {
-    color: ${darken(theme.palette.primary.main, 0.2)};
-  }
-`,
-);
-```
-
-デモ「StyledComponentsTheme」（[公式サイトで動きを見る](https://mui.com/material-ui/integrations/interoperability/#theme)）
-
-```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-1v5z18m"><span class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-1wc9myh"><span class="MuiSlider-rail css-n9b2x3"></span><span class="MuiSlider-track css-1fw2xhf" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb css-16xln6n" style="left: 30%;"></span></span></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1v5z18m{width:300px}.css-1wc9myh{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;color:#20b2aa;height:4px;width:100%;padding:13px 0;color:#20b2aa}@media print{.css-1wc9myh{color-adjust:exact}}.css-1wc9myh.Mui-disabled{pointer-events:none;cursor:default;color:#bdbdbd}.css-1wc9myh.MuiSlider-dragging .MuiSlider-thumb,.css-1wc9myh.MuiSlider-dragging .MuiSlider-track{transition:none}@media (pointer: coarse){.css-1wc9myh{padding:20px 0}}.css-1wc9myh:hover{color:rgb(25, 142, 136)}.css-n9b2x3{display:block;position:absolute;border-radius:inherit;background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}@media (forced-colors: active){.css-n9b2x3{border:1px solid transparent;box-sizing:border-box}}.css-1fw2xhf{display:block;position:absolute;border-radius:inherit;border:1px solid currentColor;background-color:currentColor;transition:left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,width 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,bottom 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,height 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;height:inherit;top:50%;transform:translateY(-50%)}.css-16xln6n{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;outline:0;background-color:currentColor;display:flex;align-items:center;justify-content:center;transition:box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,bottom 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;top:50%;transform:translate(-50%, -50%)}@media (forced-colors: active){.css-16xln6n{border:1px solid ButtonBorder}}.css-16xln6n::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}.css-16xln6n::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%, -50%)}.css-16xln6n.Mui-disabled:hover{box-shadow:none}.css-16xln6n:hover{box-shadow:0px 0px 0px 8px rgba(32, 178, 170, 0.16)}@media (hover: none){.css-16xln6n:hover{box-shadow:none}}.css-16xln6n.Mui-focusVisible{box-shadow:0px 0px 0px 8px rgba(32, 178, 170, 0.16)}@media (hover: none){.css-16xln6n.Mui-focusVisible{box-shadow:none}}.css-16xln6n.Mui-active{box-shadow:0px 0px 0px 14px rgba(32, 178, 170, 0.16)}</style>
-```
-
-```tsx
-<ThemeProvider theme={customTheme}>
-  <CustomizedSlider defaultValue={30} />
-</ThemeProvider>
-```
-
-:::details StyledComponentsTheme.tsx（コードの全体、31行）
-```tsx:StyledComponentsTheme.tsx
-import { createTheme, styled, ThemeProvider, darken } from '@mui/material/styles';
-import Slider from '@mui/material/Slider';
-import Box from '@mui/material/Box';
-
-const customTheme = createTheme({
-  palette: {
-    primary: {
-      main: '#20b2aa',
-    },
-  },
-});
-
-const CustomizedSlider = styled(Slider)(
-  ({ theme }) => `
-  color: ${theme.palette.primary.main};
-
-  :hover {
-    color: ${darken(theme.palette.primary.main, 0.2)};
-  }
-`,
-);
-
-export default function StyledComponentsTheme() {
-  return (
-    <Box sx={{ width: 300 }}>
-      <ThemeProvider theme={customTheme}>
-        <CustomizedSlider defaultValue={30} />
-      </ThemeProvider>
-    </Box>
-  );
-}
-```
-:::
-
-### ポータル（Portals）
-
-[Portal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-2#%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%EF%BC%88portal%EF%BC%89)コンポーネントは、親のコンポーネントのDOMの階層の外にあるDOMノードへ子をレンダーする方法を、標準の機能として提供します。styled-componentsがCSSの範囲を限定する仕組みのため、スタイルが当たらない問題が起きることがあります。
-
-たとえば、[Tooltip](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-typography#%E3%83%84%E3%83%BC%E3%83%AB%E3%83%81%E3%83%83%E3%83%97%EF%BC%88tooltip%EF%BC%89)コンポーネントが生成する`tooltip`にスタイルを当てようとする場合は、DOMの階層の外にレンダーされる要素へ`className`のプロパティを渡す必要があります。回避する方法を次の例で示します。
-
-```jsx
-import * as React from 'react';
-import { styled } from '@mui/material/styles';
-import Button from '@mui/material/Button';
-import Tooltip from '@mui/material/Tooltip';
-
-const StyledTooltip = styled(({ className, ...props }) => (
-  <Tooltip {...props} classes={{ popper: className }} />
-))`
-  & .MuiTooltip-tooltip {
-    background: navy;
-  }
-`;
-```
-
-デモ「StyledComponentsPortal」（[公式サイトで動きを見る](https://mui.com/material-ui/integrations/interoperability/#portals)）
-
-```html-embed
-<div class="mui-demo"><span class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary css-1pu77pb" aria-label="I am navy" role="button" style="text-align: center;">Styled tooltip</span></div><style>:root{--mui-shape-borderRadius:4px;--mui-shadows-0:none;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--mui-shadows-4:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);--mui-shadows-6:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12);--mui-shadows-8:0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#1976d2;--mui-palette-primary-dark:#1565c0;--mui-palette-primary-contrastText:#fff;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;--mui-palette-action-hoverOpacity:0.04;--mui-palette-action-disabled:rgba(0, 0, 0, 0.26);--mui-palette-action-disabledBackground:rgba(0, 0, 0, 0.12);color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-primary-dark:#42a5f5;--mui-palette-primary-contrastText:rgba(0, 0, 0, 0.87);--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-hoverOpacity:0.08;--mui-palette-action-disabled:rgba(255, 255, 255, 0.3);--mui-palette-action-disabledBackground:rgba(255, 255, 255, 0.12);color-scheme:dark}.css-1pu77pb{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1pu77pb.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-1pu77pb{color-adjust:exact}}.css-1pu77pb:hover{text-decoration:none}.css-1pu77pb.Mui-disabled{color:var(--mui-palette-action-disabled)}.css-1pu77pb:hover{box-shadow:var(--mui-shadows-4)}@media (hover: none){.css-1pu77pb:hover{box-shadow:var(--mui-shadows-2)}}.css-1pu77pb:active{box-shadow:var(--mui-shadows-8)}.css-1pu77pb.Mui-focusVisible{box-shadow:var(--mui-shadows-6)}.css-1pu77pb.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}@media (hover: hover){.css-1pu77pb:hover{--variant-containedBg:var(--mui-palette-primary-dark);--variant-textBg:rgba(var(--mui-palette-primary-mainChannel) / calc(var(--mui-palette-action-hoverOpacity)));--variant-outlinedBorder:var(--mui-palette-primary-main);--variant-outlinedBg:rgba(var(--mui-palette-primary-mainChannel) / calc(var(--mui-palette-action-hoverOpacity)))}}</style>
-```
-
-```tsx
-<StyledTooltip title="I am navy">
-  <Button variant="contained" color="primary">
-    Styled tooltip
-  </Button>
-</StyledTooltip>
-```
-
-:::details StyledComponentsPortal.tsx（コードの全体、22行）
-```tsx:StyledComponentsPortal.tsx
-import { styled } from '@mui/material/styles';
-import Button from '@mui/material/Button';
-import type { TooltipProps } from '@mui/material/Tooltip';
-import Tooltip from '@mui/material/Tooltip';
-
-const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
-  <Tooltip {...props} classes={{ popper: className }} />
-))`
-  & .MuiTooltip-tooltip {
-    background: navy;
-  }
-`;
-
-export default function StyledComponentsPortal() {
-  return (
-    <StyledTooltip title="I am navy">
-      <Button variant="contained" color="primary">
-        Styled tooltip
-      </Button>
-    </StyledTooltip>
-  );
-}
-```
-:::
-
-## CSS Modules
-
-![stars](https://img.shields.io/github/stars/css-modules/css-modules.svg?style=social&label=Star)
-
-[このスタイルの方法](https://github.com/css-modules/css-modules)がどのくらい使われているかを知るのは困難です。使われるかどうかが、利用者の使うバンドラーに左右されるためです。
-
-デモ「StyledComponents」（[公式サイトで動きを見る](https://mui.com/material-ui/integrations/interoperability/#css-modules)）
-
-```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-1v5z18m"><span class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-1lkbb3g"><span class="MuiSlider-rail css-n9b2x3"></span><span class="MuiSlider-track css-1fw2xhf" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb css-1g7f6e4" style="left: 30%;"></span></span><span class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-19y8crd"><span class="MuiSlider-rail css-n9b2x3"></span><span class="MuiSlider-track css-1fw2xhf" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb css-1g7f6e4" style="left: 30%;"></span></span></div></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#1976d2;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-grey-400:#bdbdbd;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-primary-mainChannel:144 202 249;--mui-palette-grey-400:#bdbdbd;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1v5z18m{width:300px}.css-1lkbb3g{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0}@media print{.css-1lkbb3g{color-adjust:exact}}.css-1lkbb3g.Mui-disabled{pointer-events:none;cursor:default;color:var(--mui-palette-grey-400)}.css-1lkbb3g.MuiSlider-dragging .MuiSlider-thumb,.css-1lkbb3g.MuiSlider-dragging .MuiSlider-track{transition:none}@media (pointer: coarse){.css-1lkbb3g{padding:20px 0}}.css-n9b2x3{display:block;position:absolute;border-radius:inherit;background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}@media (forced-colors: active){.css-n9b2x3{border:1px solid transparent;box-sizing:border-box}}.css-1fw2xhf{display:block;position:absolute;border-radius:inherit;border:1px solid currentColor;background-color:currentColor;transition:left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,width 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,bottom 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,height 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;height:inherit;top:50%;transform:translateY(-50%)}.css-1g7f6e4{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;outline:0;background-color:currentColor;display:flex;align-items:center;justify-content:center;transition:box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,bottom 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;top:50%;transform:translate(-50%, -50%)}@media (forced-colors: active){.css-1g7f6e4{border:1px solid ButtonBorder}}.css-1g7f6e4::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.css-1g7f6e4::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%, -50%)}.css-1g7f6e4.Mui-disabled:hover{box-shadow:none}.css-1g7f6e4:hover{box-shadow:0px 0px 0px 8px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}@media (hover: none){.css-1g7f6e4:hover{box-shadow:none}}.css-1g7f6e4.Mui-focusVisible{box-shadow:0px 0px 0px 8px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}@media (hover: none){.css-1g7f6e4.Mui-focusVisible{box-shadow:none}}.css-1g7f6e4.Mui-active{box-shadow:0px 0px 0px 14px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}.css-19y8crd{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0;color:#20b2aa}@media print{.css-19y8crd{color-adjust:exact}}.css-19y8crd.Mui-disabled{pointer-events:none;cursor:default;color:var(--mui-palette-grey-400)}.css-19y8crd.MuiSlider-dragging .MuiSlider-thumb,.css-19y8crd.MuiSlider-dragging .MuiSlider-track{transition:none}@media (pointer: coarse){.css-19y8crd{padding:20px 0}}.css-19y8crd:hover{color:#2e8b57}</style>
-```
-
-```tsx
-<Slider defaultValue={30} />
-<SliderCustomized defaultValue={30} />
-```
-
-:::details StyledComponents.tsx（コードの全体、20行）
-```tsx:StyledComponents.tsx
-import { styled } from '@mui/material/styles';
-import Slider from '@mui/material/Slider';
-import Box from '@mui/material/Box';
-
-const SliderCustomized = styled(Slider)`
-  color: #20b2aa;
-
-  :hover {
-    color: #2e8b57;
-  }
-`;
-
-export default function StyledComponents() {
-  return (
-    <Box sx={{ width: 300 }}>
-      <Slider defaultValue={30} />
-      <SliderCustomized defaultValue={30} />
-    </Box>
-  );
-}
-```
-:::
-
-[![Edit Button](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/css-modules-nuyg8)
-
-```css:CssModulesSlider.module.css
-.slider {
-  color: #20b2aa;
-}
-
-.slider:hover {
-  color: #2e8b57;
-}
-```
-
-```jsx:CssModulesSlider.js
-import * as React from 'react';
-import Slider from '@mui/material/Slider';
-// webpack, Parcel or else will inject the CSS into the page
-import styles from './CssModulesSlider.module.css';
-
-export default function CssModulesSlider() {
-  return (
-    <div>
-      <Slider defaultValue={30} />
-      <Slider defaultValue={30} className={styles.slider} />
-    </div>
-  );
-}
-```
-
-### CSSを差し込む順番（CSS injection order）
-
-注：多くのCSS-in-JSの方法は、スタイルをHTMLの`<head>`の末尾に差し込みます。そのため、自分で書いたスタイルよりMaterial UIのスタイルが優先されます。!importantを使わずに済ませるには、CSSを差し込む順番を変える必要があります。Material UIでの変え方を次の例で示します。
-
-```jsx
-import * as React from 'react';
-import { StyledEngineProvider } from '@mui/material/styles';
-
-export default function GlobalCssPriority() {
-  return (
-    <StyledEngineProvider injectFirst>
-      {/* Your component tree. Now you can override Material UI's styles. */}
-    </StyledEngineProvider>
-  );
-}
-```
-
-注：Emotionを使っていて、アプリに独自のキャッシュを置いている場合は、そのキャッシュがMaterial UIのキャッシュより優先されます。差し込む順番を正しく保つには、`prepend`のオプションを使います。
-
-```jsx
-import * as React from 'react';
-import { CacheProvider } from '@emotion/react';
-import createCache from '@emotion/cache';
-
-const cache = createCache({
-  key: 'css',
-  prepend: true,
-});
-
-export default function CssModulesPriority() {
-  return (
-    <CacheProvider value={cache}>
-      {/* Your component tree. Now you can override Material UI's styles. */}
-    </CacheProvider>
-  );
-}
-```
-
-注：styled-componentsで`StyleSheetManager`と独自の`target`を使っている場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。例として、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/-/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.js)の実装を参照してください。
-
-### 内側の要素（Deeper elements）
-
-Sliderにスタイルを当てるときは、thumbのような子の要素を指定する必要が出てくることがあります。Material UIのコンポーネントは、子の要素に高い詳細度を使うことがよくあります（たとえば`.parent .child`）。CSS Modulesはクラス名の範囲を限定するので、生成されるクラス名はMaterial UIのクラス名と一致しません。
-
-CSS ModulesからMaterial UIのクラスにスタイルを当てるには、`:global`セレクターを使います。
-
-#### `:global`を使う（Using `:global`）
-
-```css:CssModulesSliderDeep1.module.css
-.slider {
-  color: #20b2aa;
-}
-
-.slider:hover {
-  color: #2e8b57;
-}
-
-.slider :global(.MuiSlider-thumb) {
-  border-radius: 1px;
-}
-```
-
-```jsx:CssModulesSliderDeep1.js
-import * as React from 'react';
-import Slider from '@mui/material/Slider';
-// webpack, Parcel or else will inject the CSS into the page
-import styles from './CssModulesSliderDeep1.module.css';
-
-export default function CssModulesSliderDeep1() {
-  return (
-    <div>
-      <Slider defaultValue={30} />
-      <Slider defaultValue={30} className={styles.slider} />
-    </div>
-  );
-}
-```
-
-#### `slotProps`を使う（Using `slotProps`）
-
-```css:CssModulesSliderDeep2.module.css
-.slider {
-  color: #20b2aa;
-}
-
-.slider:hover {
-  color: #2e8b57;
-}
-
-.slider .thumb {
-  border-radius: 1px;
-}
-```
-
-```jsx:CssModulesSliderDeep2.js
-import * as React from 'react';
-import Slider from '@mui/material/Slider';
-// webpack, Parcel or else will inject the CSS into the page
-import styles from './CssModulesSliderDeep2.module.css';
-
-export default function CssModulesSliderDeep2() {
-  return (
-    <div>
-      <Slider defaultValue={30} />
-      <Slider
-        defaultValue={30}
-        className={styles.slider}
-        slotProps={{ thumb: { className: styles.thumb } }}
-      />
-    </div>
-  );
-}
-```
 
 ### CSS ModulesでMaterial UIの状態のクラスを指定する（Targeting Material UI state classes with CSS Modules）
 
@@ -383,7 +67,7 @@ Emotionの`css()`メソッドは、Material UIと問題なく組み合わせて�
 デモ「EmotionCSS」（[公式サイトで動きを見る](https://mui.com/material-ui/integrations/interoperability/#the-css-prop)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-1v5z18m"><span class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-1lkbb3g"><span class="MuiSlider-rail css-n9b2x3"></span><span class="MuiSlider-track css-1fw2xhf" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb css-1g7f6e4" style="left: 30%;"></span></span><span class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-xbyygm"><span class="MuiSlider-rail css-n9b2x3"></span><span class="MuiSlider-track css-1fw2xhf" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb css-1g7f6e4" style="left: 30%;"></span></span></div></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#1976d2;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-grey-400:#bdbdbd;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-primary-mainChannel:144 202 249;--mui-palette-grey-400:#bdbdbd;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1v5z18m{width:300px}.css-1lkbb3g{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0}@media print{.css-1lkbb3g{color-adjust:exact}}.css-1lkbb3g.Mui-disabled{pointer-events:none;cursor:default;color:var(--mui-palette-grey-400)}.css-1lkbb3g.MuiSlider-dragging .MuiSlider-thumb,.css-1lkbb3g.MuiSlider-dragging .MuiSlider-track{transition:none}@media (pointer: coarse){.css-1lkbb3g{padding:20px 0}}.css-n9b2x3{display:block;position:absolute;border-radius:inherit;background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}@media (forced-colors: active){.css-n9b2x3{border:1px solid transparent;box-sizing:border-box}}.css-1fw2xhf{display:block;position:absolute;border-radius:inherit;border:1px solid currentColor;background-color:currentColor;transition:left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,width 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,bottom 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,height 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;height:inherit;top:50%;transform:translateY(-50%)}.css-1g7f6e4{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;outline:0;background-color:currentColor;display:flex;align-items:center;justify-content:center;transition:box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,bottom 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;top:50%;transform:translate(-50%, -50%)}@media (forced-colors: active){.css-1g7f6e4{border:1px solid ButtonBorder}}.css-1g7f6e4::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.css-1g7f6e4::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%, -50%)}.css-1g7f6e4.Mui-disabled:hover{box-shadow:none}.css-1g7f6e4:hover{box-shadow:0px 0px 0px 8px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}@media (hover: none){.css-1g7f6e4:hover{box-shadow:none}}.css-1g7f6e4.Mui-focusVisible{box-shadow:0px 0px 0px 8px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}@media (hover: none){.css-1g7f6e4.Mui-focusVisible{box-shadow:none}}.css-1g7f6e4.Mui-active{box-shadow:0px 0px 0px 14px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}.css-xbyygm{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0;color:#20b2aa}@media print{.css-xbyygm{color-adjust:exact}}.css-xbyygm.Mui-disabled{pointer-events:none;cursor:default;color:var(--mui-palette-grey-400)}.css-xbyygm.MuiSlider-dragging .MuiSlider-thumb,.css-xbyygm.MuiSlider-dragging .MuiSlider-track{transition:none}@media (pointer: coarse){.css-xbyygm{padding:20px 0}}.css-xbyygm:hover{color:#2e8b57}</style>
+<div class="mui-demo"><div class="x0"><span class="x1"><span class="x2"></span><span class="x3" style="left: 0%; width: 30%;"></span><span data-index="0" class="x4" style="left: 30%;"></span></span><span class="x5"><span class="x2"></span><span class="x3" style="left: 0%; width: 30%;"></span><span data-index="0" class="x4" style="left: 30%;"></span></span></div></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:300px}.x1,.x5{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0}.x5{color:#20b2aa}.x2,.x3{display:block;position:absolute;border-radius:inherit}.x2{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x3{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}.x4{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (pointer: coarse){.x1{padding:20px 0}}@media (forced-colors: active){.x2{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.x4{border:1px solid ButtonBorder}}.x4::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.x4::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}@media (pointer: coarse){.x5{padding:20px 0}}</style>
 ```
 
 ```tsx
@@ -482,7 +166,7 @@ Material UIのコンポーネントでTailwind CSSを使うには、ViteとTypeS
 
 ```
 
-Material UIが使うCSSの大部分は詳細度が1なので、この`important`のプロパティは本来は要りません。ただし、いくつかの特殊な場合に、Material UIはTailwind CSSに勝つ入れ子のCSSセレクターを使います。この手順は、[内側の要素](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-interoperability-3#%E5%86%85%E5%81%B4%E3%81%AE%E8%A6%81%E7%B4%A0%EF%BC%88deeper-elements%EF%BC%89)をTailwindのユーティリティクラスでいつでもカスタマイズできるようにするためのものです。このオプションの詳細は https://v3.tailwindcss.com/docs/configuration#selector-strategy にあります。
+Material UIが使うCSSの大部分は詳細度が1なので、この`important`のプロパティは本来は要りません。ただし、いくつかの特殊な場合に、Material UIはTailwind CSSに勝つ入れ子のCSSセレクターを使います。この手順は、[内側の要素](#%E5%86%85%E5%81%B4%E3%81%AE%E8%A6%81%E7%B4%A0%EF%BC%88deeper-elements%EF%BC%89)をTailwindのユーティリティクラスでいつでもカスタマイズできるようにするためのものです。このオプションの詳細は https://v3.tailwindcss.com/docs/configuration#selector-strategy にあります。
 
 4. CSSを差し込む順番を直します。多くのCSS-in-JSの方法は、スタイルをHTMLの`<head>`の末尾に差し込みます。そのため、Tailwind CSSよりMaterial UIのスタイルが優先されます。`important`のプロパティを使う場面を減らすには、CSSを差し込む順番を変える必要があります。Material UIでの変え方を次の例で示します。
 
@@ -586,7 +270,7 @@ root.render(
 デモ「StyledComponents」（[公式サイトで動きを見る](https://mui.com/material-ui/integrations/interoperability/#usage)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-1v5z18m"><span class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-1lkbb3g"><span class="MuiSlider-rail css-n9b2x3"></span><span class="MuiSlider-track css-1fw2xhf" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb css-1g7f6e4" style="left: 30%;"></span></span><span class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-19y8crd"><span class="MuiSlider-rail css-n9b2x3"></span><span class="MuiSlider-track css-1fw2xhf" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb css-1g7f6e4" style="left: 30%;"></span></span></div></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#1976d2;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-grey-400:#bdbdbd;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-primary-mainChannel:144 202 249;--mui-palette-grey-400:#bdbdbd;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1v5z18m{width:300px}.css-1lkbb3g{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0}@media print{.css-1lkbb3g{color-adjust:exact}}.css-1lkbb3g.Mui-disabled{pointer-events:none;cursor:default;color:var(--mui-palette-grey-400)}.css-1lkbb3g.MuiSlider-dragging .MuiSlider-thumb,.css-1lkbb3g.MuiSlider-dragging .MuiSlider-track{transition:none}@media (pointer: coarse){.css-1lkbb3g{padding:20px 0}}.css-n9b2x3{display:block;position:absolute;border-radius:inherit;background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}@media (forced-colors: active){.css-n9b2x3{border:1px solid transparent;box-sizing:border-box}}.css-1fw2xhf{display:block;position:absolute;border-radius:inherit;border:1px solid currentColor;background-color:currentColor;transition:left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,width 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,bottom 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,height 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;height:inherit;top:50%;transform:translateY(-50%)}.css-1g7f6e4{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;outline:0;background-color:currentColor;display:flex;align-items:center;justify-content:center;transition:box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,bottom 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;top:50%;transform:translate(-50%, -50%)}@media (forced-colors: active){.css-1g7f6e4{border:1px solid ButtonBorder}}.css-1g7f6e4::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.css-1g7f6e4::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%, -50%)}.css-1g7f6e4.Mui-disabled:hover{box-shadow:none}.css-1g7f6e4:hover{box-shadow:0px 0px 0px 8px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}@media (hover: none){.css-1g7f6e4:hover{box-shadow:none}}.css-1g7f6e4.Mui-focusVisible{box-shadow:0px 0px 0px 8px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}@media (hover: none){.css-1g7f6e4.Mui-focusVisible{box-shadow:none}}.css-1g7f6e4.Mui-active{box-shadow:0px 0px 0px 14px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}.css-19y8crd{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0;color:#20b2aa}@media print{.css-19y8crd{color-adjust:exact}}.css-19y8crd.Mui-disabled{pointer-events:none;cursor:default;color:var(--mui-palette-grey-400)}.css-19y8crd.MuiSlider-dragging .MuiSlider-thumb,.css-19y8crd.MuiSlider-dragging .MuiSlider-track{transition:none}@media (pointer: coarse){.css-19y8crd{padding:20px 0}}.css-19y8crd:hover{color:#2e8b57}</style>
+<div class="mui-demo"><div class="x0"><span class="x1"><span class="x2"></span><span class="x3" style="left: 0%; width: 30%;"></span><span data-index="0" class="x4" style="left: 30%;"></span></span><span class="x5"><span class="x2"></span><span class="x3" style="left: 0%; width: 30%;"></span><span data-index="0" class="x4" style="left: 30%;"></span></span></div></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:300px}.x1,.x5{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0}.x5{color:#20b2aa}.x2,.x3{display:block;position:absolute;border-radius:inherit}.x2{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x3{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}.x4{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (pointer: coarse){.x1{padding:20px 0}}@media (forced-colors: active){.x2{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.x4{border:1px solid ButtonBorder}}.x4::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.x4::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}@media (pointer: coarse){.x5{padding:20px 0}}</style>
 ```
 
 ```tsx
@@ -634,3 +318,169 @@ export default function App() {
   );
 }
 ```
+
+### 内側の要素（Deeper elements）
+
+たとえばSliderにスタイルを当てようとすると、その子の要素もカスタマイズしたくなるはずです。
+
+次の例は、Sliderの`thumb`のスタイルを上書きする方法を示します。
+
+デモ「StyledComponentsDeep」（[公式サイトで動きを見る](https://mui.com/material-ui/integrations/interoperability/#deeper-elements-5)）
+
+```html-embed
+<div class="mui-demo"><div class="x0"><span class="x1"><span class="x2"></span><span class="x3" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb x4" style="left: 30%;"></span></span><span class="x5"><span class="x2"></span><span class="x3" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb x4" style="left: 30%;"></span></span></div></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:300px}.x1,.x5{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0}.x5{color:#20b2aa}.x2,.x3{display:block;position:absolute;border-radius:inherit}.x2{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x3{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}.x4{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (pointer: coarse){.x1{padding:20px 0}}@media (forced-colors: active){.x2{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.x4{border:1px solid ButtonBorder}}.x4::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.x4::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}@media (pointer: coarse){.x5{padding:20px 0}}.x5 .MuiSlider-thumb{border-radius:1px}</style>
+```
+
+```tsx
+<Slider defaultValue={30} />
+<CustomizedSlider defaultValue={30} />
+```
+
+:::details StyledComponentsDeep.tsx（コードの全体、24行）
+```tsx:StyledComponentsDeep.tsx
+import { styled } from '@mui/material/styles';
+import Slider from '@mui/material/Slider';
+import Box from '@mui/material/Box';
+
+const CustomizedSlider = styled(Slider)`
+  color: #20b2aa;
+
+  &:hover {
+    color: #2e8b57;
+  }
+
+  & .MuiSlider-thumb {
+    border-radius: 1px;
+  }
+`;
+
+export default function StyledComponentsDeep() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider defaultValue={30} />
+      <CustomizedSlider defaultValue={30} />
+    </Box>
+  );
+}
+```
+:::
+
+```jsx:SliderThumbOverrides.tsx
+import * as React from 'react';
+import Slider from '@mui/material/Slider';
+
+export default function SliderThumbOverrides() {
+  return (
+    <div>
+      <Slider defaultValue={30} />
+      <Slider
+        defaultValue={30}
+        className="text-teal-600"
+        slotProps={{ thumb: { className: 'rounded-sm' } }}
+      />
+    </div>
+  );
+}
+```
+
+### 疑似的な状態にスタイルを当てる（Styling pseudo states）
+
+コンポーネントの疑似的な状態にスタイルを当てたい場合は、`classes` propの対応するキーを使えます。Sliderのアクティブな状態にスタイルを当てる例を次に示します。
+
+```jsx:SliderPseudoStateOverrides.tsx
+import * as React from 'react';
+import Slider from '@mui/material/Slider';
+
+export default function SliderThumbOverrides() {
+  return <Slider defaultValue={30} classes={{ active: 'shadow-none' }} />;
+}
+```
+
+## ~~JSS~~ TSS
+
+[JSS](https://cssinjs.org/)自体はMaterial UIでサポートされなくなりました。ただし、[`react-jss`](https://codesandbox.io/p/sandbox/j3l06yyqpw)が提供していたフックを使うAPI（`makeStyles` → `useStyles`）が好みであれば、[`tss-react`](https://github.com/garronej/tss-react)を選べます。
+
+[TSS](https://docs.tss-react.dev)はMaterial UIとよく組み合わさり、JSSより良いTypeScriptのサポートがあります。
+
+:::message
+`@material-ui/core`（v4）から`@mui/material`（v5）へ上げる場合は、移行ガイドの[tss-reactの節](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-migrating-from-jss#2.-tss-react%E3%82%92%E4%BD%BF%E3%81%86%EF%BC%882.-use-tss-react%EF%BC%89)を参照してください。
+:::
+
+```tsx
+import { render } from 'react-dom';
+import { CacheProvider } from '@emotion/react';
+import createCache from '@emotion/cache';
+import { ThemeProvider } from '@mui/material/styles';
+
+export const muiCache = createCache({
+  key: 'mui',
+  prepend: true,
+});
+
+//NOTE: Don't use <StyledEngineProvider injectFirst/>
+render(
+  <CacheProvider value={muiCache}>
+    <ThemeProvider theme={myTheme}>
+      <Root />
+    </ThemeProvider>
+  </CacheProvider>,
+  document.getElementById('root'),
+);
+```
+
+これで、`import { makeStyles, withStyles } from 'tss-react/mui'`と書くだけで使えます。コールバック関数に渡されるテーマのオブジェクトは、`import { useTheme } from '@mui/material/styles'`で得られるものと同じです。
+
+`theme`のオブジェクトを自分で決めたい場合は、たとえば`makesStyles.ts`という名前のファイルから、`makeStyles`と`withStyles`を書き出し直せます。
+
+```ts
+import { useTheme } from '@mui/material/styles';
+//WARNING: tss-react require TypeScript v4.4 or newer. If you can't update use:
+//import { createMakeAndWithStyles } from "tss-react/compat";
+import { createMakeAndWithStyles } from 'tss-react';
+
+export const { makeStyles, withStyles } = createMakeAndWithStyles({
+  useTheme,
+  /*
+    OR, if you have extended the default mui theme adding your own custom properties:
+    Let's assume the myTheme object that you provide to the <ThemeProvider /> is of
+    type MyTheme then you'll write:
+    */
+  //"useTheme": useTheme as (()=> MyTheme)
+});
+```
+
+ライブラリは、次のように使います。
+
+```tsx
+import { makeStyles } from 'tss-react/mui';
+
+export function MyComponent(props: Props) {
+  const { className } = props;
+
+  const [color, setColor] = useState<'red' | 'blue'>('red');
+
+  const { classes, cx } = useStyles({ color });
+
+  //Thanks to cx, className will take priority over classes.root
+  return <span className={cx(classes.root, className)}>hello world</span>;
+}
+
+const useStyles = makeStyles<{ color: 'red' | 'blue' }>()((theme, { color }) => ({
+  root: {
+    color,
+    '&:hover': {
+      backgroundColor: theme.palette.primary.main,
+    },
+  },
+}));
+```
+
+SSRの設定やそのほかのことについては、[TSSのドキュメント](https://github.com/garronej/tss-react)を参照してください。
+
+:::message
+使われていないクラスを見つける[ESLintのプラグイン](https://docs.tss-react.dev/detecting-unused-classes)があります。
+:::
+
+:::message alert
+`@emotion/styled`はプロジェクトの依存パッケージに残してください。直接使うことがなくても、`@mui/material`のpeer dependencyです。
+:::

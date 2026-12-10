@@ -9,6 +9,7 @@ title: "カスタマイズ：余白・ブレークポイント・コンテナク
 - [Container queries](https://mui.com/material-ui/customization/container-queries/)
 - [Shape](https://mui.com/material-ui/customization/shape/)
 - [z-index](https://mui.com/material-ui/customization/z-index/)
+- [Density](https://mui.com/material-ui/customization/density/)
 
 デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
@@ -179,7 +180,7 @@ const styles = (theme) => ({
 デモ「MediaQuery」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/breakpoints/#css-media-queries)）
 
 ```html-embed
-<div class="mui-demo"><div class="css-ocg12d"><p class="MuiTypography-root MuiTypography-body1 css-fyswvn">down(md): red</p><p class="MuiTypography-root MuiTypography-body1 css-fyswvn">up(md): blue</p><p class="MuiTypography-root MuiTypography-body1 css-fyswvn">up(lg): green</p></div></div><style>:root{--mui-spacing:8px}:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-ocg12d{padding:var(--mui-spacing)}@media (max-width:899.95px){.css-ocg12d{background-color:#f44336}}@media (min-width:900px){.css-ocg12d{background-color:#2196f3}}@media (min-width:1200px){.css-ocg12d{background-color:#4caf50}}.css-fyswvn{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}</style>
+<div class="mui-demo"><div class="x0"><p class="x1">down(md): red</p><p class="x1">up(md): blue</p><p class="x1">up(lg): green</p></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{padding:var(--mui-spacing)}.x1{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (max-width:899.95px){.x0{background-color:#f44336}}@media (min-width:900px){.x0{background-color:#2196f3}}@media (min-width:1200px){.x0{background-color:#4caf50}}</style>
 ```
 
 ```tsx
@@ -447,7 +448,7 @@ theme.containerQueries.up('sm'); // => '@container (min-width: 600px)'
 デモ「BasicContainerQueries」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/container-queries/#usage)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-6qcees"><div class="css-5epdxv"><span>0px</span></div><div class="css-s0rz9g"><span>350px</span></div><div class="css-ljyc4t"><span>500px</span></div><div class="MuiBox-root css-t88l2i"><div class="MuiPaper-root MuiPaper-outlined MuiPaper-rounded MuiCard-root css-1rctoyh"><img alt="The house from the offer." class="css-14avrev" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"><div class="MuiCardContent-root css-i3ipl7"><div><div class="MuiTypography-root MuiTypography-body1 css-1fv2dsw">123 Main St, Phoenix AZ</div><div class="MuiTypography-root MuiTypography-body1 css-e4yzye">$280,000 — $310,000</div></div><div class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorDefault css-q7zb8b"><span class="MuiChip-label css-b9zgoq">Confidence score: 85%</span></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root, [data-theme="light"]{--mui-palette-common-black:#000;--mui-palette-common-white:#fff;--mui-palette-primary-main:#1976d2;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-700:#616161;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-text-secondary:rgba(0, 0, 0, 0.6);--mui-palette-text-primaryChannel:0 0 0;--mui-palette-divider:rgba(0, 0, 0, 0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0, 0, 0, 0.08);--mui-palette-action-disabledOpacity:0.38;--mui-palette-Chip-defaultAvatarColor:var(--mui-palette-common-black, #000);--mui-palette-Chip-defaultIconColor:var(--mui-palette-grey-700, #616161);color-scheme:light}[data-theme="dark"]{--mui-palette-common-black:#000;--mui-palette-common-white:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-700:#616161;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255, 255, 255, 0.7);--mui-palette-text-primaryChannel:255 255 255;--mui-palette-divider:rgba(255, 255, 255, 0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255, 255, 255, 0.16);--mui-palette-action-disabledOpacity:0.38;--mui-palette-Chip-defaultAvatarColor:var(--mui-palette-common-white, #fff);--mui-palette-Chip-defaultIconColor:var(--mui-palette-grey-300, #e0e0e0);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-6qcees{position:relative;padding-block:calc(2 * var(--mui-spacing));margin-left:calc(2 * var(--mui-spacing));margin-right:auto}*:has(> .css-6qcees){overflow:hidden}.css-5epdxv{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace}.css-5epdxv span{position:absolute;top:calc(400px - 1em);left:4px}.css-s0rz9g{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace;left:350px}.css-s0rz9g span{position:absolute;top:calc(400px - 1em);left:4px}.css-ljyc4t{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace;left:500px}.css-ljyc4t span{position:absolute;top:calc(400px - 1em);left:4px}.css-t88l2i{overflow:auto;resize:horizontal;width:400px;max-width:min(80vw, 600px);container-type:inline-size}.css-1rctoyh{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);transition:box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);overflow:hidden;display:flex;flex-direction:column}@container (min-width:350px){.css-1rctoyh{flex-direction:row}}.css-14avrev{align-self:stretch;aspect-ratio:16/9;object-fit:cover;width:100%;max-height:160px;transition:0.4s}@container (min-width:350px){.css-14avrev{max-width:36%;max-height:initial}}@container (min-width:500px){.css-14avrev{max-width:240px}}.css-i3ipl7{padding:16px;display:flex;flex-direction:column;gap:var(--mui-spacing);padding:calc(2 * var(--mui-spacing));flex:auto;transition:padding 0.4s}.css-i3ipl7:last-child{padding-bottom:24px}@container (min-width:500px){.css-i3ipl7{padding:calc(3 * var(--mui-spacing))}}.css-1fv2dsw{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;color:var(--mui-palette-text-secondary);font-size:0.875rem}.css-e4yzye{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;color:var(--mui-palette-primary-main);font-size:1.125rem;font-weight:700}.css-q7zb8b{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;transition:background-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;cursor:unset;outline:0;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;height:24px;padding:0;width:fit-content}.css-q7zb8b.Mui-disabled{opacity:var(--mui-palette-action-disabledOpacity);pointer-events:none}.css-q7zb8b .MuiChip-avatar{margin-left:5px;margin-right:-6px;width:24px;height:24px;color:var(--mui-palette-Chip-defaultAvatarColor);font-size:0.75rem}.css-q7zb8b .MuiChip-icon{margin-left:5px;margin-right:-6px}.css-q7zb8b .MuiChip-deleteIcon{-webkit-tap-highlight-color:transparent;color:rgba(var(--mui-palette-text-primaryChannel) / 0.26);font-size:22px;cursor:pointer;margin:0 5px 0 -6px}.css-q7zb8b .MuiChip-deleteIcon:hover{color:rgba(var(--mui-palette-text-primaryChannel) / 0.4)}.css-q7zb8b .MuiChip-avatar{margin-left:4px;margin-right:-4px;width:18px;height:18px;font-size:0.625rem}.css-q7zb8b .MuiChip-icon{font-size:18px;margin-left:4px;margin-right:-4px}.css-q7zb8b .MuiChip-deleteIcon{font-size:16px;margin-right:4px;margin-left:-4px}.css-q7zb8b .MuiChip-icon{color:var(--mui-palette-Chip-defaultIconColor)}.css-b9zgoq{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:8px;padding-right:8px}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><span>0px</span></div><div class="x2"><span>350px</span></div><div class="x3"><span>500px</span></div><div class="x4"><div class="x5"><img alt="The house from the offer." class="x6" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"><div class="x7"><div><div class="x8">123 Main St, Phoenix AZ</div><div class="x9">$280,000 — $310,000</div></div><div class="xa"><span class="xb">Confidence score: 85%</span></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{position:relative;padding-block:calc(2 * var(--mui-spacing));margin-left:calc(2 * var(--mui-spacing));margin-right:auto}.x1,.x2,.x3{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace}.x2{left:350px}.x3{left:500px}.x4{overflow:auto;resize:horizontal;width:400px;max-width:min(80vw,600px);container-type:inline-size}.x5{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);overflow:hidden;display:flex;flex-direction:column}.x6{align-self:stretch;aspect-ratio:16/9;object-fit:cover;width:100%;max-height:160px}.x7{padding:16px;display:flex;flex-direction:column;gap:var(--mui-spacing);padding:calc(2 * var(--mui-spacing));flex:auto}.x8,.x9{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x8{color:var(--mui-palette-text-secondary);font-size:0.875rem}.x9{color:var(--mui-palette-primary-main);font-size:1.125rem;font-weight:700}.xa{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;height:24px;padding:0;width:fit-content}.xb{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:8px;padding-right:8px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:has(> .x0){overflow:hidden}.x1 span{position:absolute;top:calc(400px - 1em);left:4px}.x2 span{position:absolute;top:calc(400px - 1em);left:4px}.x3 span{position:absolute;top:calc(400px - 1em);left:4px}@container (min-width:350px){.x5{flex-direction:row}}@container (min-width:350px){.x6{max-width:36%;max-height:initial}}@container (min-width:500px){.x6{max-width:240px}}.x7:last-child{padding-bottom:24px}@container (min-width:500px){.x7{padding:calc(3 * var(--mui-spacing))}}</style>
 ```
 
 :::details BasicContainerQueries.tsx（コード、91行）
@@ -568,7 +569,7 @@ theme.containerQueries('sidebar').up('500px'); // => '@container sidebar (min-wi
 デモ「SxPropContainerQueries」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/container-queries/#shorthand-syntax)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiBox-root css-6qcees"><div class="css-5epdxv"><span>0px</span></div><div class="css-s0rz9g"><span>350px</span></div><div class="css-ljyc4t"><span>500px</span></div><div class="MuiBox-root css-t88l2i"><div class="MuiPaper-root MuiPaper-outlined MuiPaper-rounded MuiCard-root css-q5wzb4"><img class="MuiBox-root css-1hw1y9v" alt="The house from the offer." src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"><div class="MuiCardContent-root css-1dq02j9"><div><div class="MuiTypography-root MuiTypography-body1 css-1fv2dsw">123 Main St, Phoenix AZ</div><div class="MuiTypography-root MuiTypography-body1 css-e4yzye">$280,000 — $310,000</div></div><div class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorDefault css-q7zb8b"><span class="MuiChip-label css-b9zgoq">Confidence score: 85%</span></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root, [data-theme="light"]{--mui-palette-common-black:#000;--mui-palette-common-white:#fff;--mui-palette-primary-main:#1976d2;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-700:#616161;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-text-secondary:rgba(0, 0, 0, 0.6);--mui-palette-text-primaryChannel:0 0 0;--mui-palette-divider:rgba(0, 0, 0, 0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0, 0, 0, 0.08);--mui-palette-action-disabledOpacity:0.38;--mui-palette-Chip-defaultAvatarColor:var(--mui-palette-common-black, #000);--mui-palette-Chip-defaultIconColor:var(--mui-palette-grey-700, #616161);color-scheme:light}[data-theme="dark"]{--mui-palette-common-black:#000;--mui-palette-common-white:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-700:#616161;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255, 255, 255, 0.7);--mui-palette-text-primaryChannel:255 255 255;--mui-palette-divider:rgba(255, 255, 255, 0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255, 255, 255, 0.16);--mui-palette-action-disabledOpacity:0.38;--mui-palette-Chip-defaultAvatarColor:var(--mui-palette-common-white, #fff);--mui-palette-Chip-defaultIconColor:var(--mui-palette-grey-300, #e0e0e0);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-6qcees{position:relative;padding-block:calc(2 * var(--mui-spacing));margin-left:calc(2 * var(--mui-spacing));margin-right:auto}*:has(> .css-6qcees){overflow:hidden}.css-5epdxv{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace}.css-5epdxv span{position:absolute;top:calc(400px - 1em);left:4px}.css-s0rz9g{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace;left:350px}.css-s0rz9g span{position:absolute;top:calc(400px - 1em);left:4px}.css-ljyc4t{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace;left:500px}.css-ljyc4t span{position:absolute;top:calc(400px - 1em);left:4px}.css-t88l2i{overflow:auto;resize:horizontal;width:400px;max-width:min(80vw, 600px);container-type:inline-size}.css-q5wzb4{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);transition:box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);overflow:hidden;display:flex}@container (min-width:0px){.css-q5wzb4{flex-direction:column}}@container (min-width:350px){.css-q5wzb4{flex-direction:row}}.css-1hw1y9v{align-self:stretch;aspect-ratio:16/9;object-fit:cover;width:100%;transition:0.4s}@container (min-width:0px){.css-1hw1y9v{max-height:160px}}@container (min-width:350px){.css-1hw1y9v{max-height:initial;max-width:36%}}@container (min-width:500px){.css-1hw1y9v{max-width:240px}}.css-1dq02j9{padding:16px;display:flex;flex-direction:column;gap:var(--mui-spacing);flex:auto;transition:padding 0.4s}.css-1dq02j9:last-child{padding-bottom:24px}@container (min-width:0px){.css-1dq02j9{padding:calc(2 * var(--mui-spacing))}}@container (min-width:500px){.css-1dq02j9{padding:calc(3 * var(--mui-spacing))}}.css-1fv2dsw{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;color:var(--mui-palette-text-secondary);font-size:0.875rem}.css-e4yzye{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;color:var(--mui-palette-primary-main);font-size:1.125rem;font-weight:700}.css-q7zb8b{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;transition:background-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;cursor:unset;outline:0;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;height:24px;padding:0;width:fit-content}.css-q7zb8b.Mui-disabled{opacity:var(--mui-palette-action-disabledOpacity);pointer-events:none}.css-q7zb8b .MuiChip-avatar{margin-left:5px;margin-right:-6px;width:24px;height:24px;color:var(--mui-palette-Chip-defaultAvatarColor);font-size:0.75rem}.css-q7zb8b .MuiChip-icon{margin-left:5px;margin-right:-6px}.css-q7zb8b .MuiChip-deleteIcon{-webkit-tap-highlight-color:transparent;color:rgba(var(--mui-palette-text-primaryChannel) / 0.26);font-size:22px;cursor:pointer;margin:0 5px 0 -6px}.css-q7zb8b .MuiChip-deleteIcon:hover{color:rgba(var(--mui-palette-text-primaryChannel) / 0.4)}.css-q7zb8b .MuiChip-avatar{margin-left:4px;margin-right:-4px;width:18px;height:18px;font-size:0.625rem}.css-q7zb8b .MuiChip-icon{font-size:18px;margin-left:4px;margin-right:-4px}.css-q7zb8b .MuiChip-deleteIcon{font-size:16px;margin-right:4px;margin-left:-4px}.css-q7zb8b .MuiChip-icon{color:var(--mui-palette-Chip-defaultIconColor)}.css-b9zgoq{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:8px;padding-right:8px}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><span>0px</span></div><div class="x2"><span>350px</span></div><div class="x3"><span>500px</span></div><div class="x4"><div class="x5"><img class="x6" alt="The house from the offer." src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"><div class="x7"><div><div class="x8">123 Main St, Phoenix AZ</div><div class="x9">$280,000 — $310,000</div></div><div class="xa"><span class="xb">Confidence score: 85%</span></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{position:relative;padding-block:calc(2 * var(--mui-spacing));margin-left:calc(2 * var(--mui-spacing));margin-right:auto}.x1,.x2,.x3{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace}.x2{left:350px}.x3{left:500px}.x4{overflow:auto;resize:horizontal;width:400px;max-width:min(80vw,600px);container-type:inline-size}.x5{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);overflow:hidden;display:flex}.x6{align-self:stretch;aspect-ratio:16/9;object-fit:cover;width:100%}.x7{padding:16px;display:flex;flex-direction:column;gap:var(--mui-spacing);flex:auto}.x8,.x9{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x8{color:var(--mui-palette-text-secondary);font-size:0.875rem}.x9{color:var(--mui-palette-primary-main);font-size:1.125rem;font-weight:700}.xa{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;height:24px;padding:0;width:fit-content}.xb{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:8px;padding-right:8px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:has(> .x0){overflow:hidden}.x1 span{position:absolute;top:calc(400px - 1em);left:4px}.x2 span{position:absolute;top:calc(400px - 1em);left:4px}.x3 span{position:absolute;top:calc(400px - 1em);left:4px}@container (min-width:0px){.x5{flex-direction:column}}@container (min-width:350px){.x5{flex-direction:row}}@container (min-width:0px){.x6{max-height:160px}}@container (min-width:350px){.x6{max-height:initial;max-width:36%}}@container (min-width:500px){.x6{max-width:240px}}.x7:last-child{padding-bottom:24px}@container (min-width:0px){.x7{padding:calc(2 * var(--mui-spacing))}}@container (min-width:500px){.x7{padding:calc(3 * var(--mui-spacing))}}</style>
 ```
 
 :::details SxPropContainerQueries.tsx（コード、91行）
@@ -790,3 +791,253 @@ Material UIのいくつかのコンポーネントは`z-index`を使っていま
 :::
 
 これらの値はいつでもカスタマイズできます。値はテーマの[`zIndex`](https://mui.com/material-ui/customization/default-theme/?expand-path=$.zIndex)のキーにあります。個々の値だけを変えることは勧めません。1つを変える場合は、おそらくすべてを変える必要があります。
+
+# 密度（Density）
+
+Material UIのコンポーネントに密度を当てる方法です。
+
+:::message
+【この本の注釈】このページの要点
+- 一部のコンポーネントは、propsで密度を高くできます
+- 密度は、コンポーネントによって、スペーシングを狭くするか、サイズを小さくするかで当たります
+- 対応するpropsは`size: 'small'`、`margin: 'dense'`、`dense: true`、`variant: 'dense'`などです
+- テーマの`defaultProps`にまとめて書くと、すべてのコンポーネントの密度を高くできますが、アプリ全体に当てることは勧められていません
+:::
+
+## 密度を当てる（Applying density）
+
+この節では、密度を当てる方法を説明します。考えられる使いどころや、アプリケーションで密度を使うときに考えておくべきことは扱いません。これらの話題は、マテリアルデザインのガイドラインにある[詳しいガイド](https://m2.material.io/design/layout/applying-density.html)で詳しく扱われています。
+
+## 密度を実装する（Implementing density）
+
+一部のコンポーネントでは、propsで高い密度を当てられます。それぞれのコンポーネントのページには、高い密度を当てたそのコンポーネントの例が少なくとも1つあります。
+
+コンポーネントによって、密度はスペーシングを狭くするか、単にサイズを小さくするかで当てられます。
+
+次のコンポーネントには、高い密度を当てるpropsがあります。
+
+- [Button](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-7#button-api)
+- [Fab](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-7#fab-api)
+- [FilledInput](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-7#filledinput-api)
+- [FormControl](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-7#formcontrol-api)
+- [FormHelperText](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-7#formhelpertext-api)
+- [IconButton](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-7#iconbutton-api)
+- [InputBase](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-7#inputbase-api)
+- [InputLabel](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-8#inputlabel-api)
+- [ListItem](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-lists-4#listitem-api)
+- [OutlinedInput](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-8#outlinedinput-api)
+- [Table](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-table-6#table-api)
+- [TextField](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-text-field-8#textfield-api)
+- [Toolbar](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-accordion-6#toolbar-api)
+
+:::message
+【この本の注釈】補足：バージョン9.6からは、ほとんどのコンポーネントを1つの共通のスペーシングの尺度に対応させる、実験的なテーマのエンハンサー`unstable_enhanceDensity`もあります（根拠：公式のEnhance densityのページ）。
+:::
+
+## テーマの密度を試す（Explore theme density）
+
+このツールでは、スペーシングとコンポーネントのpropsで密度を当てられます。ページを見て回り、Material UIのコンポーネント全体の印象がどう変わるかを確かめられます。
+
+高い密度を有効にすると、ドキュメントに独自のテーマが当たります。このテーマは見せるためだけのものです。利用者の使い心地を損なうおそれがあるので、このテーマをアプリケーション全体に当てるべきではありません。[マテリアルデザインのガイドライン](https://m2.material.io/design/layout/applying-density.html)には、密度を当てるべきでない場合の例があります。
+
+このテーマは、次のオプションで設定しています。
+
+```js
+const theme = createTheme({
+  components: {
+    MuiButton: {
+      defaultProps: {
+        size: 'small',
+      },
+    },
+    MuiFilledInput: {
+      defaultProps: {
+        margin: 'dense',
+      },
+    },
+    MuiFormControl: {
+      defaultProps: {
+        margin: 'dense',
+      },
+    },
+    MuiFormHelperText: {
+      defaultProps: {
+        margin: 'dense',
+      },
+    },
+    MuiIconButton: {
+      defaultProps: {
+        size: 'small',
+      },
+    },
+    MuiInputBase: {
+      defaultProps: {
+        margin: 'dense',
+      },
+    },
+    MuiInputLabel: {
+      defaultProps: {
+        margin: 'dense',
+      },
+    },
+    MuiListItem: {
+      defaultProps: {
+        dense: true,
+      },
+    },
+    MuiOutlinedInput: {
+      defaultProps: {
+        margin: 'dense',
+      },
+    },
+    MuiFab: {
+      defaultProps: {
+        size: 'small',
+      },
+    },
+    MuiTable: {
+      defaultProps: {
+        size: 'small',
+      },
+    },
+    MuiTextField: {
+      defaultProps: {
+        margin: 'dense',
+      },
+    },
+    MuiToolbar: {
+      defaultProps: {
+        variant: 'dense',
+      },
+    },
+  },
+});
+```
+
+デモ「DensityTool」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/density/#explore-theme-density)）
+
+:::details DensityTool.jsx（コード、121行）
+```jsx:DensityTool.jsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Input from '@mui/material/Input';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Switch from '@mui/material/Switch';
+import IncreaseIcon from '@mui/icons-material/AddCircleOutlined';
+import DecreaseIcon from '@mui/icons-material/RemoveCircleOutlined';
+import {
+  DispatchContext,
+  ThemeOptionsContext,
+} from '@mui/internal-core-docs/ThemeContext';
+import { useTranslate } from '@mui/internal-core-docs/i18n';
+import { setDocsSpacing, resetDocsSpacing } from '@mui/internal-core-docs/branding';
+
+const minSpacing = 0;
+const maxSpacing = 20;
+
+export default function DensityTool() {
+  const [spacingUnit, setSpacingUnit] = React.useState(8);
+  const dispatch = React.useContext(DispatchContext);
+  const themeOptions = React.useContext(ThemeOptionsContext);
+  const handleDensityChange = (event) => {
+    dispatch({
+      type: 'SET_DENSE',
+      payload: event.target.checked,
+    });
+  };
+
+  const handleSpacingChange = (event, value) => {
+    let spacing = value || +event.target.value;
+
+    //  If the entered value is greater than maxSpacing, setting up maxSpacing as value
+    if (spacing > maxSpacing) {
+      spacing = maxSpacing;
+    }
+    //  If the entered value is less than minSpacing, setting up minSpacing as value
+    if (spacing < minSpacing) {
+      spacing = minSpacing;
+    }
+
+    setSpacingUnit(spacing);
+    setDocsSpacing(spacing);
+  };
+
+  const resetDensity = () => {
+    setSpacingUnit(8);
+    resetDocsSpacing();
+    dispatch({ type: 'RESET_DENSITY' });
+  };
+
+  const t = useTranslate();
+
+  return (
+    <Box
+      sx={{
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap: 2,
+      }}
+    >
+      <FormControlLabel
+        control={
+          <Switch
+            checked={themeOptions.dense}
+            onChange={handleDensityChange}
+            value="dense"
+            color="secondary"
+          />
+        }
+        label={t('useHighDensity')}
+      />
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+        <Typography id="input-slider" gutterBottom>
+          {t('spacingUnit')}
+        </Typography>
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <IconButton
+            aria-label={t('decreaseSpacing')}
+            onClick={() => {
+              setSpacingUnit(spacingUnit - 1);
+              setDocsSpacing(spacingUnit - 1);
+            }}
+            disabled={spacingUnit === minSpacing}
+          >
+            <DecreaseIcon />
+          </IconButton>
+          <Input
+            value={spacingUnit}
+            margin="dense"
+            onChange={handleSpacingChange}
+            inputProps={{
+              step: 1,
+              min: minSpacing,
+              max: maxSpacing,
+              type: 'number',
+              'aria-labelledby': 'input-slider',
+            }}
+          />
+          <IconButton
+            aria-label={t('increaseSpacing')}
+            onClick={() => {
+              setSpacingUnit(spacingUnit + 1);
+              setDocsSpacing(spacingUnit + 1);
+            }}
+            disabled={spacingUnit === maxSpacing}
+          >
+            <IncreaseIcon />
+          </IconButton>
+        </Box>
+      </Box>
+      <Button variant="contained" onClick={resetDensity}>
+        {t('resetDensity')}
+      </Button>
+    </Box>
+  );
+}
+```
+:::

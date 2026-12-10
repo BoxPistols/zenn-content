@@ -1,9 +1,9 @@
 ---
-title: "カスタマイズ：テーマでのコンポーネントの設定と、テーマに対応したコンポーネントの作り方（1/2）"
+title: "カスタマイズ：テーマでのコンポーネントの設定と、テーマに対応したコンポーネントの作り方"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Themed components](https://mui.com/material-ui/customization/theme-components/)
 - [Creating themed components](https://mui.com/material-ui/customization/creating-themed-components/)
 
@@ -46,7 +46,7 @@ const theme = createTheme({
 デモ「DefaultProps」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#theme-default-props)）
 
 ```html-embed
-<div class="mui-demo"><span class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-1ifl9ym" role="button" style="text-align: center;">This button has disabled ripples.</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-1ifl9ym{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-1ifl9ym.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-1ifl9ym{color-adjust:exact}}.css-1ifl9ym:hover{text-decoration:none}.css-1ifl9ym.Mui-disabled{color:rgba(0, 0, 0, 0.26)}@media (hover: hover){.css-1ifl9ym:hover{--variant-containedBg:#1565c0;--variant-textBg:rgba(25, 118, 210, 0.04);--variant-outlinedBorder:#1976d2;--variant-outlinedBg:rgba(25, 118, 210, 0.04)}}</style>
+<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">This button has disabled ripples.</span></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 ```tsx
@@ -110,7 +110,7 @@ const theme = createTheme({
 デモ「GlobalThemeOverride」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)）
 
 ```html-embed
-<div class="mui-demo"><span class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-10v7pfk" role="button" style="text-align: center;">font-size: 1rem</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-10v7pfk{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg);font-size:1rem}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-10v7pfk.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-10v7pfk{color-adjust:exact}}.css-10v7pfk:hover{text-decoration:none}.css-10v7pfk.Mui-disabled{color:rgba(0, 0, 0, 0.26)}@media (hover: hover){.css-10v7pfk:hover{--variant-containedBg:#1565c0;--variant-textBg:rgba(25, 118, 210, 0.04);--variant-outlinedBorder:#1976d2;--variant-outlinedBg:rgba(25, 118, 210, 0.04)}}</style>
+<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">font-size: 1rem</span></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg);font-size:1rem}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 ```tsx
@@ -248,7 +248,7 @@ declare module '@mui/material/Button' {
 デモ「GlobalThemeVariants」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#overriding-styles-based-on-existing-and-new-props)）
 
 ```html-embed
-<div class="mui-demo"><span class="MuiButtonBase-root MuiButton-root MuiButton-dashed MuiButton-sizeMedium MuiButton-colorPrimary css-vp9erm" role="button" style="text-align: center;">Dashed</span><span class="MuiButtonBase-root MuiButton-root MuiButton-dashed MuiButton-sizeMedium MuiButton-colorSecondary css-koy974" role="button" style="text-align: center;">Secondary</span><span class="MuiButtonBase-root MuiButton-root MuiButton-dashed MuiButton-sizeLarge MuiButton-colorPrimary css-1mrx1js" role="button" style="text-align: center;">Large</span><span class="MuiButtonBase-root MuiButton-root MuiButton-dashed MuiButton-sizeLarge MuiButton-colorSecondary css-w20h3c" role="button" style="text-align: center;">Secondary large</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-vp9erm{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;min-width:64px;padding:6px 16px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);text-transform:none;border:2px dashed rgb(25,118,210);color:rgb(25,118,210);margin:8px}.css-koy974{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;min-width:64px;padding:6px 16px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);text-transform:none;border:2px dashed rgb(156,39,176);color:rgb(156,39,176);margin:8px}.css-1mrx1js{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;min-width:64px;padding:6px 16px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);text-transform:none;border:4px dashed rgb(25,118,210);color:rgb(25,118,210);margin:8px}.css-w20h3c{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;line-height:1.75;letter-spacing:0.02857em;min-width:64px;padding:6px 16px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);text-transform:none;border:4px dashed rgb(156,39,176);color:rgb(156,39,176);font-size:18px;margin:8px}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-vp9erm.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-vp9erm{color-adjust:exact}}.css-vp9erm:hover{text-decoration:none}.css-vp9erm.Mui-disabled{color:rgba(0, 0, 0, 0.26)}@media (hover: hover){.css-vp9erm:hover{--variant-containedBg:#1565c0;--variant-textBg:rgba(25, 118, 210, 0.04);--variant-outlinedBorder:#1976d2;--variant-outlinedBg:rgba(25, 118, 210, 0.04)}}.css-koy974.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-koy974{color-adjust:exact}}.css-koy974:hover{text-decoration:none}.css-koy974.Mui-disabled{color:rgba(0, 0, 0, 0.26)}@media (hover: hover){.css-koy974:hover{--variant-containedBg:#7b1fa2;--variant-textBg:rgba(156, 39, 176, 0.04);--variant-outlinedBorder:#9c27b0;--variant-outlinedBg:rgba(156, 39, 176, 0.04)}}.css-1mrx1js.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-1mrx1js{color-adjust:exact}}.css-1mrx1js:hover{text-decoration:none}.css-1mrx1js.Mui-disabled{color:rgba(0, 0, 0, 0.26)}@media (hover: hover){.css-1mrx1js:hover{--variant-containedBg:#1565c0;--variant-textBg:rgba(25, 118, 210, 0.04);--variant-outlinedBorder:#1976d2;--variant-outlinedBg:rgba(25, 118, 210, 0.04)}}.css-w20h3c.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-w20h3c{color-adjust:exact}}.css-w20h3c:hover{text-decoration:none}.css-w20h3c.Mui-disabled{color:rgba(0, 0, 0, 0.26)}@media (hover: hover){.css-w20h3c:hover{--variant-containedBg:#7b1fa2;--variant-textBg:rgba(156, 39, 176, 0.04);--variant-outlinedBorder:#9c27b0;--variant-outlinedBg:rgba(156, 39, 176, 0.04)}}</style>
+<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">Dashed</span><span class="x1" role="button" style="text-align: center;">Secondary</span><span class="x2" role="button" style="text-align: center;">Large</span><span class="x3" role="button" style="text-align: center;">Secondary large</span></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1,.x2,.x3{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500}.x0,.x1,.x2{font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;min-width:64px;padding:6px 16px;border-radius:4px;text-transform:none}.x0{border:2px dashed rgb(25,118,210);color:rgb(25,118,210);margin:8px}.x1{border:2px dashed rgb(156,39,176);color:rgb(156,39,176);margin:8px}.x2{border:4px dashed rgb(25,118,210);color:rgb(25,118,210);margin:8px}.x3{line-height:1.75;letter-spacing:0.02857em;min-width:64px;padding:6px 16px;border-radius:4px;text-transform:none;border:4px dashed rgb(156,39,176);color:rgb(156,39,176);font-size:18px;margin:8px}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 ```tsx
@@ -397,7 +397,7 @@ const theme = createTheme({
 デモ「GlobalThemeOverrideSx」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#the-sx-syntax-experimental)）
 
 ```html-embed
-<div class="mui-demo"><div class="MuiChip-root MuiChip-filled MuiChip-sizeMedium MuiChip-colorSuccess css-3gem68"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall MuiChip-icon css-vh810p" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg><span class="MuiChip-label css-14835oh"><span><b>Status:</b> Completed</span></span></div></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-3gem68{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0, 0, 0, 0.87);background-color:rgba(0, 0, 0, 0.08);border-radius:16px;white-space:nowrap;transition:background-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;cursor:unset;outline:0;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#2e7d32;color:#fff;padding-left:8px;padding-right:8px;padding-top:2px;padding-bottom:2px;border-radius:4px}.css-3gem68.Mui-disabled{opacity:0.38;pointer-events:none}.css-3gem68 .MuiChip-avatar{margin-left:5px;margin-right:-6px;width:24px;height:24px;color:#000;font-size:0.75rem}.css-3gem68 .MuiChip-icon{margin-left:5px;margin-right:-6px}.css-3gem68 .MuiChip-deleteIcon{-webkit-tap-highlight-color:transparent;color:rgba(0, 0, 0, 0.26);font-size:22px;cursor:pointer;margin:0 5px 0 -6px}.css-3gem68 .MuiChip-deleteIcon:hover{color:rgba(0, 0, 0, 0.4)}.css-3gem68 .MuiChip-deleteIcon{color:rgba(255, 255, 255, 0.7)}.css-3gem68 .MuiChip-deleteIcon:hover,.css-3gem68 .MuiChip-deleteIcon:active{color:#fff}.css-3gem68 .MuiChip-icon{color:#616161}.css-3gem68 .MuiChip-icon{color:inherit}.css-3gem68 .MuiChip-icon{margin-right:4px;margin-left:-2px}.css-vh810p{user-select:none;width:1em;height:1em;display:inline-block;flex-shrink:0;transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:1.25rem}.css-14835oh{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding:initial}</style>
+<div class="mui-demo"><div class="x0"><svg class="MuiChip-icon x1" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg><span class="x2"><span><b>Status:</b> Completed</span></span></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#2e7d32;color:#fff;padding-left:8px;padding-right:8px;padding-top:2px;padding-bottom:2px;border-radius:4px}.x1{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.25rem}.x2{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding:initial}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0 .MuiChip-icon{margin-left:5px;margin-right:-6px}.x0 .MuiChip-icon{color:#616161}.x0 .MuiChip-icon{color:inherit}.x0 .MuiChip-icon{margin-right:4px;margin-left:-2px}</style>
 ```
 
 ```tsx
@@ -509,7 +509,7 @@ const theme = createTheme({
 デモ「ThemeVariables」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#theme-variables)）
 
 ```html-embed
-<div class="mui-demo"><span class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-sizeMedium MuiButton-colorPrimary css-18proo8" role="button" style="text-align: center;">font-size: 1rem</span></div><style>:root, [data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0, 0, 0, 0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.css-18proo8{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-size:1rem;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}@media print{body{background-color:var(--mui-palette-common-white)}}body::backdrop{background-color:var(--mui-palette-background-default)}.css-18proo8.Mui-disabled{pointer-events:none;cursor:default}@media print{.css-18proo8{color-adjust:exact}}.css-18proo8:hover{text-decoration:none}.css-18proo8.Mui-disabled{color:rgba(0, 0, 0, 0.26)}@media (hover: hover){.css-18proo8:hover{--variant-containedBg:#1565c0;--variant-textBg:rgba(25, 118, 210, 0.04);--variant-outlinedBorder:#1976d2;--variant-outlinedBg:rgba(25, 118, 210, 0.04)}}</style>
+<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">font-size: 1rem</span></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-size:1rem;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
 ```tsx
@@ -559,7 +559,7 @@ Material UIのテーマの機能は強力で、独自のコンポーネントを
 
 Material UIの上にコンポーネントライブラリを作っている場合は、下の手順に沿って進めると、複数のプロジェクトをまたいでテーマを当てられる独自のコンポーネントを作れます。
 
-代わりに、用意してある[テンプレート](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components-2#%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%EF%BC%88template%EF%BC%89)をコンポーネントの出発点にすることもできます。
+代わりに、用意してある[テンプレート](#%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%EF%BC%88template%EF%BC%89)をコンポーネントの出発点にすることもできます。
 
 :::message
 コンポーネントを1つのプロジェクトでしか使わない場合は、コンポーネントをテーマにつなぐ必要はありません。
@@ -974,3 +974,109 @@ declare module '@mui/material/styles' {
 ```
 
 ---
+
+## テンプレート（Template）
+
+このテンプレートは、上の手順を最後まで進めた完成形です。組み込みのコンポーネントと同じようにテーマでスタイルを当てられる独自のコンポーネントの作り方を示しています。
+
+デモ「StatFullTemplate」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/creating-themed-components/#template)）
+
+```html-embed
+<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2">1.9M</div><div class="x3">Favorites</div></div><div class="x4"><div class="x2">5.1M</div><div class="x3">Views</div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1,.x4{display:flex}.x0{flex-direction:row}.x1,.x4{flex-direction:column;gap:calc(0.5 * var(--mui-spacing));padding:calc(3 * var(--mui-spacing)) calc(4 * var(--mui-spacing));background-color:#fff;border-radius:4px;box-shadow:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);letter-spacing:-0.025em;font-weight:600}.x4{border:2px solid rgba(0,0,0,0.12);box-shadow:none}.x2,.x3{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:3rem;line-height:1.167;letter-spacing:0em}.x3{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}*:where([data-theme="dark"]) .x1{background-color:inherit}*:where([data-theme="dark"]) .x3{color:inherit}*:where([data-theme="dark"]) .x4{background-color:inherit}</style>
+```
+
+```tsx
+<Stat value="1.9M" unit="Favorites" />
+<Stat value="5.1M" unit="Views" variant="outlined" />
+```
+
+:::details StatFullTemplate.tsx（コードの全体、86行）
+```tsx:StatFullTemplate.tsx
+import * as React from 'react';
+import Stack from '@mui/material/Stack';
+import { styled, useThemeProps } from '@mui/material/styles';
+
+export interface StatProps {
+  value: number | string;
+  unit: string;
+  variant?: 'outlined';
+}
+
+interface StatOwnerState extends StatProps {
+  // …key value pairs for the internal state that you want to style the slot
+  // but don't want to expose to the users
+}
+
+const StatRoot = styled('div', {
+  name: 'MuiStat',
+  slot: 'root',
+})<{ ownerState: StatOwnerState }>(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(0.5),
+  padding: theme.spacing(3, 4),
+  backgroundColor: theme.palette.background.paper,
+  borderRadius: theme.shape.borderRadius,
+  boxShadow: theme.shadows[2],
+  letterSpacing: '-0.025em',
+  fontWeight: 600,
+  variants: [
+    {
+      props: {
+        variant: 'outlined',
+      },
+      style: {
+        border: `2px solid ${theme.palette.divider}`,
+        boxShadow: 'none',
+      },
+    },
+  ],
+  ...theme.applyStyles('dark', {
+    backgroundColor: 'inherit',
+  }),
+}));
+
+const StatValue = styled('div', {
+  name: 'MuiStat',
+  slot: 'value',
+})<{ ownerState: StatOwnerState }>(({ theme }) => ({
+  ...theme.typography.h3,
+}));
+
+const StatUnit = styled('div', {
+  name: 'MuiStat',
+  slot: 'unit',
+})<{ ownerState: StatOwnerState }>(({ theme }) => ({
+  ...theme.typography.body2,
+  color: theme.palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    color: 'inherit',
+  }),
+}));
+
+const Stat = React.forwardRef<HTMLDivElement, StatProps>(
+  function Stat(inProps, ref) {
+    const props = useThemeProps({ props: inProps, name: 'MuiStat' });
+    const { value, unit, variant, ...other } = props;
+
+    const ownerState = { ...props, variant };
+
+    return (
+      <StatRoot ref={ref} ownerState={ownerState} {...other}>
+        <StatValue ownerState={ownerState}>{value}</StatValue>
+        <StatUnit ownerState={ownerState}>{unit}</StatUnit>
+      </StatRoot>
+    );
+  },
+);
+
+export default function StatFullTemplate() {
+  return (
+    <Stack direction="row" spacing={2}>
+      <Stat value="1.9M" unit="Favorites" />
+      <Stat value="5.1M" unit="Views" variant="outlined" />
+    </Stack>
+  );
+}
+```
+:::

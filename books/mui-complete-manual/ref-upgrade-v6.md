@@ -441,7 +441,7 @@ npx @mui/codemod@latest v6.0.0/list-item-button-prop <path/to/folder>
 +import Button from '@mui/material/Button';
 ```
 
-詳しくは、[Material UIの`Button`のドキュメント](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons#%E3%83%9C%E3%82%BF%E3%83%B3%EF%BC%88button%EF%BC%89)の[Loadingの節](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-3#%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E4%B8%AD%EF%BC%88loading%EF%BC%89-1)を参照してください。
+詳しくは、[Material UIの`Button`のドキュメント](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons#%E3%83%9C%E3%82%BF%E3%83%B3%EF%BC%88button%EF%BC%89)の[Loadingの節](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-2#%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E4%B8%AD%EF%BC%88loading%EF%BC%89-1)を参照してください。
 
 ### Typography
 
@@ -456,7 +456,7 @@ npx @mui/codemod@latest v6.0.0/list-item-button-prop <path/to/folder>
 system propsは非推奨になり、`sx` propを使うことになりました。詳しくは[移行のガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-deprecated-apis#system-props)を確認してください。
 :::
 
-テーマのいくつかの色には、今も`color` propで直接指定できます。使える色の一覧は、[TypographyコンポーネントのAPIのページ](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-typography-3#typography-api)を確認してください。
+テーマのいくつかの色には、今も`color` propで直接指定できます。使える色の一覧は、[TypographyコンポーネントのAPIのページ](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-typography-2#typography-api)を確認してください。
 
 ```jsx
 <Typography color="textSecondary">Secondary text</Typography>
@@ -589,7 +589,7 @@ Gridには、GridLegacyと比べて次の改善があります。
 
 - CSS変数を使い、クラスのセレクターによるCSSの詳細度をなくしました。好きなスタイルを`sx` propで制御できます
 - `item` propを指定しなくても、すべてのグリッドがアイテムとして扱われます
-- [オフセットの機能](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout-3#%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%EF%BC%88offset%EF%BC%89)で、配置をより柔軟に決められます
+- [オフセットの機能](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout-2#%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%EF%BC%88offset%EF%BC%89)で、配置をより柔軟に決められます
 - [入れ子のグリッド](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout-2#%E5%85%A5%E3%82%8C%E5%AD%90%E3%81%AE%E3%82%B0%E3%83%AA%E3%83%83%E3%83%89%EF%BC%88nested-grid%EF%BC%89)に、深さの制限がなくなりました
 - 実装に負のマージンを使わないので、はみ出しません
 
@@ -762,4 +762,4 @@ const WrappedGrid = (props) => <Grid {...props} />;
 
 - Grid:
   - [ドキュメント](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout#%E3%82%B0%E3%83%AA%E3%83%83%E3%83%89%EF%BC%88grid%EF%BC%89)
-  - [API](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout-4#grid-api)
+  - [API](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout-3#grid-api)

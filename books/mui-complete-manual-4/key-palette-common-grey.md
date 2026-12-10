@@ -1,5 +1,5 @@
 ---
-title: "テーマのキー：palette.commonとpalette.grey（1/3）"
+title: "テーマのキー：palette.commonとpalette.grey"
 ---
 
 `palette.common`は黒と白、`palette.grey`は灰色の14段の色です。どちらもライトとダークで値が変わらない、色の材料です。部品は、ライトとダークで別の段を選んで使います。この章では、この2つの下のキーを1つずつ説明します。値はMaterial UI v9.6.0の既定のテーマのものです。
@@ -113,3 +113,278 @@ CSSテーマ変数を使わないときは、同じところに、`palette.mode`
 | Tooltipの地（`0.92`の濃さ）と矢印（`0.9`の濃さ） | `grey.700` | `grey.700` |
 
 `grey.50`、`grey.500`、`grey.A200`、`grey.A400`、`grey.A700`の5段は、v9.6.0の部品のソースでは使われていません。
+
+次の見本は、表の部品を既定のテーマで描いたものです。
+
+```html-embed
+<div class="mui-demo"><div class="x3"><header class="x0" style="--Paper-shadow: var(--mui-shadows-0); --Paper-overlay: var(--mui-overlays-0);"><div class="x4"><h6 class="x5">Tasks</h6></div></header><div class="x6"><span class="x7" aria-label="Add task" role="button" style="text-align: center;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path></svg></span><span class="x1" role="button" style="text-align: center;">Archive</span><div class="x9"><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></div><div class="xb"><svg class="MuiChip-icon x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12z"></path></svg><span class="xc">Backlog</span></div><div role="group" class="xd" aria-label="Sort"><span class="MuiButtonGroup-grouped MuiButtonGroup-grouped MuiButtonGroup-firstButton x2" role="button" style="text-align: center;">Name</span><span class="MuiButtonGroup-grouped MuiButtonGroup-grouped MuiButtonGroup-lastButton x2" role="button" style="text-align: center;">Date</span></div></div><nav class="xe" aria-label="Location"><ol class="xf"><li><a class="xg">Home</a></li><li aria-hidden="true" class="xh">/</li><li><span class="xi" aria-label="Show path" role="button" style="font-family: Arial; font-size: 13.3333px; line-height: normal; letter-spacing: normal; text-align: center;"><svg class="xj" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></span></li><li aria-hidden="true" class="xh">/</li><li><p class="xk">Release notes</p></li></ol></nav><ol class="xl"><li class="Mui-completed xm"><span class="MuiStepLabel-alternativeLabel xn"><span class="Mui-completed MuiStepLabel-alternativeLabel xo"><svg class="Mui-completed xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-2 17l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"></path></svg></span><span class="MuiStepLabel-alternativeLabel xq"><span class="Mui-completed MuiStepLabel-alternativeLabel xr">Draft</span></span></span></li><li class="xm"><div class="Mui-active xs"><span class="xt"></span></div><span class="MuiStepLabel-alternativeLabel xn"><span class="Mui-active MuiStepLabel-alternativeLabel xo"><svg class="Mui-active xp" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="xu" x="12" y="12" text-anchor="middle" dominant-baseline="central">2</text></svg></span><span class="MuiStepLabel-alternativeLabel xq"><span class="Mui-active MuiStepLabel-alternativeLabel xr">Review</span></span></span></li><li class="xm"><div class="Mui-disabled xs"><span class="xt"></span></div><span class="Mui-disabled MuiStepLabel-alternativeLabel xn"><span class="Mui-disabled MuiStepLabel-alternativeLabel xo"><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="xu" x="12" y="12" text-anchor="middle" dominant-baseline="central">3</text></svg></span><span class="MuiStepLabel-alternativeLabel xq"><span class="Mui-disabled MuiStepLabel-alternativeLabel xr">Publish</span></span></span></li></ol><div class="x6"><span class="xv"><span class="xw"><input role="switch" aria-label="Notify me" class="MuiSwitch-input xx" type="checkbox" style=""><span class="xy"></span></span><span class="MuiSwitch-track xz"></span></span><span class="xv"><span class="Mui-disabled Mui-disabled Mui-disabled xw"><input disabled="" role="switch" aria-label="Repeat weekly" class="MuiSwitch-input xx" type="checkbox" style=""><span class="xy"></span></span><span class="MuiSwitch-track xz"></span></span></div><span class="Mui-disabled x10"><span class="x11"></span><span class="x12" style="left: 0%; width: 30%;"></span><span data-index="0" class="Mui-disabled Mui-disabled x13" style="left: 30%;"></span></span><span class="x14"><span class="x11"></span><span class="x12" style="left: 0%; width: 60%;"></span><span data-index="0" class="x13" style="left: 60%;"><span class="MuiSlider-valueLabelOpen x15" aria-hidden="true"><span><span>60</span></span></span></span></span></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-0:none;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--mui-shadows-6:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12);--mui-zIndex-fab:1050}:root,[data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#000;--mui-palette-primary-main:#1976d2;--mui-palette-primary-dark:#1565c0;--mui-palette-primary-contrastText:#fff;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-grey-100:#f5f5f5;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-grey-700:#616161;--mui-palette-grey-800:#424242;--mui-palette-grey-900:#212121;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledBackground:rgba(0,0,0,0.12);--mui-palette-action-disabledOpacity:0.38;--mui-palette-AppBar-defaultBg:var(--mui-palette-grey-100,#f5f5f5);--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-Button-inheritContainedBg:var(--mui-palette-grey-300,#e0e0e0);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-Chip-defaultIconColor:var(--mui-palette-grey-700,#616161);--mui-palette-StepConnector-border:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-Switch-defaultColor:var(--mui-palette-common-white,#fff);--mui-palette-Switch-defaultDisabledColor:var(--mui-palette-grey-100,#f5f5f5);--mui-opacity-switchTrackDisabled:0.12;--mui-opacity-switchTrack:0.38;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-primary-dark:#42a5f5;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-primary-mainChannel:144 202 249;--mui-palette-grey-100:#f5f5f5;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-grey-700:#616161;--mui-palette-grey-800:#424242;--mui-palette-grey-900:#212121;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledBackground:rgba(255,255,255,0.12);--mui-palette-action-disabledOpacity:0.38;--mui-palette-AppBar-defaultBg:var(--mui-palette-grey-900,#212121);--mui-palette-AppBar-darkBg:var(--mui-palette-background-paper,#121212);--mui-palette-AppBar-darkColor:var(--mui-palette-text-primary,#fff);--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-600,#757575);--mui-palette-Button-inheritContainedBg:var(--mui-palette-grey-800,#424242);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-700,#616161);--mui-palette-Chip-defaultIconColor:var(--mui-palette-grey-300,#e0e0e0);--mui-palette-StepConnector-border:var(--mui-palette-grey-600,#757575);--mui-palette-Switch-defaultColor:var(--mui-palette-grey-300,#e0e0e0);--mui-palette-Switch-defaultDisabledColor:var(--mui-palette-grey-600,#757575);--mui-opacity-switchTrackDisabled:0.2;--mui-opacity-switchTrack:0.3;--mui-overlays-0:none;color-scheme:dark}.x0{--AppBar-background:var(--mui-palette-AppBar-defaultBg);--AppBar-color:var(--mui-palette-text-primary);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);display:flex;flex-direction:column;width:100%;box-sizing:border-box;flex-shrink:0;position:static;background-color:var(--AppBar-background);color:var(--AppBar-color)}.x1{--variant-containedBg:var(--mui-palette-Button-inheritContainedBg);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2);color:inherit}.x2{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x3,.x6,.xf,.xh,.xl,.xn{display:flex}.x3{flex-direction:column;width:100%;max-width:560px}.x6{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:center}.xf{flex-wrap:wrap;align-items:center;padding:0;margin:0;list-style:none}.xh{margin-left:8px;margin-right:8px}.xl{list-style:none;margin:0;padding:0;flex-direction:row;align-items:center;align-items:flex-start}.xn{align-items:center;flex-direction:column}.x4,.x9{position:relative;display:flex;align-items:center}.x4{padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing));min-height:48px}.x9{justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:var(--mui-palette-background-default);background-color:var(--mui-palette-Avatar-defaultBg)}.x5,.xe,.xk,.xg{margin:0}.x5,.xe,.xk{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem}.x5{line-height:1.75;letter-spacing:0.00938em}.xe,.xk{line-height:1.5;letter-spacing:0.00938em}.xe{color:var(--mui-palette-text-secondary)}.xk{color:var(--mui-palette-text-primary)}.xg{font:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;color:inherit}.x7,.xi,.xw,.xd,.xv{display:inline-flex}.x7,.xi,.xw{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit}.x7{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-height:36px;border-radius:50%;padding:0;min-width:0;width:56px;height:56px;z-index:var(--mui-zIndex-fab);box-shadow:var(--mui-shadows-6);color:var(--mui-palette-grey-900);background-color:var(--mui-palette-grey-300);width:40px;height:40px}.xi{display:flex;margin-left:calc(var(--mui-spacing) * 0.5);margin-right:calc(var(--mui-spacing) * 0.5);background-color:var(--mui-palette-grey-100);color:var(--mui-palette-grey-700);border-radius:2px}.xw{padding:9px;border-radius:50%;position:absolute;top:0;left:0;z-index:1;color:var(--mui-palette-Switch-defaultColor)}.xd{border-radius:var(--mui-shape-borderRadius);box-shadow:var(--mui-shadows-2)}.xv{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.x8,.xa,.xj,.xp{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xa{width:75%;height:75%}.xj{width:24px;height:16px}.xp{display:block;color:var(--mui-palette-text-disabled)}.xb{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:transparent;border:1px solid var(--mui-palette-Chip-defaultBorder)}.xc{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:11px;padding-right:11px}.xm{flex:1;position:relative}.xo{flex-shrink:0;display:flex;padding-right:8px}.xq{width:100%;color:var(--mui-palette-text-secondary)}.xr{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block}.xs{flex:1 1 auto;position:absolute;top:12px;left:calc(-50% + 20px);right:calc(50% + 20px)}.xt,.x11,.x12{display:block}.xt{border-color:var(--mui-palette-StepConnector-border);border-top-style:solid;border-top-width:1px}.x11,.x12{position:absolute;border-radius:inherit}.x11{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x12{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}.xu{fill:var(--mui-palette-primary-contrastText);font-size:0.75rem;font-family:"Roboto","Helvetica","Arial",sans-serif}.xx,.x13{position:absolute}.xx{opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x13{width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}.xy{box-shadow:var(--mui-shadows-1);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.xz{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:var(--mui-palette-common-onBackground);opacity:var(--mui-opacity-switchTrack)}.x10,.x14{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0}.x14{margin-top:calc(3 * var(--mui-spacing))}.x15{z-index:1;white-space:nowrap;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;position:absolute;background-color:var(--mui-palette-grey-600);border-radius:2px;color:var(--mui-palette-common-white);display:flex;align-items:center;justify-content:center;padding:0.25rem 0.75rem;transform:translateY(-100%) scale(0);top:-10px;transform-origin:bottom center}:where([data-theme="dark"]) .x0{--AppBar-background:var(--mui-palette-AppBar-defaultBg);--AppBar-color:var(--mui-palette-text-primary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}*:where([data-theme="dark"]) .x0{background-color:var(--mui-palette-AppBar-darkBg,var(--AppBar-background));color:var(--mui-palette-AppBar-darkColor,var(--AppBar-color))}@media (min-width:600px){.x4{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}.x7.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}.x1.Mui-disabled{color:var(--mui-palette-action-disabled)}.x1.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}@media (forced-colors: active){.x9{box-sizing:border-box;border:1px solid ButtonBorder}}.xb.Mui-disabled{opacity:var(--mui-palette-action-disabledOpacity)}.xb .MuiChip-icon{margin-left:5px;margin-right:-6px}.xb .MuiChip-icon{color:var(--mui-palette-Chip-defaultIconColor)}.xb .MuiChip-icon{margin-left:4px}.xd .MuiButtonGroup-grouped{min-width:40px}.xd .MuiButtonGroup-grouped{box-shadow:none}.xd .MuiButtonGroup-firstButton{border-top-right-radius:0;border-bottom-right-radius:0}.xd .MuiButtonGroup-lastButton{border-top-left-radius:0;border-bottom-left-radius:0}.xd .MuiButtonGroup-firstButton{border-right:1px solid var(--mui-palette-grey-400)}.xd .MuiButtonGroup-firstButton.Mui-disabled{border-right:1px solid var(--mui-palette-action-disabled)}.xd .MuiButtonGroup-firstButton{border-color:var(--mui-palette-primary-dark)}.x2.Mui-disabled{color:var(--mui-palette-action-disabled)}.x2.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}*:where([data-theme="dark"]) .xi{background-color:var(--mui-palette-grey-700);color:var(--mui-palette-grey-100)}.xo.MuiStepLabel-alternativeLabel{padding-right:0}.xp.Mui-completed,.xp.Mui-active{color:var(--mui-palette-primary-main)}.xq.MuiStepLabel-alternativeLabel{text-align:center}.xr.Mui-active,.xr.Mui-completed{color:var(--mui-palette-text-primary);font-weight:500}.xr.MuiStepLabel-alternativeLabel{margin-top:16px}.xw.Mui-disabled{color:var(--mui-palette-Switch-defaultDisabledColor)}.xw.Mui-disabled+.MuiSwitch-track{opacity:var(--mui-opacity-switchTrackDisabled)}.xw .MuiSwitch-input{left:-100%;width:300%}@media (forced-colors: active){.xz{box-sizing:border-box;border:1px solid ButtonBorder}}.x10.Mui-disabled{color:var(--mui-palette-grey-400)}@media (pointer: coarse){.x10{padding:20px 0}}@media (forced-colors: active){.x11{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.x13{border:1px solid ButtonBorder}}.x13::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.x13::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}.x13.Mui-active{box-shadow:0px 0px 0px 14px rgba(var(--mui-palette-primary-mainChannel) / 0.16)}.x14.Mui-disabled{color:var(--mui-palette-grey-400)}@media (pointer: coarse){.x14{padding:20px 0}}.x15::before{position:absolute;content:"";width:8px;height:8px;transform:translate(-50%,50%) rotate(45deg);background-color:inherit;bottom:0;left:50%}.x15.MuiSlider-valueLabelOpen{transform:translateY(-100%) scale(1)}</style>
+```
+
+```tsx:WhereItShows.tsx
+import AddIcon from '@mui/icons-material/Add';
+import LabelIcon from '@mui/icons-material/Label';
+import AppBar from '@mui/material/AppBar';
+import Avatar from '@mui/material/Avatar';
+import Breadcrumbs from '@mui/material/Breadcrumbs';
+import Button from '@mui/material/Button';
+import ButtonGroup from '@mui/material/ButtonGroup';
+import Chip from '@mui/material/Chip';
+import Fab from '@mui/material/Fab';
+import Link from '@mui/material/Link';
+import Slider from '@mui/material/Slider';
+import Stack from '@mui/material/Stack';
+import Step from '@mui/material/Step';
+import StepLabel from '@mui/material/StepLabel';
+import Stepper from '@mui/material/Stepper';
+import Switch from '@mui/material/Switch';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+
+const STEPS = ['Draft', 'Review', 'Publish'];
+
+export default function WhereItShows() {
+  return (
+    <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
+      {/* color="default" のAppBarはgrey.100（ダークはgrey.900） */}
+      <AppBar position="static" color="default" elevation={0}>
+        <Toolbar variant="dense">
+          <Typography variant="subtitle1">Tasks</Typography>
+        </Toolbar>
+      </AppBar>
+      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+        <Fab size="small" aria-label="Add task">
+          <AddIcon />
+        </Fab>
+        <Button variant="contained" color="inherit">
+          Archive
+        </Button>
+        <Avatar />
+        <Chip label="Backlog" variant="outlined" icon={<LabelIcon />} />
+        <ButtonGroup variant="contained" aria-label="Sort">
+          <Button>Name</Button>
+          <Button>Date</Button>
+        </ButtonGroup>
+      </Stack>
+      {/* maxItemsで畳むと、省略の印がgrey.100の地で出る */}
+      <Breadcrumbs maxItems={2} aria-label="Location">
+        <Link href="#home" underline="hover" color="inherit">
+          Home
+        </Link>
+        <Link href="#projects" underline="hover" color="inherit">
+          Projects
+        </Link>
+        <Link href="#docs" underline="hover" color="inherit">
+          Docs
+        </Link>
+        <Typography color="textPrimary">Release notes</Typography>
+      </Breadcrumbs>
+      <Stepper activeStep={1} alternativeLabel>
+        {STEPS.map((step) => (
+          <Step key={step}>
+            <StepLabel>{step}</StepLabel>
+          </Step>
+        ))}
+      </Stepper>
+      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+        <Switch slotProps={{ input: { 'aria-label': 'Notify me' } }} />
+        <Switch disabled slotProps={{ input: { 'aria-label': 'Repeat weekly' } }} />
+      </Stack>
+      <Slider defaultValue={30} disabled aria-label="Progress (locked)" />
+      {/* 値のラベルの地はgrey.600。見本は動かないので、いつも出す */}
+      <Slider defaultValue={60} valueLabelDisplay="on" aria-label="Progress" sx={{ mt: 3 }} />
+    </Stack>
+  );
+}
+```
+
+## `palette.grey.50`
+
+最も明るい灰色です。既定値は`#fafafa`です。部品では使われていません。
+
+## `palette.grey.100`
+
+既定値は`#f5f5f5`です。ライトの`color="default"`のAppBarの地、ライトのBreadcrumbsの省略の印の地、ダークの同じ印の文字、ライトの`disabled`のSwitchのつまみに使われます。
+
+AppBarの文字の色は、CSSテーマ変数を使わないとき`palette.getContrastText(grey[100])`で決まります。この段を暗い色に変えると、文字は白になります。
+
+## `palette.grey.200`
+
+既定値は`#eeeeee`です。ライトのBreadcrumbsの省略の印に、ポインターを乗せたときとフォーカスしたときの地に使われます。押したときの地は、この色を`0.12`のぶん暗くした色です。
+
+## `palette.grey.300`
+
+既定値は`#e0e0e0`です。`color="default"`のFabの地、ライトの`variant="contained"`で`color="inherit"`のButtonの地、ダークの選択していないSwitchのつまみ、ダークのChipのアイコンに使われます。
+
+`color="default"`のFabの文字は、CSSテーマ変数を使わないとき`palette.getContrastText(grey[300])`で決まり、使うときは`grey.900`です。
+
+## `palette.grey.400`
+
+既定値は`#bdbdbd`です。ライトの`color="default"`のAvatarの地、ライトの`variant="outlined"`のChipの枠、`variant="contained"`のButtonGroupの区切りの線、`disabled`のSlider、ライトのStepConnectorとStepContentの線に使われます。
+
+## `palette.grey.500`
+
+既定値は`#9e9e9e`です。部品では使われていません。
+
+## `palette.grey.600`
+
+既定値は`#757575`です。Sliderの値のラベルの地、ダークの`color="default"`のAvatarの地、ダークのStepConnectorとStepContentの線、ダークの`disabled`のSwitchのつまみ、ダークのBreadcrumbsの省略の印にポインターを乗せたときの地に使われます。
+
+## `palette.grey.700`
+
+既定値は`#616161`です。Tooltipの地と矢印に使われます。地はこの色を`0.92`、矢印は`0.9`の濃さにした色です。ほかに、ライトのChipのアイコン、ダークの`variant="outlined"`のChipの枠、ライトのBreadcrumbsの省略の印の文字、ダークの同じ印の地、ダークの`color="inherit"`のButton（`contained`）にポインターを乗せたときの地に使われます。
+
+## `palette.grey.800`
+
+既定値は`#424242`です。ダークの`variant="contained"`で`color="inherit"`のButtonの地に使われます。
+
+## `palette.grey.900`
+
+最も暗い灰色です。既定値は`#212121`です。ダークの`color="default"`のAppBarの地に使われます。CSSテーマ変数を使うときは、`color="default"`のFabの文字にも使われます。
+
+## `palette.grey.A100`
+
+既定値は`#f5f5f5`です。`color="default"`のFabと、ライトの`variant="contained"`で`color="inherit"`のButtonに、ポインターを乗せたときの地に使われます。
+
+## `palette.grey.A200`
+
+既定値は`#eeeeee`です。部品では使われていません。
+
+## `palette.grey.A400`
+
+既定値は`#bdbdbd`です。部品では使われていません。
+
+## `palette.grey.A700`
+
+既定値は`#616161`です。部品では使われていません。
+
+## 変え方
+
+`createTheme()`の`palette.grey`に、変えたい段だけを渡します。渡さなかった段は既定値のままです。`palette.common`も同じで、`black`と`white`を渡せます。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  palette: {
+    grey: {
+      100: '#f1f3f6',
+      300: '#d9dee5',
+      400: '#b4bcc8',
+      600: '#6b7584',
+      700: '#4a5565',
+      A100: '#e7eaef',
+    },
+  },
+});
+```
+
+次の見本は、上のテーマで、同じ部品を描いたものです。AppBar、Fab、Avatar、Chipの枠、Breadcrumbsの印、Sliderのラベルの色が、渡した段に変わります。
+
+```html-embed
+<div class="mui-demo"><div class="x1"><header class="x0" style="--Paper-shadow: none;"><div class="x2"><h6 class="x3">Tasks</h6></div></header><div class="x4"><span class="x5" aria-label="Add task" role="button" style="text-align: center;"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path></svg></span><div class="x7"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></div><div class="x9"><svg class="MuiChip-icon x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12z"></path></svg><span class="xa">Backlog</span></div></div><nav class="xb" aria-label="Location"><ol class="xc"><li><a class="xd">Home</a></li><li aria-hidden="true" class="xe">/</li><li><span class="xf" aria-label="Show path" role="button" style="font-family: Arial; font-size: 13.3333px; line-height: normal; letter-spacing: normal; text-align: center;"><svg class="xg" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></span></li><li aria-hidden="true" class="xe">/</li><li><p class="xh">Release notes</p></li></ol></nav><div class="xi"><span class="xj"><span class="xk"></span><span class="xl" style="left: 0%; width: 60%;"></span><span data-index="0" class="xn" style="left: 60%;"><span class="MuiSlider-valueLabelOpen xm" aria-hidden="true"><span><span>60</span></span></span></span></span></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--AppBar-background:#f1f3f6;--AppBar-color:rgba(0,0,0,0.87);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);display:flex;flex-direction:column;width:100%;box-sizing:border-box;flex-shrink:0;position:static;background-color:var(--AppBar-background);color:var(--AppBar-color)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x4,.xc,.xe{display:flex}.x1{flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;width:100%;max-width:560px}.x4{flex-direction:row;gap:16px;flex-wrap:wrap;align-items:center}.xc{flex-wrap:wrap;align-items:center;padding:0;margin:0;list-style:none}.xe{margin-left:8px;margin-right:8px}.x2,.x7{position:relative;display:flex;align-items:center}.x2{padding-left:16px;padding-right:16px;min-height:48px}.x7{justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:#fff;background-color:#b4bcc8}.x3,.xb,.xh,.xd{margin:0}.x3,.xb,.xh{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem}.x3{line-height:1.75;letter-spacing:0.00938em}.xb,.xh{line-height:1.5;letter-spacing:0.00938em}.xb{color:rgba(0,0,0,0.6)}.xh{color:rgba(0,0,0,0.87)}.xd{font:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;color:inherit}.x5,.xf{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit}.x5{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-height:36px;border-radius:50%;padding:0;min-width:0;width:56px;height:56px;z-index:1050;box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12);color:rgba(0,0,0,0.87);background-color:#d9dee5;width:40px;height:40px}.xf{display:flex;margin-left:calc(8px * 0.5);margin-right:calc(8px * 0.5);background-color:#f1f3f6;color:#4a5565;border-radius:2px}.x6,.x8,.xg{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x8{width:75%;height:75%}.xg{width:24px;height:16px}.x9{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:transparent;border:1px solid #b4bcc8}.xa{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:11px;padding-right:11px}.xi{padding-top:24px}.xj{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:#1976d2;height:4px;width:100%;padding:13px 0}.xk,.xl{display:block;position:absolute;border-radius:inherit}.xk{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.xl{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}.xm{z-index:1;white-space:nowrap;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;position:absolute;background-color:#6b7584;border-radius:2px;color:#fff;display:flex;align-items:center;justify-content:center;padding:0.25rem 0.75rem;transform:translateY(-100%) scale(0);top:-10px;transform-origin:bottom center}.xn{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:16px}@media (min-width:600px){.x2{padding-left:24px;padding-right:24px}}@media (forced-colors: active){.x7{box-sizing:border-box;border:1px solid ButtonBorder}}.x9 .MuiChip-icon{margin-left:5px;margin-right:-6px}.x9 .MuiChip-icon{color:#4a5565}.x9 .MuiChip-icon{margin-left:4px}@media (pointer: coarse){.xj{padding:20px 0}}@media (forced-colors: active){.xk{border:1px solid transparent;box-sizing:border-box}}.xm::before{position:absolute;content:"";width:8px;height:8px;transform:translate(-50%,50%) rotate(45deg);background-color:inherit;bottom:0;left:50%}.xm.MuiSlider-valueLabelOpen{transform:translateY(-100%) scale(1)}@media (forced-colors: active){.xn{border:1px solid ButtonBorder}}.xn::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}.xn::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
+```
+
+```tsx:CustomGrey.tsx
+import AddIcon from '@mui/icons-material/Add';
+import LabelIcon from '@mui/icons-material/Label';
+import AppBar from '@mui/material/AppBar';
+import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
+import Breadcrumbs from '@mui/material/Breadcrumbs';
+import Chip from '@mui/material/Chip';
+import Fab from '@mui/material/Fab';
+import Link from '@mui/material/Link';
+import Slider from '@mui/material/Slider';
+import Stack from '@mui/material/Stack';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+
+// 部品が読む段だけを、青みのある灰色に置き換える
+const theme = createTheme({
+  palette: {
+    grey: {
+      100: '#f1f3f6',
+      300: '#d9dee5',
+      400: '#b4bcc8',
+      600: '#6b7584',
+      700: '#4a5565',
+      A100: '#e7eaef',
+    },
+  },
+});
+
+export default function CustomGrey() {
+  return (
+    <ThemeProvider theme={theme}>
+      <Stack spacing={2} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', width: '100%', maxWidth: 560 }}>
+        <AppBar position="static" color="default" elevation={0}>
+          <Toolbar variant="dense">
+            <Typography variant="subtitle1">Tasks</Typography>
+          </Toolbar>
+        </AppBar>
+        <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+          <Fab size="small" aria-label="Add task">
+            <AddIcon />
+          </Fab>
+          <Avatar />
+          <Chip label="Backlog" variant="outlined" icon={<LabelIcon />} />
+        </Stack>
+        <Breadcrumbs maxItems={2} aria-label="Location">
+          <Link href="#home" underline="hover" color="inherit">
+            Home
+          </Link>
+          <Link href="#projects" underline="hover" color="inherit">
+            Projects
+          </Link>
+          <Typography color="textPrimary">Release notes</Typography>
+        </Breadcrumbs>
+        <Box sx={{ pt: 3 }}>
+          <Slider defaultValue={60} valueLabelDisplay="on" aria-label="Progress" />
+        </Box>
+      </Stack>
+    </ThemeProvider>
+  );
+}
+```
+
+`palette.grey`はライトとダークで同じ値を使います。ダークの部品はダーク用の段（`grey.900`など）を読むので、ダークの見た目を変えるときは、表のダークの欄の段を変えます。CSSテーマ変数を使うときは、`colorSchemes`の下に配色ごとの`grey`を書くこともできます。
+
+:::message
+`common.black`と`common.white`は、名前のとおり黒と白として使われます。文字や地の色の基準を変えたいときは、`palette.text`と`palette.background`を変えます。
+:::
+
+## 型
+
+`palette.common`の型は`CommonColors`、`palette.grey`の型は`Color`です。`createTheme()`に渡すときは、それぞれ`Partial<CommonColors>`と`ColorPartial`（`Partial<Color>`）で、どのキーも省けます。CSSテーマ変数で増える4つのキーは、CSSテーマ変数のテーマの型（`PaletteCommonChannel`）にあります。
+
+```ts
+interface CommonColors {
+  black: string;
+  white: string;
+}
+
+interface Color {
+  50: string;
+  100: string;
+  200: string;
+  300: string;
+  400: string;
+  500: string;
+  600: string;
+  700: string;
+  800: string;
+  900: string;
+  A100: string;
+  A200: string;
+  A400: string;
+  A700: string;
+}
+
+interface PaletteCommonChannel {
+  background: string;
+  backgroundChannel: string;
+  onBackground: string;
+  onBackgroundChannel: string;
+}
+```
