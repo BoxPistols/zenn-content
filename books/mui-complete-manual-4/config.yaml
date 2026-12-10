@@ -40,6 +40,9 @@ chapters:
   - key-sx-color-border
   - key-sx-sizing-display
   - key-sx-typography
+  - key-index
+  - key-index-2
+  - key-index-3
   - choosing
   - one-off-sx
   - loop-sx-to-styled
