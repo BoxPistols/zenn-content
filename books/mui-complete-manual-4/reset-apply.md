@@ -546,7 +546,7 @@ const theme = createModernTheme({ palette: { primary: { main: '#00695c' } } });
 | `--radius 6` | `shape.borderRadius`。付けなければテーマの値のまま |
 | `--focus-ring theme` または `css` | フォーカスの輪郭の書き方。`theme`はテーマの`focusVisible`、`css`は`.Mui-focusVisible`に`outline`を書く。付けなければ、入っている`@mui/material`がv9.4以降なら`theme`、それより前か、見つからなければ`css` |
 
-`motion`のレシピの`motion.reducedMotion`はv9.1からのキーです。それより前のバージョンでは`--recipes`で`motion`を外してください。
+`motion`のレシピの`motion.reducedMotion`はv9.1からのキーです。道具は、入っている`@mui/material`がv9.1以降のときだけこのキーを書きます。それより前か、見つからないときは、動きの長さだけを書きます。
 
 1つずつ入れるときは、たとえば次のように、`--recipes`に足しながら実行し直して、`--force`で上書きします。
 
