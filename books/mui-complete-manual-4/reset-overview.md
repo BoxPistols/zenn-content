@@ -252,7 +252,7 @@ function softShadows(): Shadows {
   return ['none', ...Array.from({ length: 24 }, (_, i) => level(i + 1))] as Shadows;
 }
 
-// 直す順に1段ずつ足す。それぞれ mui-migrate modernize のレシピの一部。
+// 直す順に1段ずつ足す。それぞれ`mui-migrate modernize`のレシピの一部。
 // 入力欄のラベルは、3段めまでは既定（枠の中）のままで、4段めのlabelで枠の外の上に出る
 const flat: ThemeOptions = {
   shadows: softShadows(),

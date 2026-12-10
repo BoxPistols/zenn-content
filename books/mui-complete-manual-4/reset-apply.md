@@ -440,7 +440,7 @@ const reset: ThemeOptions = {
   },
 };
 
-// 2つめの引数に渡したものが、1つめの上に深く重なる。typography は fontFamily を残したまま button だけが変わる。
+// 2つめの引数に渡したものが、1つめの上に深く重なる。typographyはfontFamilyを残したままbuttonだけが変わる。
 // 左は重ねる前なので、影・大きさ・入力欄のラベルはMUIの既定のまま
 const THEMES: { label: string; theme: Theme }[] = [
   { label: 'createTheme(base): MUI defaults', theme: createTheme(base) },

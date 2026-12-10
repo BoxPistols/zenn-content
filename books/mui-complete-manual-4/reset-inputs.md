@@ -186,7 +186,7 @@ import type { Theme } from '@mui/material/styles';
 
 const SMALL = { defaultProps: { size: 'small' } } as const;
 
-// label レシピと compact レシピ（入力欄のぶん）を合わせたテーマ。画面のコードは左右で同じ
+// labelのレシピとcompactのレシピ（入力欄のぶん）を合わせたテーマ。画面のコードは左右で同じ
 const reset = createTheme({
   components: {
     MuiTextField: SMALL,
