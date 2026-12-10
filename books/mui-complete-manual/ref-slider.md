@@ -1,0 +1,1854 @@
+---
+title: "部品：Slider・Rating"
+---
+
+:::message
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+- [Slider](https://mui.com/material-ui/react-slider/)
+- [Rating](https://mui.com/material-ui/react-rating/)
+- [Rating API](https://mui.com/material-ui/api/rating/)
+- [Slider API](https://mui.com/material-ui/api/slider/)
+:::
+
+# スライダー（Slider）
+
+スライダーは、値の範囲の中から利用者が選べるようにします。
+
+スライダーは、バーに沿って値の範囲を示し、利用者はその中から1つの値を選べます。音量や明るさのような設定の調整や、画像へのフィルターの適用に向いています。
+
+:::message
+【この本の注釈】このページの要点
+- 連続した値は`Slider`をそのまま使い、決まった刻みの値は`step`と`marks`で作ります
+- `value`に配列を渡すと、範囲の始まりと終わりを選ぶスライダーになります
+- 縦向きは`orientation="vertical"`、トラックの表示は`track`で切り替えます
+- `scale`で、表示する値を別の尺度に変えられます
+- つまみごとに、`aria-label`などのラベルと、値を表す文を用意します
+:::
+
+## 連続スライダー（Continuous sliders）
+
+連続スライダーでは、主観的な範囲の中から値を選べます。
+
+デモ「ContinuousSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#continuous-sliders)）
+
+```tsx
+<Stack spacing={2} direction="row" sx={{ alignItems: 'center', mb: 1 }}>
+  <VolumeDown />
+  <Slider aria-label="Volume" value={value} onChange={handleChange} />
+  <VolumeUp />
+</Stack>
+<Slider disabled defaultValue={30} aria-label="Disabled slider" />
+```
+
+:::details ContinuousSlider.tsx（コードの全体、25行）
+```tsx:ContinuousSlider.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Slider from '@mui/material/Slider';
+import VolumeDown from '@mui/icons-material/VolumeDown';
+import VolumeUp from '@mui/icons-material/VolumeUp';
+
+export default function ContinuousSlider() {
+  const [value, setValue] = React.useState<number>(30);
+
+  const handleChange = (event: Event, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ width: 200 }}>
+      <Stack spacing={2} direction="row" sx={{ alignItems: 'center', mb: 1 }}>
+        <VolumeDown />
+        <Slider aria-label="Volume" value={value} onChange={handleChange} />
+        <VolumeUp />
+      </Stack>
+      <Slider disabled defaultValue={30} aria-label="Disabled slider" />
+    </Box>
+  );
+}
+```
+:::
+
+## 大きさ（Sizes）
+
+小さいスライダーには、`size="small"`のpropを使います。
+
+デモ「SliderSizes」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#sizes)）
+
+```tsx
+<Slider
+  size="small"
+  defaultValue={70}
+  aria-label="Small"
+  valueLabelDisplay="auto"
+/>
+<Slider defaultValue={50} aria-label="Default" valueLabelDisplay="auto" />
+```
+
+:::details SliderSizes.tsx（コードの全体、16行）
+```tsx:SliderSizes.tsx
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+export default function SliderSizes() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        size="small"
+        defaultValue={70}
+        aria-label="Small"
+        valueLabelDisplay="auto"
+      />
+      <Slider defaultValue={50} aria-label="Default" valueLabelDisplay="auto" />
+    </Box>
+  );
+}
+```
+:::
+
+## 離散スライダー（Discrete sliders）
+
+離散スライダーは、値の表示を手がかりにして、決まった値に合わせられます。`marks={true}`で、刻みごとに目盛りを作れます。
+
+デモ「DiscreteSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#discrete-sliders)）
+
+```tsx
+<Slider
+  aria-label="Temperature"
+  defaultValue={30}
+  getAriaValueText={valuetext}
+  valueLabelDisplay="auto"
+  shiftStep={30}
+  step={10}
+  marks
+  min={10}
+  max={110}
+/>
+<Slider defaultValue={30} step={10} marks min={10} max={110} disabled />
+```
+
+:::details DiscreteSlider.tsx（コードの全体、25行）
+```tsx:DiscreteSlider.tsx
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function DiscreteSlider() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        aria-label="Temperature"
+        defaultValue={30}
+        getAriaValueText={valuetext}
+        valueLabelDisplay="auto"
+        shiftStep={30}
+        step={10}
+        marks
+        min={10}
+        max={110}
+      />
+      <Slider defaultValue={30} step={10} marks min={10} max={110} disabled />
+    </Box>
+  );
+}
+```
+:::
+
+### 小さな刻み（Small steps）
+
+既定の刻みの幅を変えられます。そのときは、`shiftStep`のprop（Page Up/DownやShift＋上下の矢印キーで動かすときの刻みの幅）を、`step`で割り切れる値にしてください。
+
+デモ「DiscreteSliderSteps」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#small-steps)）
+
+```tsx
+<Slider
+  aria-label="Small steps"
+  defaultValue={0.00000005}
+  getAriaValueText={valuetext}
+  step={0.00000001}
+  marks
+  min={-0.00000005}
+  max={0.0000001}
+  valueLabelDisplay="auto"
+/>
+```
+
+:::details DiscreteSliderSteps.tsx（コードの全体、23行）
+```tsx:DiscreteSliderSteps.tsx
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function DiscreteSliderSteps() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        aria-label="Small steps"
+        defaultValue={0.00000005}
+        getAriaValueText={valuetext}
+        step={0.00000001}
+        marks
+        min={-0.00000005}
+        max={0.0000001}
+        valueLabelDisplay="auto"
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### 目盛りを指定する（Custom marks）
+
+`marks`のpropに、項目の詳しい配列を渡すと、目盛りを自由に決められます。
+
+デモ「DiscreteSliderMarks」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#custom-marks)）
+
+```tsx
+<Slider
+  aria-label="Custom marks"
+  defaultValue={20}
+  getAriaValueText={valuetext}
+  step={10}
+  valueLabelDisplay="auto"
+  marks={marks}
+/>
+```
+
+:::details DiscreteSliderMarks.tsx（コードの全体、40行）
+```tsx:DiscreteSliderMarks.tsx
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+const marks = [
+  {
+    value: 0,
+    label: '0°C',
+  },
+  {
+    value: 20,
+    label: '20°C',
+  },
+  {
+    value: 37,
+    label: '37°C',
+  },
+  {
+    value: 100,
+    label: '100°C',
+  },
+];
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function DiscreteSliderMarks() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        aria-label="Custom marks"
+        defaultValue={20}
+        getAriaValueText={valuetext}
+        step={10}
+        valueLabelDisplay="auto"
+        marks={marks}
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### 選べる値を限る（Restricted values）
+
+`step={null}`にすると、選べる値を`marks`のpropで渡した値だけに限れます。
+
+デモ「DiscreteSliderValues」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#restricted-values)）
+
+```tsx
+<Slider
+  aria-label="Restricted values"
+  defaultValue={20}
+  getAriaValueText={valuetext}
+  step={null}
+  valueLabelDisplay="auto"
+  marks={marks}
+/>
+```
+
+:::details DiscreteSliderValues.tsx（コードの全体、40行）
+```tsx:DiscreteSliderValues.tsx
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+const marks = [
+  {
+    value: 0,
+    label: '0°C',
+  },
+  {
+    value: 20,
+    label: '20°C',
+  },
+  {
+    value: 37,
+    label: '37°C',
+  },
+  {
+    value: 100,
+    label: '100°C',
+  },
+];
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function DiscreteSliderValues() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        aria-label="Restricted values"
+        defaultValue={20}
+        getAriaValueText={valuetext}
+        step={null}
+        valueLabelDisplay="auto"
+        marks={marks}
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### ラベルを常に表示する（Label always visible）
+
+`valueLabelDisplay="on"`で、つまみのラベルを常に表示できます。
+
+デモ「DiscreteSliderLabel」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#label-always-visible)）
+
+```tsx
+<Slider
+  aria-label="Always visible"
+  defaultValue={80}
+  getAriaValueText={valuetext}
+  step={10}
+  marks={marks}
+  valueLabelDisplay="on"
+/>
+```
+
+:::details DiscreteSliderLabel.tsx（コードの全体、40行）
+```tsx:DiscreteSliderLabel.tsx
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+const marks = [
+  {
+    value: 0,
+    label: '0°C',
+  },
+  {
+    value: 20,
+    label: '20°C',
+  },
+  {
+    value: 37,
+    label: '37°C',
+  },
+  {
+    value: 100,
+    label: '100°C',
+  },
+];
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function DiscreteSliderLabel() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        aria-label="Always visible"
+        defaultValue={80}
+        getAriaValueText={valuetext}
+        step={10}
+        marks={marks}
+        valueLabelDisplay="on"
+      />
+    </Box>
+  );
+}
+```
+:::
+
+## 範囲スライダー（Range slider）
+
+`value`のpropに値の配列を渡すと、スライダーで範囲の始まりと終わりを決められます。
+
+デモ「RangeSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#range-slider)）
+
+```tsx
+<Slider
+  getAriaLabel={() => 'Temperature range'}
+  value={value}
+  onChange={handleChange}
+  valueLabelDisplay="auto"
+  getAriaValueText={valuetext}
+/>
+```
+
+:::details RangeSlider.tsx（コードの全体、27行）
+```tsx:RangeSlider.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function RangeSlider() {
+  const [value, setValue] = React.useState<number[]>([20, 37]);
+
+  const handleChange = (event: Event, newValue: number[]) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        getAriaLabel={() => 'Temperature range'}
+        value={value}
+        onChange={handleChange}
+        valueLabelDisplay="auto"
+        getAriaValueText={valuetext}
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### 最小の間隔（Minimum distance）
+
+`onChange`のイベントハンドラーで、値と値の最小の間隔を守らせられます。既定では、あるつまみをドラッグしている間にポインターが別のつまみに重なると、操作しているつまみが重なったほうに入れ替わります。この動きは`disableSwap`のpropで止められます。最小の間隔に達したときに範囲ごとずらしたい場合は、`onChange`の`activeThumb`の引数を使えます。
+
+デモ「MinimumDistanceSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#minimum-distance)）
+
+```tsx
+<Slider
+  getAriaLabel={() => 'Minimum distance'}
+  value={value1}
+  onChange={handleChange1}
+  valueLabelDisplay="auto"
+  getAriaValueText={valuetext}
+  disableSwap
+/>
+<Slider
+  getAriaLabel={() => 'Minimum distance shift'}
+  value={value2}
+  onChange={handleChange2}
+  valueLabelDisplay="auto"
+  getAriaValueText={valuetext}
+  disableSwap
+/>
+```
+
+:::details MinimumDistanceSlider.tsx（コードの全体、58行）
+```tsx:MinimumDistanceSlider.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+const minDistance = 10;
+
+export default function MinimumDistanceSlider() {
+  const [value1, setValue1] = React.useState<number[]>([20, 37]);
+
+  const handleChange1 = (event: Event, newValue: number[], activeThumb: number) => {
+    if (activeThumb === 0) {
+      setValue1([Math.min(newValue[0], value1[1] - minDistance), value1[1]]);
+    } else {
+      setValue1([value1[0], Math.max(newValue[1], value1[0] + minDistance)]);
+    }
+  };
+
+  const [value2, setValue2] = React.useState<number[]>([20, 37]);
+
+  const handleChange2 = (event: Event, newValue: number[], activeThumb: number) => {
+    if (newValue[1] - newValue[0] < minDistance) {
+      if (activeThumb === 0) {
+        const clamped = Math.min(newValue[0], 100 - minDistance);
+        setValue2([clamped, clamped + minDistance]);
+      } else {
+        const clamped = Math.max(newValue[1], minDistance);
+        setValue2([clamped - minDistance, clamped]);
+      }
+    } else {
+      setValue2(newValue);
+    }
+  };
+
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        getAriaLabel={() => 'Minimum distance'}
+        value={value1}
+        onChange={handleChange1}
+        valueLabelDisplay="auto"
+        getAriaValueText={valuetext}
+        disableSwap
+      />
+      <Slider
+        getAriaLabel={() => 'Minimum distance shift'}
+        value={value2}
+        onChange={handleChange2}
+        valueLabelDisplay="auto"
+        getAriaValueText={valuetext}
+        disableSwap
+      />
+    </Box>
+  );
+}
+```
+:::
+
+## 入力欄つきのスライダー（Slider with input field）
+
+この例では、入力欄で離散の値を設定できます。
+
+デモ「InputSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#slider-with-input-field)）
+
+:::details InputSlider.tsx（コード、67行）
+```tsx:InputSlider.tsx
+import * as React from 'react';
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import Slider from '@mui/material/Slider';
+import MuiInput from '@mui/material/Input';
+import VolumeUp from '@mui/icons-material/VolumeUp';
+
+const Input = styled(MuiInput)`
+  width: 42px;
+`;
+
+export default function InputSlider() {
+  const [value, setValue] = React.useState(30);
+
+  const handleSliderChange = (event: Event, newValue: number) => {
+    setValue(newValue);
+  };
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setValue(event.target.value === '' ? 0 : Number(event.target.value));
+  };
+
+  const handleBlur = () => {
+    if (value < 0) {
+      setValue(0);
+    } else if (value > 100) {
+      setValue(100);
+    }
+  };
+
+  return (
+    <Box sx={{ width: 250 }}>
+      <Typography id="input-slider" gutterBottom>
+        Volume
+      </Typography>
+      <Grid container spacing={2} sx={{ alignItems: 'center' }}>
+        <Grid>
+          <VolumeUp />
+        </Grid>
+        <Grid size="grow">
+          <Slider
+            value={typeof value === 'number' ? value : 0}
+            onChange={handleSliderChange}
+            aria-labelledby="input-slider"
+          />
+        </Grid>
+        <Grid>
+          <Input
+            value={value}
+            size="small"
+            onChange={handleInputChange}
+            onBlur={handleBlur}
+            inputProps={{
+              step: 10,
+              min: 0,
+              max: 100,
+              type: 'number',
+              'aria-labelledby': 'input-slider',
+            }}
+          />
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
+```
+:::
+
+## 色（Color）
+
+デモ「ColorSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#color)）
+
+```tsx
+<Slider
+  aria-label="Temperature"
+  defaultValue={30}
+  getAriaValueText={valuetext}
+  color="secondary"
+/>
+```
+
+:::details ColorSlider.tsx（コードの全体、19行）
+```tsx:ColorSlider.tsx
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function ColorSlider() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Slider
+        aria-label="Temperature"
+        defaultValue={30}
+        getAriaValueText={valuetext}
+        color="secondary"
+      />
+    </Box>
+  );
+}
+```
+:::
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例を示します。詳しくは[上書きのドキュメントのページ](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-customize#%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA%E3%81%AE%E6%96%B9%E6%B3%95%EF%BC%88how-to-customize%EF%BC%89)を参照してください。
+
+デモ「CustomizedSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#customization)）
+
+:::details CustomizedSlider.tsx（コード、192行）
+```tsx:CustomizedSlider.tsx
+import * as React from 'react';
+import type { SliderValueLabelProps } from '@mui/material/Slider';
+import Slider, { SliderThumb } from '@mui/material/Slider';
+import { styled } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+import Tooltip from '@mui/material/Tooltip';
+import Box from '@mui/material/Box';
+
+function ValueLabelComponent(props: SliderValueLabelProps) {
+  const { children, value } = props;
+
+  return (
+    <Tooltip enterTouchDelay={0} placement="top" title={value}>
+      {children}
+    </Tooltip>
+  );
+}
+
+const iOSBoxShadow =
+  '0 3px 1px rgba(0,0,0,0.1),0 4px 8px rgba(0,0,0,0.13),0 0 0 1px rgba(0,0,0,0.02)';
+
+const IOSSlider = styled(Slider)(({ theme }) => ({
+  color: '#007bff',
+  height: 5,
+  padding: '15px 0',
+  '& .MuiSlider-thumb': {
+    height: 20,
+    width: 20,
+    backgroundColor: '#fff',
+    boxShadow: '0 0 2px 0px rgba(0, 0, 0, 0.1)',
+    '&:focus, &:hover, &.Mui-active': {
+      boxShadow: '0px 0px 3px 1px rgba(0, 0, 0, 0.1)',
+      // Reset on touch devices, it doesn't add specificity
+      '@media (hover: none)': {
+        boxShadow: iOSBoxShadow,
+      },
+    },
+    '&:before': {
+      boxShadow:
+        '0px 0px 1px 0px rgba(0,0,0,0.2), 0px 0px 0px 0px rgba(0,0,0,0.14), 0px 0px 1px 0px rgba(0,0,0,0.12)',
+    },
+  },
+  '& .MuiSlider-valueLabel': {
+    fontSize: 12,
+    fontWeight: 'normal',
+    top: -6,
+    backgroundColor: 'unset',
+    color: theme.palette.text.primary,
+    '&::before': {
+      display: 'none',
+    },
+    '& *': {
+      background: 'transparent',
+      color: '#000',
+      ...theme.applyStyles('dark', {
+        color: '#fff',
+      }),
+    },
+  },
+  '& .MuiSlider-track': {
+    border: 'none',
+    height: 5,
+  },
+  '& .MuiSlider-rail': {
+    opacity: 0.5,
+    boxShadow: 'inset 0px 0px 4px -2px #000',
+    backgroundColor: '#d0d0d0',
+  },
+  ...theme.applyStyles('dark', {
+    color: '#0a84ff',
+  }),
+}));
+
+const PrettoSlider = styled(Slider)({
+  color: '#52af77',
+  height: 8,
+  '& .MuiSlider-track': {
+    border: 'none',
+  },
+  '& .MuiSlider-thumb': {
+    height: 24,
+    width: 24,
+    backgroundColor: '#fff',
+    border: '2px solid currentColor',
+    '&:focus, &:hover, &.Mui-active, &.Mui-focusVisible': {
+      boxShadow: 'inherit',
+    },
+    '&::before': {
+      display: 'none',
+    },
+  },
+  '& .MuiSlider-valueLabel': {
+    lineHeight: 1.2,
+    fontSize: 12,
+    background: 'unset',
+    padding: 0,
+    width: 32,
+    height: 32,
+    borderRadius: '50% 50% 50% 0',
+    backgroundColor: '#52af77',
+    transformOrigin: 'bottom left',
+    transform: 'translate(50%, -100%) rotate(-45deg) scale(0)',
+    '&::before': { display: 'none' },
+    '&.MuiSlider-valueLabelOpen': {
+      transform: 'translate(50%, -100%) rotate(-45deg) scale(1)',
+    },
+    '& > *': {
+      transform: 'rotate(45deg)',
+    },
+  },
+});
+
+const AirbnbSlider = styled(Slider)(({ theme }) => ({
+  color: '#3a8589',
+  height: 3,
+  padding: '13px 0',
+  '& .MuiSlider-thumb': {
+    height: 27,
+    width: 27,
+    backgroundColor: '#fff',
+    border: '1px solid currentColor',
+    '&:hover': {
+      boxShadow: '0 0 0 8px rgba(58, 133, 137, 0.16)',
+    },
+    '& .airbnb-bar': {
+      height: 9,
+      width: 1,
+      backgroundColor: 'currentColor',
+      marginLeft: 1,
+      marginRight: 1,
+    },
+  },
+  '& .MuiSlider-track': {
+    height: 3,
+  },
+  '& .MuiSlider-rail': {
+    color: '#d8d8d8',
+    opacity: 1,
+    height: 3,
+    ...theme.applyStyles('dark', {
+      color: '#bfbfbf',
+      opacity: undefined,
+    }),
+  },
+}));
+
+interface AirbnbThumbComponentProps extends React.HTMLAttributes<unknown> {}
+
+function AirbnbThumbComponent(props: AirbnbThumbComponentProps) {
+  const { children, ...other } = props;
+  return (
+    <SliderThumb {...other}>
+      {children}
+      <span className="airbnb-bar" />
+      <span className="airbnb-bar" />
+      <span className="airbnb-bar" />
+    </SliderThumb>
+  );
+}
+
+export default function CustomizedSlider() {
+  return (
+    <Box sx={{ width: 320 }}>
+      <Typography gutterBottom>iOS</Typography>
+      <IOSSlider aria-label="ios slider" defaultValue={60} valueLabelDisplay="on" />
+      <Box sx={{ m: 3 }} />
+      <Typography gutterBottom>pretto.fr</Typography>
+      <PrettoSlider
+        valueLabelDisplay="auto"
+        aria-label="pretto slider"
+        defaultValue={20}
+      />
+      <Box sx={{ m: 3 }} />
+      <Typography gutterBottom>Tooltip value label</Typography>
+      <Slider
+        valueLabelDisplay="auto"
+        slots={{
+          valueLabel: ValueLabelComponent,
+        }}
+        aria-label="custom thumb label"
+        defaultValue={20}
+      />
+      <Box sx={{ m: 3 }} />
+      <Typography gutterBottom>Airbnb</Typography>
+      <AirbnbSlider
+        slots={{ thumb: AirbnbThumbComponent }}
+        getAriaLabel={(index) => (index === 0 ? 'Minimum price' : 'Maximum price')}
+        defaultValue={[20, 40]}
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### 音楽プレーヤー（Music player）
+
+デモ「MusicPlayerSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#music-player)）
+
+コードは241行あるので載せていません。[MusicPlayerSlider.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/slider/MusicPlayerSlider.tsx)
+
+## 縦のスライダー（Vertical sliders）
+
+`orientation`のpropを`"vertical"`にすると、縦のスライダーになります。つまみは、横ではなく縦の動きに合わせて動きます。
+
+デモ「VerticalSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#vertical-sliders)）
+
+:::details VerticalSlider.tsx（コード、54行）
+```tsx:VerticalSlider.tsx
+import Stack from '@mui/material/Stack';
+import Slider from '@mui/material/Slider';
+
+export default function VerticalSlider() {
+  return (
+    <Stack sx={{ height: 300 }} spacing={1} direction="row">
+      <Slider
+        aria-label="Temperature"
+        orientation="vertical"
+        getAriaValueText={getAriaValueText}
+        valueLabelDisplay="auto"
+        defaultValue={30}
+      />
+      <Slider
+        aria-label="Temperature"
+        orientation="vertical"
+        defaultValue={30}
+        valueLabelDisplay="auto"
+        disabled
+      />
+      <Slider
+        getAriaLabel={() => 'Temperature'}
+        orientation="vertical"
+        getAriaValueText={getAriaValueText}
+        defaultValue={[20, 37]}
+        valueLabelDisplay="auto"
+        marks={marks}
+      />
+    </Stack>
+  );
+}
+
+function getAriaValueText(value: number) {
+  return `${value}°C`;
+}
+
+const marks = [
+  {
+    value: 0,
+    label: '0°C',
+  },
+  {
+    value: 20,
+    label: '20°C',
+  },
+  {
+    value: 37,
+    label: '37°C',
+  },
+  {
+    value: 100,
+    label: '100°C',
+  },
+];
+```
+:::
+
+:::message alert
+バージョン124より前のChromeは、縦のスライダーの`aria-orientation`を正しく実装しておらず、アクセシビリティツリーで`'horizontal'`として公開します。（[Chromium issue #40736841](https://issues.chromium.org/issues/40736841)）
+
+古いバージョンでは`-webkit-appearance: slider-vertical`のCSSプロパティでこれを直せます。ただし、新しいバージョンのChromeではコンソールに警告が出ます。
+
+```css
+.MuiSlider-thumb input {
+  -webkit-appearance: slider-vertical;
+}
+```
+
+:::
+
+## 目盛りの配置（Marks placement）
+
+最小値と最大値の目盛りを足して位置を変えると、スライダーをカスタマイズできます。
+
+デモ「CustomMarks」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#marks-placement)）
+
+:::details CustomMarks.tsx（コード、54行）
+```tsx:CustomMarks.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Slider from '@mui/material/Slider';
+import Typography from '@mui/material/Typography';
+
+const MAX = 100;
+const MIN = 0;
+const marks = [
+  {
+    value: MIN,
+    label: '',
+  },
+  {
+    value: MAX,
+    label: '',
+  },
+];
+
+export default function CustomMarks() {
+  const [val, setVal] = React.useState<number>(MIN);
+  const handleChange = (_: Event, newValue: number) => {
+    setVal(newValue);
+  };
+
+  return (
+    <Box sx={{ width: 250 }}>
+      <Slider
+        marks={marks}
+        step={10}
+        value={val}
+        valueLabelDisplay="auto"
+        min={MIN}
+        max={MAX}
+        onChange={handleChange}
+      />
+      <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+        <Typography
+          variant="body2"
+          onClick={() => setVal(MIN)}
+          sx={{ cursor: 'pointer' }}
+        >
+          {MIN} min
+        </Typography>
+        <Typography
+          variant="body2"
+          onClick={() => setVal(MAX)}
+          sx={{ cursor: 'pointer' }}
+        >
+          {MAX} max
+        </Typography>
+      </Box>
+    </Box>
+  );
+}
+```
+:::
+
+## トラック（Track）
+
+トラックは、利用者が選べる範囲を示します。
+
+### トラックを消す（Removed track）
+
+`track={false}`でトラックを表示しないようにできます。
+
+デモ「TrackFalseSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#removed-track)）
+
+:::details TrackFalseSlider.tsx（コード、64行）
+```tsx:TrackFalseSlider.tsx
+import * as React from 'react';
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Slider from '@mui/material/Slider';
+
+const Separator = styled('div')(
+  ({ theme }) => `
+  height: ${theme.spacing(3)};
+`,
+);
+
+const marks = [
+  {
+    value: 0,
+    label: '0°C',
+  },
+  {
+    value: 20,
+    label: '20°C',
+  },
+  {
+    value: 37,
+    label: '37°C',
+  },
+  {
+    value: 100,
+    label: '100°C',
+  },
+];
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function TrackFalseSlider() {
+  const id = React.useId();
+  const rangeId = React.useId();
+  return (
+    <Box sx={{ width: 250 }}>
+      <Typography id={`${id}-label`} gutterBottom>
+        Removed track
+      </Typography>
+      <Slider
+        track={false}
+        aria-labelledby={`${id}-label`}
+        getAriaValueText={valuetext}
+        defaultValue={30}
+        marks={marks}
+      />
+      <Separator />
+      <Typography id={`${rangeId}-label`} gutterBottom>
+        Removed track range slider
+      </Typography>
+      <Slider
+        track={false}
+        aria-labelledby={`${rangeId}-label`}
+        getAriaValueText={valuetext}
+        defaultValue={[20, 37, 50]}
+        marks={marks}
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### トラックを反転する（Inverted track）
+
+`track="inverted"`でトラックを反転できます。
+
+デモ「TrackInvertedSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#inverted-track)）
+
+:::details TrackInvertedSlider.tsx（コード、61行）
+```tsx:TrackInvertedSlider.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Slider from '@mui/material/Slider';
+
+const Separator = styled('div')(
+  ({ theme }) => `
+  height: ${theme.spacing(3)};
+`,
+);
+
+const marks = [
+  {
+    value: 0,
+    label: '0°C',
+  },
+  {
+    value: 20,
+    label: '20°C',
+  },
+  {
+    value: 37,
+    label: '37°C',
+  },
+  {
+    value: 100,
+    label: '100°C',
+  },
+];
+
+function valuetext(value: number) {
+  return `${value}°C`;
+}
+
+export default function TrackInvertedSlider() {
+  return (
+    <Box sx={{ width: 250 }}>
+      <Typography id="track-inverted-slider" gutterBottom>
+        Inverted track
+      </Typography>
+      <Slider
+        track="inverted"
+        aria-labelledby="track-inverted-slider"
+        getAriaValueText={valuetext}
+        defaultValue={30}
+        marks={marks}
+      />
+      <Separator />
+      <Typography id="track-inverted-range-slider" gutterBottom>
+        Inverted track range
+      </Typography>
+      <Slider
+        track="inverted"
+        aria-labelledby="track-inverted-range-slider"
+        getAriaValueText={valuetext}
+        defaultValue={[20, 37]}
+        marks={marks}
+      />
+    </Box>
+  );
+}
+```
+:::
+
+## 非線形の尺度（Non-linear scale）
+
+`scale`のpropを使うと、`value`を別の尺度で表せます。
+
+次のデモでは、値xは2^xを表します。xを1増やすと、表される値は2倍になります。
+
+デモ「NonLinearSlider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-slider/#non-linear-scale)）
+
+```tsx
+<Typography id="non-linear-slider" gutterBottom>
+  Storage: {valueLabelFormat(calculateValue(value))}
+</Typography>
+<Slider
+  value={value}
+  min={5}
+  step={1}
+  max={30}
+  scale={calculateValue}
+  getAriaValueText={valueLabelFormat}
+  valueLabelFormat={valueLabelFormat}
+  onChange={handleChange}
+  valueLabelDisplay="auto"
+  aria-labelledby="non-linear-slider"
+/>
+```
+
+:::details NonLinearSlider.tsx（コードの全体、50行）
+```tsx:NonLinearSlider.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Slider from '@mui/material/Slider';
+
+function valueLabelFormat(value: number) {
+  const units = ['KB', 'MB', 'GB', 'TB'];
+
+  let unitIndex = 0;
+  let scaledValue = value;
+
+  while (scaledValue >= 1024 && unitIndex < units.length - 1) {
+    unitIndex += 1;
+    scaledValue /= 1024;
+  }
+
+  return `${scaledValue} ${units[unitIndex]}`;
+}
+
+function calculateValue(value: number) {
+  return 2 ** value;
+}
+
+export default function NonLinearSlider() {
+  const [value, setValue] = React.useState<number>(10);
+
+  const handleChange = (event: Event, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ width: 250 }}>
+      <Typography id="non-linear-slider" gutterBottom>
+        Storage: {valueLabelFormat(calculateValue(value))}
+      </Typography>
+      <Slider
+        value={value}
+        min={5}
+        step={1}
+        max={30}
+        scale={calculateValue}
+        getAriaValueText={valueLabelFormat}
+        valueLabelFormat={valueLabelFormat}
+        onChange={handleChange}
+        valueLabelDisplay="auto"
+        aria-labelledby="non-linear-slider"
+      />
+    </Box>
+  );
+}
+```
+:::
+
+## アクセシビリティ（Accessibility）
+
+（WAI-ARIA: https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/）
+
+このコンポーネントは、アクセシビリティに必要な作業の大半を引き受けます。ただし、次のことは確かめてください。
+
+- それぞれのつまみに、分かりやすいラベルがある（`aria-label`、`aria-labelledby`、`getAriaLabel`のprop）。
+- それぞれのつまみに、いまの値を表す分かりやすい文がある。値がラベルの意味と一致していれば不要です。名前は`getAriaValueText`か`aria-valuetext`のpropで変えられます。
+
+# 評価（Rating）
+
+評価は、ほかの人の意見や体験を知る手がかりになり、利用者が自分の評価を送れるようにもします。
+
+:::message
+【この本の注釈】このページの要点
+- `value`には小数も渡せ、選べる最小の刻みは`precision`で決めます
+- ホバーしている値は`onChangeActive`で受け取れ、ラベルの表示に使えます
+- 内部はラジオグループで作られており、フォームの中で一意な`name`を渡します
+- 英語以外のページでは、`getLabelText`に読み上げの文を作る関数を渡します
+- jsdomでのテストでは`getBoundingClientRect()`が`0`を返すため、ホバーに頼らず`fireEvent`でクリックを再現します
+:::
+
+## 基本の評価（Basic rating）
+
+デモ「BasicRating」（[公式サイトで動きを見る](https://mui.com/material-ui/react-rating/#basic-rating)）
+
+```tsx:BasicRating.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Rating from '@mui/material/Rating';
+import Typography from '@mui/material/Typography';
+
+export default function BasicRating() {
+  const [value, setValue] = React.useState<number | null>(2);
+
+  return (
+    <Box sx={{ '& > legend': { mt: 2 } }}>
+      <Typography component="legend">Controlled</Typography>
+      <Rating
+        name="simple-controlled"
+        value={value}
+        onChange={(event, newValue) => {
+          setValue(newValue);
+        }}
+      />
+      <Typography component="legend">Uncontrolled</Typography>
+      <Rating
+        name="simple-uncontrolled"
+        onChange={(event, newValue) => {
+          console.log(newValue);
+        }}
+        defaultValue={2}
+      />
+      <Typography component="legend">Read only</Typography>
+      <Rating name="read-only" value={value} readOnly />
+      <Typography component="legend">Disabled</Typography>
+      <Rating name="disabled" value={value} disabled />
+      <Typography component="legend">No rating given</Typography>
+      <Rating name="no-value" value={null} />
+    </Box>
+  );
+}
+```
+
+## 評価の精度（Rating precision）
+
+評価は、`value` propで任意の浮動小数点数を表示できます。許す値の変化の最小の刻みを決めるには、`precision` propを使います。
+
+デモ「HalfRating」（[公式サイトで動きを見る](https://mui.com/material-ui/react-rating/#rating-precision)）
+
+```tsx
+<Rating name="half-rating" defaultValue={2.5} precision={0.5} />
+<Rating name="half-rating-read" defaultValue={2.5} precision={0.5} readOnly />
+```
+
+:::details HalfRating.tsx（コードの全体、11行）
+```tsx:HalfRating.tsx
+import Rating from '@mui/material/Rating';
+import Stack from '@mui/material/Stack';
+
+export default function HalfRating() {
+  return (
+    <Stack spacing={1}>
+      <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
+      <Rating name="half-rating-read" defaultValue={2.5} precision={0.5} readOnly />
+    </Stack>
+  );
+}
+```
+:::
+
+## ホバーでの反応（Hover feedback）
+
+ホバーしたときにラベルを表示して、利用者が正しい評価の値を選べるように助けられます。このデモは`onChangeActive` propを使っています。
+
+デモ「HoverRating」（[公式サイトで動きを見る](https://mui.com/material-ui/react-rating/#hover-feedback)）
+
+```tsx
+<Rating
+  name="hover-feedback"
+  value={value}
+  precision={0.5}
+  getLabelText={getLabelText}
+  onChange={(event, newValue) => {
+    setValue(newValue);
+  }}
+  onChangeActive={(event, newHover) => {
+    setHover(newHover);
+  }}
+  emptyIcon={<StarIcon style={{ opacity: 0.55 }} fontSize="inherit" />}
+/>
+{value !== null && (
+  <Box sx={{ ml: 2 }}>{labels[hover !== -1 ? hover : value]}</Box>
+)}
+```
+
+:::details HoverRating.tsx（コードの全体、47行）
+```tsx:HoverRating.tsx
+import * as React from 'react';
+import Rating from '@mui/material/Rating';
+import Box from '@mui/material/Box';
+import StarIcon from '@mui/icons-material/Star';
+
+const labels: { [index: string]: string } = {
+  0.5: 'Useless',
+  1: 'Useless+',
+  1.5: 'Poor',
+  2: 'Poor+',
+  2.5: 'Ok',
+  3: 'Ok+',
+  3.5: 'Good',
+  4: 'Good+',
+  4.5: 'Excellent',
+  5: 'Excellent+',
+};
+
+function getLabelText(value: number) {
+  return `${value} Star${value !== 1 ? 's' : ''}, ${labels[value]}`;
+}
+
+export default function HoverRating() {
+  const [value, setValue] = React.useState<number | null>(2);
+  const [hover, setHover] = React.useState(-1);
+
+  return (
+    <Box sx={{ width: 200, display: 'flex', alignItems: 'center' }}>
+      <Rating
+        name="hover-feedback"
+        value={value}
+        precision={0.5}
+        getLabelText={getLabelText}
+        onChange={(event, newValue) => {
+          setValue(newValue);
+        }}
+        onChangeActive={(event, newHover) => {
+          setHover(newHover);
+        }}
+        emptyIcon={<StarIcon style={{ opacity: 0.55 }} fontSize="inherit" />}
+      />
+      {value !== null && (
+        <Box sx={{ ml: 2 }}>{labels[hover !== -1 ? hover : value]}</Box>
+      )}
+    </Box>
+  );
+}
+```
+:::
+
+## 大きさ（Sizes）
+
+評価を大きくしたり小さくしたりするには、`size` propを使います。
+
+デモ「RatingSize」（[公式サイトで動きを見る](https://mui.com/material-ui/react-rating/#sizes)）
+
+```tsx
+<Rating name="size-small" defaultValue={2} size="small" />
+<Rating name="size-medium" defaultValue={2} />
+<Rating name="size-large" defaultValue={2} size="large" />
+```
+
+:::details RatingSize.tsx（コードの全体、12行）
+```tsx:RatingSize.tsx
+import Rating from '@mui/material/Rating';
+import Stack from '@mui/material/Stack';
+
+export default function RatingSize() {
+  return (
+    <Stack spacing={1}>
+      <Rating name="size-small" defaultValue={2} size="small" />
+      <Rating name="size-medium" defaultValue={2} />
+      <Rating name="size-large" defaultValue={2} size="large" />
+    </Stack>
+  );
+}
+```
+:::
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例をいくつか示します。詳しくは、[上書きのドキュメントのページ](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-customize#%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA%E3%81%AE%E6%96%B9%E6%B3%95%EF%BC%88how-to-customize%EF%BC%89)を見てください。
+
+デモ「CustomizedRating」（[公式サイトで動きを見る](https://mui.com/material-ui/react-rating/#customization)）
+
+```tsx
+<Typography component="legend">Custom icon and color</Typography>
+<StyledRating
+  name="customized-color"
+  defaultValue={2}
+  getLabelText={(value: number) => `${value} Heart${value !== 1 ? 's' : ''}`}
+  precision={0.5}
+  icon={<FavoriteIcon fontSize="inherit" />}
+  emptyIcon={<FavoriteBorderIcon fontSize="inherit" />}
+/>
+<Typography component="legend">10 stars</Typography>
+<Rating name="customized-10" defaultValue={2} max={10} />
+```
+
+:::details CustomizedRating.tsx（コードの全体、33行）
+```tsx:CustomizedRating.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Rating from '@mui/material/Rating';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import Typography from '@mui/material/Typography';
+
+const StyledRating = styled(Rating)({
+  '& .MuiRating-iconFilled': {
+    color: '#ff6d75',
+  },
+  '& .MuiRating-iconHover': {
+    color: '#ff3d47',
+  },
+});
+
+export default function CustomizedRating() {
+  return (
+    <Box sx={{ '& > legend': { mt: 2 } }}>
+      <Typography component="legend">Custom icon and color</Typography>
+      <StyledRating
+        name="customized-color"
+        defaultValue={2}
+        getLabelText={(value: number) => `${value} Heart${value !== 1 ? 's' : ''}`}
+        precision={0.5}
+        icon={<FavoriteIcon fontSize="inherit" />}
+        emptyIcon={<FavoriteBorderIcon fontSize="inherit" />}
+      />
+      <Typography component="legend">10 stars</Typography>
+      <Rating name="customized-10" defaultValue={2} max={10} />
+    </Box>
+  );
+}
+```
+:::
+
+## ラジオグループ（Radio group）
+
+評価はラジオグループで実装されています。ラジオグループ本来の動作に戻すには、`highlightSelectedOnly`を設定します。
+
+デモ「RadioGroupRating」（[公式サイトで動きを見る](https://mui.com/material-ui/react-rating/#radio-group)）
+
+```tsx
+<StyledRating
+  name="highlight-selected-only"
+  defaultValue={2}
+  getLabelText={(value: number) => customIcons[value].label}
+  slotProps={{ icon: { component: IconContainer } }}
+  highlightSelectedOnly
+/>
+```
+
+:::details RadioGroupRating.tsx（コードの全体、60行）
+```tsx:RadioGroupRating.tsx
+import * as React from 'react';
+import { styled } from '@mui/material/styles';
+import type { IconContainerProps } from '@mui/material/Rating';
+import Rating from '@mui/material/Rating';
+import SentimentVeryDissatisfiedIcon from '@mui/icons-material/SentimentVeryDissatisfied';
+import SentimentDissatisfiedIcon from '@mui/icons-material/SentimentDissatisfied';
+import SentimentSatisfiedIcon from '@mui/icons-material/SentimentSatisfied';
+import SentimentSatisfiedAltIcon from '@mui/icons-material/SentimentSatisfiedAltOutlined';
+import SentimentVerySatisfiedIcon from '@mui/icons-material/SentimentVerySatisfied';
+
+const StyledRating = styled(Rating)(({ theme }) => ({
+  '& .MuiRating-iconEmpty .MuiSvgIcon-root': {
+    color: (theme.vars || theme).palette.action.disabled,
+  },
+}));
+
+const customIcons: {
+  [index: string]: {
+    icon: React.ReactElement<unknown>;
+    label: string;
+  };
+} = {
+  1: {
+    icon: <SentimentVeryDissatisfiedIcon color="error" />,
+    label: 'Very Dissatisfied',
+  },
+  2: {
+    icon: <SentimentDissatisfiedIcon color="error" />,
+    label: 'Dissatisfied',
+  },
+  3: {
+    icon: <SentimentSatisfiedIcon color="warning" />,
+    label: 'Neutral',
+  },
+  4: {
+    icon: <SentimentSatisfiedAltIcon color="success" />,
+    label: 'Satisfied',
+  },
+  5: {
+    icon: <SentimentVerySatisfiedIcon color="success" />,
+    label: 'Very Satisfied',
+  },
+};
+
+function IconContainer(props: IconContainerProps) {
+  const { value, ...other } = props;
+  return <span {...other}>{customIcons[value].icon}</span>;
+}
+
+export default function RadioGroupRating() {
+  return (
+    <StyledRating
+      name="highlight-selected-only"
+      defaultValue={2}
+      getLabelText={(value: number) => customIcons[value].label}
+      slotProps={{ icon: { component: IconContainer } }}
+      highlightSelectedOnly
+    />
+  );
+}
+```
+:::
+
+## アクセシビリティ（Accessibility）
+
+（[WAIのチュートリアル](https://www.w3.org/WAI/tutorials/forms/custom-controls/#a-star-rating)）
+
+このコンポーネントのアクセシビリティは、次のものに支えられています。
+
+- 入力欄を見た目の上で隠したラジオグループ。星1つごとに1つと、既定で選ばれている星0のためのもう1つの、計6つのラジオボタンを含みます。`name` propには、親のフォームの中で一意な値を必ず渡してください。
+- 実際のテキスト（"1 Star"、"2 Stars"、…）を含むラジオボタンのラベル。ページが英語以外の言語のときは、`getLabelText` propに適切な関数を必ず渡してください。[同梱のロケール](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-responsive-l10n#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%A9%E3%82%A4%E3%82%BA%EF%BC%88localization%EF%BC%89)を使うことも、自前のものを渡すこともできます。
+- 見た目ではっきり区別できる評価のアイコン。既定では、評価のコンポーネントは色と形（塗りつぶしたアイコンと空のアイコン）の両方の違いで値を示します。色だけで値を示す場合は、このデモのように、情報をテキストでも表示するべきです。これは[WCAG 2.2の達成基準1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)を満たすのに重要です。
+
+デモ「TextRating」（[公式サイトで動きを見る](https://mui.com/material-ui/react-rating/#accessibility)）
+
+```tsx
+<Rating
+  name="text-feedback"
+  value={value}
+  readOnly
+  precision={0.5}
+  emptyIcon={<StarIcon style={{ opacity: 0.55 }} fontSize="inherit" />}
+/>
+<Box sx={{ ml: 2 }}>{labels[value]}</Box>
+```
+
+:::details TextRating.tsx（コードの全体、33行）
+```tsx:TextRating.tsx
+import Box from '@mui/material/Box';
+import Rating from '@mui/material/Rating';
+import StarIcon from '@mui/icons-material/Star';
+
+const labels: { [index: string]: string } = {
+  0.5: 'Useless',
+  1: 'Useless+',
+  1.5: 'Poor',
+  2: 'Poor+',
+  2.5: 'Ok',
+  3: 'Ok+',
+  3.5: 'Good',
+  4: 'Good+',
+  4.5: 'Excellent',
+  5: 'Excellent+',
+};
+
+export default function TextRating() {
+  const value = 3.5;
+
+  return (
+    <Box sx={{ width: 200, display: 'flex', alignItems: 'center' }}>
+      <Rating
+        name="text-feedback"
+        value={value}
+        readOnly
+        precision={0.5}
+        emptyIcon={<StarIcon style={{ opacity: 0.55 }} fontSize="inherit" />}
+      />
+      <Box sx={{ ml: 2 }}>{labels[value]}</Box>
+    </Box>
+  );
+}
+```
+:::
+
+### ARIA
+
+読み取り専用の評価は、ロール"img"と、表示している評価を説明するaria-labelを持ちます。
+
+### キーボード（Keyboard）
+
+評価のコンポーネントはラジオボタンを使うため、キーボードでの操作はブラウザー本来の動作に従います。Tabキーで現在の評価にフォーカスが移り、矢印キーで選ぶ評価を変えます。
+
+読み取り専用の評価には、フォーカスが移りません。
+
+## テスト（Testing）
+
+jsdomを使うJestのような環境でRatingコンポーネントをテストすると、利用者の一部の操作、特にホバーに基づく操作が、期待どおりに動かないことがあります。これは、このコンポーネントが`getBoundingClientRect()`を使って各アイコンの位置を計算し、いまどのアイコンがホバーされているかを判断しているためです。jsdomでは、`getBoundingClientRect()`は既定で`0`の値を返すため、`onChange`ハンドラーに`NaN`が渡されるような誤った動作につながることがあります。
+
+テストでこの問題を避けるには、次のようにします。
+
+- クリックのイベントを再現するときは、`userEvent`より`fireEvent`を使う。
+- 変更のきっかけをホバーの動作に頼らない。
+- 必要なら、より高度な操作のために`getBoundingClientRect()`を手でモックする。
+
+```tsx
+// @vitest-environment jsdom
+
+import { Rating } from '@mui/material';
+import { render, fireEvent, screen } from '@testing-library/react';
+
+import { describe, test, vi } from 'vitest';
+
+describe('Rating', () => {
+  test('should update rating on click', () => {
+    const handleChange = vi.fn();
+    render(<Rating onChange={(_, newValue) => handleChange(newValue)} />);
+
+    fireEvent.click(screen.getByLabelText('2 Stars'));
+
+    expect(handleChange).toHaveBeenCalledWith(2);
+  });
+});
+```
+
+# APIリファレンス
+
+## Rating API
+
+ReactのRatingコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Rating](#%E8%A9%95%E4%BE%A1%EF%BC%88rating%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import Rating from '@mui/material/Rating';
+// or
+import { Rating } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-performance#%E3%83%90%E3%83%B3%E3%83%89%E3%83%AB%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%92%E5%B0%8F%E3%81%95%E3%81%8F%E3%81%99%E3%82%8B%EF%BC%88minimizing-bundle-size%EF%BC%89)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| defaultValue | number | null | 既定値です。コンポーネントが制御されていないときに使います。 |
+| disabled | bool | false | trueの場合、コンポーネントは無効になります。 |
+| emptyIcon | node | <StarBorder fontSize="inherit" /> | 空のときに表示するアイコンです。 |
+| emptyLabelText | node | 'Empty' | 評価の入力が空のときに読み上げるラベルです。 |
+| getLabelText | func\| function defaultLabelText(value) { return \`${value \| | '0'} Star${value !== 1 ? 's' : ''}\`; } | レーティングの現在の値について、利用者に分かりやすい名前を文字列で返す関数を受け取ります。スクリーンリーダーの利用者にとって重要です。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。シグネチャ:function(value: number) => stringvalue: 書式を整えるレーティングのラベルの値です。 |
+| highlightSelectedOnly | bool | false | trueの場合、選ばれたアイコンだけを強調します。 |
+| icon | node | <Star fontSize="inherit" /> | 表示するアイコンです。 |
+| max | number | 5 | レーティングの最大値です。 |
+| name | string | \- | ラジオのinput要素のname属性です。この名前はページの中で一意にしてください。名前はIDを作るのに使われるので、フォームの中で一意なだけでは足りません。 |
+| onChange | func | \- | 値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.SyntheticEvent, value: number \| null) => voidevent: コールバックの元になったイベントです。value: 新しい値です。 |
+| onChangeActive | func | \- | ホバーの状態が変わったときに呼ばれるコールバック関数です。シグネチャ:function(event: React.SyntheticEvent, value: number) => voidevent: コールバックの元になったイベントです。value: 新しい値です。 |
+| precision | number | 1 | 値の変化として許される最小の増分です。 |
+| readOnly | bool | false | ホバーの効果とポインターイベントをすべて取り除きます。 |
+| size | 'small'\| 'medium'\| 'large'\| string | 'medium' | コンポーネントのサイズです。 |
+| slotProps | { decimal?: func\| object, icon?: func\| object, label?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { decimal?: elementType, icon?: elementType, label?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| value | number | \- | 評価の値です。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiRating`を使うと、このコンポーネントの既定のpropsを[テーマで](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E6%97%A2%E5%AE%9A%E3%81%AEprops%EF%BC%88theme-default-props%EF%BC%89)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiRating-root | 'span' | rootスロットに使うコンポーネントです。 |
+| label | .MuiRating-label | 'label' | labelスロットに使うコンポーネントです。 |
+| icon | .MuiRating-icon | 'span' | iconスロットに使うコンポーネントです。 |
+| decimal | .MuiRating-decimal | 'span' | decimalスロットに使うコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-focusVisible |  | キーボードでフォーカスされたときに、ルート要素に適用される状態のクラスです。 |
+| .Mui-readOnly |  | readOnly={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiRating-iconActive | iconActive | アクティブなときに、アイコンを包む要素に適用されるスタイルです。 |
+| .MuiRating-iconEmpty | iconEmpty | 空のときに、アイコンを包む要素に適用されるスタイルです。 |
+| .MuiRating-iconFilled | iconFilled | 入力済みのとき、アイコンを囲む要素に適用されるスタイルです。 |
+| .MuiRating-iconFocus | iconFocus | フォーカスがあるとき、アイコンを囲む要素に適用されるスタイルです。 |
+| .MuiRating-iconHover | iconHover | ホバーしたとき、アイコンを囲む要素に適用されるスタイルです。 |
+| .MuiRating-labelEmptyValueActive | labelEmptyValueActive | 「値なし」の入力がアクティブなときに、そのラベルに適用されるスタイルです。 |
+| .MuiRating-sizeLarge | sizeLarge | size="large"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiRating-sizeMedium | sizeMedium | size="medium"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiRating-sizeSmall | sizeSmall | size="small"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiRating-visuallyHidden | visuallyHidden | 要素を見た目の上で隠します。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-interoperability#%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%81%AAcss%EF%BC%88global-css%EF%BC%89)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8A%E6%9B%B8%E3%81%8D%EF%BC%88theme-style-overrides%EF%BC%89)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Rating/Rating.js)を見ることを検討してください。
+
+## Slider API
+
+ReactのSliderコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Slider](#%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%EF%BC%88slider%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import Slider from '@mui/material/Slider';
+// or
+import { Slider } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-performance#%E3%83%90%E3%83%B3%E3%83%89%E3%83%AB%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%92%E5%B0%8F%E3%81%95%E3%81%8F%E3%81%99%E3%82%8B%EF%BC%88minimizing-bundle-size%EF%BC%89)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| aria-label | string | \- | スライダーのラベルです。 |
+| aria-labelledby | string | \- | スライダーのラベルを含む要素のidです。 |
+| aria-valuetext | string | \- | スライダーの現在の値に、利用者にわかりやすい名前を付ける文字列の値です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-1)を参照してください。 |
+| color | 'primary'\| 'secondary'\| 'error'\| 'info'\| 'success'\| 'warning'\| string | 'primary' | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。 |
+| defaultValue | Array<number>\| number | \- | 既定値です。コンポーネントが制御されていないときに使います。 |
+| disabled | bool | false | trueの場合、コンポーネントは無効になります。 |
+| disableSwap | bool | false | trueの場合、あるつまみをドラッグしている間にポインターを別のつまみの上に動かしても、操作中のつまみが入れ替わりません。 |
+| getAriaLabel | func | \- | スライダーのつまみのラベルについて、利用者に分かりやすい名前を文字列で返す関数を受け取ります。スクリーンリーダーの利用者にとって重要です。シグネチャ:function(index: number) => stringindex: 書式を整えるつまみのラベルのインデックスです。 |
+| getAriaValueText | func | \- | スライダーの現在の値について、利用者に分かりやすい名前を文字列で返す関数を受け取ります。スクリーンリーダーの利用者にとって重要です。シグネチャ:function(value: number, index: number) => stringvalue: 書式を整えるつまみのラベルの値です。index: 書式を整えるつまみのラベルのインデックスです。 |
+| marks | Array<{ label?: node, value: number }>\| bool | false | 目盛りは、利用者がスライダーを動かせるあらかじめ決めた値を示します。trueの場合、目盛りはstep propの値に従った間隔で並びます。配列の場合は、valueと任意のlabelのキーを持つオブジェクトを入れてください。 |
+| max | number | 100 | スライダーで許される最大値です。minと同じにしないでください。 |
+| min | number | 0 | スライダーで許される最小値です。maxと同じにしないでください。 |
+| name | string | \- | 隠れたinput要素のname属性です。 |
+| onChange | func | \- | スライダーの値が変わったときに呼ばれるコールバック関数です。シグネチャ:function(event: Event, value: Value, activeThumb: number) => voidevent: コールバックの元になったイベントです。新しい値はevent.target.value（any）で取り出せます。警告: これはchangeイベントではなく汎用のイベントです。value: 新しい値です。activeThumb: いま動かしているつまみのインデックスです。 |
+| onChangeCommitted | func | \- | ポインターやタッチの操作が終わったときに呼ばれるコールバック関数です。シグネチャ:function(event: React.SyntheticEvent \| Event, value: Value) => voidevent: コールバックの元になったイベントです。警告: これはchangeイベントではなく汎用のイベントです。value: 新しい値です。 |
+| orientation | 'horizontal'\| 'vertical' | 'horizontal' | コンポーネントの向きです。 |
+| scale | func | function Identity(x) { return x; } | スライダーの目盛りを変える変換関数です。シグネチャ:function(x: any) => any |
+| shiftStep | number | 10 | Page Up/Page DownまたはShift + Arrow Up/Arrow Downを使うときに、スライダーが値を進める刻みです。 |
+| size | 'small'\| 'medium'\| string | 'medium' | スライダーのサイズです。 |
+| slotProps | { input?: func\| object, mark?: func\| object, markLabel?: func\| object, rail?: func\| object, root?: func\| object, thumb?: func\| object, track?: func\| object, valueLabel?: func\| { children?: element, className?: string, open?: bool, style?: object, value?: node, valueLabelDisplay?: 'auto'\| 'off'\| 'on' } } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { input?: elementType, mark?: elementType, markLabel?: elementType, rail?: elementType, root?: elementType, thumb?: elementType, track?: elementType, valueLabel?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| step | number | 1 | スライダーが値を進める刻みです（「離散的な」スライダー）。有効な値の起点はmin propです。(max - min)がstepで割り切れるようにすることをお勧めします。stepがnullの場合、つまみはmarks propで渡したマークの位置にだけ動かせます。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| tabIndex | number | \- | 隠れたinput要素のtabindex属性です。 |
+| track | 'inverted'\| 'normal'\| false | 'normal' | トラックの表示です。normalは、スライダーの値を表すバーを描画します。invertedは、スライダーの残りの値を表すバーを描画します。falseは、バーを描画しません。 |
+| value | Array<number>\| number | \- | スライダーの値です。範囲を選ぶスライダーでは、2つの値の配列を渡します。 |
+| valueLabelDisplay | 'auto'\| 'off'\| 'on' | 'off' | 値のラベルをいつ表示するかを決めます。autoはつまみにホバーまたはフォーカスしたときに表示します。onは常に表示します。offは表示しません。 |
+| valueLabelFormat | func\| string | function Identity(x) { return x; } | 値のラベルの値を整える関数です。関数を渡す場合は、次のシグネチャにします。\- {number} value（整える、値のラベルの値） - {number} index（整える、値のラベルのインデックス） |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiSlider`を使うと、このコンポーネントの既定のpropsを[テーマで](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E6%97%A2%E5%AE%9A%E3%81%AEprops%EF%BC%88theme-default-props%EF%BC%89)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiSlider-root | 'span' | ルートをレンダーするコンポーネントです。 |
+| track | .MuiSlider-track | 'span' | トラックを描画するコンポーネントです。 |
+| rail | .MuiSlider-rail | 'span' | レールを描画するコンポーネントです。 |
+| thumb | .MuiSlider-thumb | 'span' | つまみを描画するコンポーネントです。 |
+| mark | .MuiSlider-mark | 'span' | マークを描画するコンポーネントです。 |
+| markLabel | .MuiSlider-markLabel | 'span' | マークのラベルを描画するコンポーネントです。 |
+| valueLabel | .MuiSlider-valueLabel | SliderValueLabel | 値のラベルを描画するコンポーネントです。 |
+| input |  | 'input' | inputをレンダーするコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-active |  | つまみがアクティブなときに、つまみの要素に適用される状態のクラスです。 |
+| .Mui-disabled |  | disabled={true}の場合に、ルートとつまみの要素に適用される状態のクラスです。 |
+| .Mui-focusVisible |  | キーボードでフォーカスされているときに、つまみの要素に適用される状態のクラスです。 |
+| .MuiSlider-colorError | colorError | color="error"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-colorInfo | colorInfo | color="info"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-colorPrimary | colorPrimary | color="primary"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-colorSecondary | colorSecondary | color="secondary"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-colorSuccess | colorSuccess | color="success"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-colorWarning | colorWarning | color="warning"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-dragging | dragging | つまみがドラッグされているときに、ルートに適用される状態のクラスです。 |
+| .MuiSlider-markActive | markActive | （値に応じて）アクティブな場合に、マークの要素に適用されるスタイルです。 |
+| .MuiSlider-marked | marked | ラベルを1つ以上持つmarksが渡された場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-markLabelActive | markLabelActive | （値に応じて）アクティブな場合に、マークのラベルの要素に適用されるスタイルです。 |
+| .MuiSlider-sizeSmall | sizeSmall | size="small"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-trackFalse | trackFalse | track={false}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-trackInverted | trackInverted | track="inverted"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSlider-valueLabelCircle | valueLabelCircle | つまみのラベルの円の要素に適用されるスタイルです。 |
+| .MuiSlider-valueLabelLabel | valueLabelLabel | つまみのラベルの、ラベルの要素に適用されるスタイルです。 |
+| .MuiSlider-valueLabelOpen | valueLabelOpen | 開いている場合に、つまみのラベルの要素に適用されるスタイルです。 |
+| .MuiSlider-vertical | vertical | orientation="vertical"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-interoperability#%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%81%AAcss%EF%BC%88global-css%EF%BC%89)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-theme-components#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8A%E6%9B%B8%E3%81%8D%EF%BC%88theme-style-overrides%EF%BC%89)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Slider/Slider.js)を見ることを検討してください。

@@ -1,18 +1,77 @@
-title: "MUI完全マニュアル"
-summary: "MUI（Material UI）v9を、インストールから、テーマ、レイアウト、フォームや一覧などの部品、Next.js、アクセシビリティ、バージョンの上げ方まで通して説明します。見た目を書く3つの場所（sx・styled・テーマ）の使い分けは、書き方ごとに1章ずつ扱います。各章はMUI公式のドキュメントを根拠にし、章の最後に公式のページを並べています。"
+title: "MUI完全日本語マニュアル"
+summary: "MUI（Material UI）v9.6の公式ドキュメントを、入門・部品・カスタマイズ・ガイド・連携・移行・APIまで日本語に訳し、この本の注釈を足したリファレンスです。訳は原文のページを省かずに収め、近い内容のページを1章にまとめています。あわせて、全体をつかむための早わかりの章と、見た目を書く3つの場所（sx・styled・テーマ）の使い分けの章を収めています。MUI公式の翻訳ではなく、有志による非公式の翻訳です。"
 topics: ["mui", "react", "typescript", "css", "frontend"]
 published: false
 price: 0
 chapters:
   - intro
-  - getting-started
-  - components-overview
-  - theme-basics
-  - theme-components
-  - dark-mode-css-variables
-  - theme-typescript
-  - layout
-  - responsive
+  - license
+  - tour-start
+  - tour-theme
+  - tour-layout
+  - tour-screens
+  - tour-app
+  - ref-start
+  - ref-learn
+  - ref-design-resources
+  - ref-support
+  - ref-faq
+  - ref-components
+  - ref-autocomplete
+  - ref-buttons
+  - ref-selection
+  - ref-select
+  - ref-slider
+  - ref-text-field
+  - ref-data-display
+  - ref-icons
+  - ref-lists
+  - ref-table
+  - ref-typography
+  - ref-alert
+  - ref-progress
+  - ref-dialogs
+  - ref-accordion
+  - ref-cards
+  - ref-navigation
+  - ref-drawer
+  - ref-menus
+  - ref-tabs
+  - ref-steppers
+  - ref-layout
+  - ref-image-list
+  - ref-utils
+  - ref-css-baseline
+  - ref-customize
+  - ref-dark-mode
+  - ref-palette
+  - ref-theming
+  - ref-theme-components
+  - ref-theme-typography
+  - ref-theme-scales
+  - ref-css-variables
+  - ref-css-advanced
+  - ref-api-composition
+  - ref-typescript
+  - ref-performance
+  - ref-responsive-l10n
+  - ref-nextjs
+  - ref-routing
+  - ref-tailwind
+  - ref-interoperability
+  - ref-experimental
+  - ref-pigment-css
+  - ref-upgrade-v9
+  - ref-deprecated-apis
+  - ref-upgrade-v7
+  - ref-upgrade-v6
+  - ref-migrate-pigment
+  - ref-migration-v4
+  - ref-v5-style-changes
+  - ref-v5-component-changes
+  - ref-migrating-from-jss
+  - ref-migration-old
+  - ref-discover
   - choosing
   - one-off-sx
   - loop-sx-to-styled
@@ -22,15 +81,6 @@ chapters:
   - raw-color-token
   - raw-length-spacing
   - palette-mode-apply-styles
-  - composition
-  - forms
-  - overlays
-  - lists-tables
-  - nextjs
-  - bundle-and-performance
-  - accessibility
-  - localization-and-testing
-  - upgrade
   - tool
   - qa
   - glossary
