@@ -392,6 +392,51 @@ export const theme = createTheme({
 });
 ```
 
+```html-embed
+<div class="mui-demo"><div class="x6"><div class="x7"><code class="x8">createTheme()</code><div class="x9"><span class="Mui-focusVisible x0" role="button" style="text-align: center;">Add task</span><span class="Mui-focusVisible x1" role="button" style="text-align: center;">Cancel</span><span class="Mui-focusVisible x2" aria-label="Delete Review PR" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><div class="Mui-focusVisible xb" tabindex="0" role="button"><span class="xc">In progress</span></div></div></div><div class="x7"><code class="x8">focusVisible: true</code><div class="x9"><span class="Mui-focusVisible x3" role="button" style="text-align: center;">Add task</span><span class="Mui-focusVisible x4" role="button" style="text-align: center;">Cancel</span><span class="Mui-focusVisible x5" aria-label="Delete Review PR" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><div class="Mui-focusVisible xd" tabindex="0" role="button"><span class="xc">In progress</span></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x3,.x1,.x4{--variant-textColor:#1976d2;--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0,.x3{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1,.x4{border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x2,.x5,.xb,.xd{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent}.x2,.x5{border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:rgba(0,0,0,0.54)}.xb,.xd{border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.mui-demo{justify-content:center;padding:24px;display:flex}.x6{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x7,.x9{display:flex}.x7{flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x9{flex-direction:row;gap:16px;flex-wrap:wrap;align-items:center}.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.xa{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xc{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x7>:not(style):not(style){margin:0}.x7>:not(style)~:not(style){margin-top:16px}.x0.Mui-focusVisible{box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12)}.xb.Mui-focusVisible{background-color:rgba(0,0,0,0.2)}.x3.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.x3.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12),var(--_focusVisible-shadow,0 0)}.x4.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.x5.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.xd.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}</style>
+```
+
+```tsx:FocusVisible.tsx
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
+import IconButton from '@mui/material/IconButton';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import DeleteIcon from '@mui/icons-material/Delete';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+
+const THEMES = [
+  { label: 'createTheme()', theme: createTheme() },
+  { label: 'focusVisible: true', theme: createTheme({ focusVisible: true, palette: { contrastThreshold: 4.5 } }) },
+];
+
+// 見本は動かないので、キーボードでフォーカスされた状態をclassName="Mui-focusVisible"で最初から描く
+export default function FocusVisible() {
+  return (
+    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+      {THEMES.map(({ label, theme }) => (
+        <ThemeProvider key={label} theme={theme}>
+          <Stack spacing={2} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
+            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
+              {label}
+            </Typography>
+            <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+              <Button variant="contained" className="Mui-focusVisible">Add task</Button>
+              <Button className="Mui-focusVisible">Cancel</Button>
+              <IconButton aria-label="Delete Review PR" className="Mui-focusVisible">
+                <DeleteIcon />
+              </IconButton>
+              <Chip label="In progress" onClick={() => {}} className="Mui-focusVisible" />
+            </Stack>
+          </Stack>
+        </ThemeProvider>
+      ))}
+    </Box>
+  );
+}
+```
+
 公式のページに書かれている調整は次のとおりです。
 
 - `focusVisible`にCSSのオブジェクトを渡すと、既定の輪郭に混ぜて使います。`outlineColor`だけを渡せば、太さと離れ方は2pxのまま色だけが変わります
@@ -469,6 +514,42 @@ export const theme = createTheme(
 作ったテーマは、いつもどおり`ThemeProvider`でアプリを包んで渡します。公式のページの例では、TablePaginationの1ページの行数や件数の表示が、渡したlocaleの言語に変わります。
 
 公式のページに書かれている注意は次のとおりです。
+
+```html-embed
+<div class="mui-demo"><div class="x2"><div class="x3"><code class="x4">createTheme()</code><div class="x5"><div class="x6"><div class="x7"></div><p id="_r_3_" class="x8">Rows per page:</p><div class="MuiInputBase-root MuiTablePagination-select x9"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_3_" id="_r_2_" class="MuiSelect-select MuiTablePagination-select x0">10</div><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="x8">1–10 of 42</p><div class="MuiTablePagination-actions"><span class="Mui-disabled Mui-disabled x1" aria-label="Go to previous page" data-mui-pagination-action="previous" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 16.09l-4.58-4.59 4.58-4.59L14 5.5l-6 6 6 6z"></path></svg></span><span class="x1" aria-label="Go to next page" data-mui-pagination-action="next" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"></path></svg></span></div></div></div></div><div class="x3"><code class="x4">createTheme({ … }, jaJP)</code><div class="x5"><div class="x6"><div class="x7"></div><p id="_r_c_" class="x8">ページあたりの行数:</p><div class="MuiInputBase-root MuiTablePagination-select x9"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_c_" id="_r_b_" class="MuiSelect-select MuiTablePagination-select x0">10</div><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="x8">1～10 / 42</p><div class="MuiTablePagination-actions"><span class="Mui-disabled Mui-disabled x1" aria-label="前のページへ" data-mui-pagination-action="previous" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 16.09l-4.58-4.59 4.58-4.59L14 5.5l-6 6 6 6z"></path></svg></span><span class="x1" aria-label="次のページへ" data-mui-pagination-action="next" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"></path></svg></span></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.MuiInputBase-root:has(> .x0){--_endAdornment:0px}.MuiInputBase-root:has(> .x0){--_caret:24px}.MuiInputBase-root:has(> .x0 ~ .MuiInputAdornment-root){--_endAdornment:28px}.x1{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:inherit}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{display:flex;flex-direction:column;width:100%}.x3{border-radius:4px;border:1px solid;border-color:rgba(0,0,0,0.12);background-color:#fff;color:rgba(0,0,0,0.87)}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;padding-left:16px;padding-right:16px;padding-top:12px;font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.x5{overflow:auto;color:rgba(0,0,0,0.87);font-size:0.875rem}.x6{position:relative;display:flex;align-items:center;padding-left:16px;padding-right:16px;min-height:56px;min-height:52px;padding-right:2px}.x7{flex:1 1 100%}.x8,.x9{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x8{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;flex-shrink:0}.x9{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;color:inherit;font-size:inherit;flex-shrink:0;margin-right:32px;margin-left:8px}.x0{-moz-appearance:none;-webkit-appearance:none;border-radius:0;font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.xb,.xa{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xa{position:absolute;right:0;top:calc(50% - .5em);color:rgba(0,0,0,0.54)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x5:last-child{padding:0}@media (min-width:600px){.x6{padding-left:24px;padding-right:24px}}@media (min-width:0px){@media (orientation: landscape){.x6{min-height:48px}}}@media (min-width:600px){.x6{min-height:64px}}@media (min-width:0px) and (orientation: landscape){.x6{min-height:52px}}@media (min-width:600px){.x6{min-height:52px;padding-right:2px}}.x6 .MuiTablePagination-actions{flex-shrink:0;margin-left:20px}.x9.Mui-disabled{color:rgba(0,0,0,0.38)}.x9 .MuiTablePagination-select{padding-left:8px;padding-right:24px;text-align:right;text-align-last:right}.x0[multiple]{height:auto}.x0:not([multiple]) option,.x0:not([multiple]) optgroup{background-color:#fff}.x0.x0.x0{padding-right:calc(var(--_caret,24px) + var(--_endAdornment,0px));min-width:16px}.x0.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x0::-webkit-input-placeholder{color:currentColor;opacity:0.42}.x0:invalid{box-shadow:none}.x0::-webkit-search-decoration{-webkit-appearance:none}.x0.Mui-disabled{opacity:1;-webkit-text-fill-color:rgba(0,0,0,0.38)}.x0:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xa.Mui-disabled{color:rgba(0,0,0,0.26)}.x1.Mui-disabled{background-color:transparent;color:rgba(0,0,0,0.26)}</style>
+```
+
+```tsx:JapaneseLocale.tsx
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import TablePagination from '@mui/material/TablePagination';
+import Typography from '@mui/material/Typography';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { jaJP } from '@mui/material/locale';
+
+// 2つめの引数にlocaleを渡すと、TablePaginationが自分で出す文言がその言語になる
+const THEMES = [
+  { label: 'createTheme()', theme: createTheme() },
+  { label: 'createTheme({ … }, jaJP)', theme: createTheme({}, jaJP) },
+];
+
+export default function JapaneseLocale() {
+  return (
+    <Stack spacing={2} sx={{ width: '100%' }}>
+      {THEMES.map(({ label, theme }) => (
+        <ThemeProvider key={label} theme={theme}>
+          <Box sx={{ borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: 'background.default', color: 'text.primary' }}>
+            <Typography component="code" sx={{ display: 'block', px: 2, pt: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
+              {label}
+            </Typography>
+            <TablePagination component="div" count={42} page={0} rowsPerPage={10} rowsPerPageOptions={[10, 25]} onPageChange={() => {}} />
+          </Box>
+        </ThemeProvider>
+      ))}
+    </Stack>
+  );
+}
+```
 
 - Data GridとData Grid Proは、独自のlocalizationのページを持っています
 - 訳を自分で作るときや、英語の文言を変えたいときは、GitHubにあるlocaleのファイル（`packages/mui-material/src/locale/index.ts`）をプロジェクトに写し、直してから、そのファイルのlocaleをimportします

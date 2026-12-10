@@ -1,5 +1,5 @@
 ---
-title: "早わかり：画面を作る"
+title: "早わかり：画面を作る（1/2）"
 ---
 
 # 部品を組み合わせる
@@ -217,6 +217,27 @@ export function TaskNameField() {
 }
 ```
 
+```html-embed
+<div class="mui-demo"><div class="x0"><div class="x1"><label class="MuiInputLabel-root MuiInputLabel-root x2" data-shrink="true" for="task-name-outlined" id="task-name-outlined-label">Name</label><div class="MuiInputBase-formControl x3"><span aria-invalid="false" aria-describedby="task-name-outlined-helper-text" id="task-name-outlined" class="x4" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;">Write docs</span><fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline x5"><legend class="x6"><span>Name</span></legend></fieldset></div><p class="x7" id="task-name-outlined-helper-text">variant="outlined"</p></div><div class="x1"><label class="MuiInputLabel-root MuiInputLabel-root x8" data-shrink="true" for="task-name-filled" id="task-name-filled-label">Name</label><div class="MuiInputBase-formControl x9"><span aria-invalid="false" aria-describedby="task-name-filled-helper-text" id="task-name-filled" class="xa" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;">Write docs</span></div><p class="x7" id="task-name-filled-helper-text">variant="filled"</p></div><div class="x1"><label class="MuiInputLabel-root MuiInputLabel-root xb" data-shrink="true" for="task-name-standard" id="task-name-standard-label">Name</label><div class="MuiInputBase-formControl xc"><span aria-invalid="false" aria-describedby="task-name-standard-helper-text" id="task-name-standard" class="xd" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;">Write docs</span></div><p class="xe" id="task-name-standard-helper-text">variant="standard"</p></div><div class="x1"><label class="MuiInputLabel-root Mui-error MuiInputLabel-root xf" data-shrink="false" for="task-name-error" id="task-name-error-label">Name</label><div class="Mui-error MuiInputBase-formControl x3"><span aria-invalid="true" aria-describedby="task-name-error-helper-text" id="task-name-error" class="x4" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span><fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline x5"><legend class="xg"><span>Name</span></legend></fieldset></div><p class="Mui-error x7" id="task-name-error-helper-text">Enter a task name</p></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-error-main:#d32f2f;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-FilledInput-bg:rgba(0,0,0,0.06);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;--mui-opacity-inputUnderline:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-error-main:#f44336;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-FilledInput-bg:rgba(255,255,255,0.09);--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;--mui-opacity-inputUnderline:0.7;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;width:100%}.x1{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xb,.x2,.x8,.xf,.xe,.x7{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xb,.x2,.x8,.xf{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1)}.xb,.x2,.x8{transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%}.x2{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.x8{z-index:1;transform:translate(12px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(12px,7px) scale(0.75);max-width:calc(133% - 24px)}.xf{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}.xe,.x7{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;text-align:left;margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0}.x7{margin-left:14px;margin-right:14px}.xc,.x3,.x9{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative}.x3{border-radius:var(--mui-shape-borderRadius)}.x9{background-color:var(--mui-palette-FilledInput-bg);border-top-left-radius:var(--mui-shape-borderRadius);border-top-right-radius:var(--mui-shape-borderRadius)}.xd,.x4,.xa{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.x4{padding:16.5px 14px}.xa{padding-top:25px;padding-right:12px;padding-bottom:8px;padding-left:12px}.x5{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.xg,.x6{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}.x6{max-width:100%}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2.Mui-error{color:var(--mui-palette-error-main)}.x3.Mui-error .MuiOutlinedInput-notchedOutline{border-color:var(--mui-palette-error-main)}.x4::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x4:invalid{box-shadow:none}.x4::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x4::-webkit-input-placeholder{opacity:0!important}.x4:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x4:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x4:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x6>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.x7.Mui-error{color:var(--mui-palette-error-main)}.x8.Mui-error{color:var(--mui-palette-error-main)}.x9::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.x9.Mui-error::before,.x9.Mui-error::after{border-bottom-color:var(--mui-palette-error-main)}.x9::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.x9::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xa::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xa:invalid{box-shadow:none}.xa::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xa::-webkit-input-placeholder{opacity:0!important}.xa:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xa:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xa:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xb.Mui-error{color:var(--mui-palette-error-main)}label+.xc,.MuiInputLabel-root+.xc{margin-top:16px}.xc::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.xc.Mui-error::before,.xc.Mui-error::after{border-bottom-color:var(--mui-palette-error-main)}.xc::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.xc::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xd::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xd:invalid{box-shadow:none}.xd::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xd::-webkit-input-placeholder{opacity:0!important}.xd:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xe.Mui-error{color:var(--mui-palette-error-main)}.xf.Mui-error{color:var(--mui-palette-error-main)}.xg>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}</style>
+```
+
+```tsx:TextFieldVariants.tsx
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+
+// variantの3つの種類と、errorを付けたとき。ラベル・入力欄・補足の文をまとめて描く
+export default function TextFieldVariants() {
+  return (
+    <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', width: '100%' }}>
+      <TextField id="task-name-outlined" label="Name" helperText='variant="outlined"' defaultValue="Write docs" />
+      <TextField id="task-name-filled" variant="filled" label="Name" helperText='variant="filled"' defaultValue="Write docs" />
+      <TextField id="task-name-standard" variant="standard" label="Name" helperText='variant="standard"' defaultValue="Write docs" />
+      <TextField id="task-name-error" label="Name" error helperText="Enter a task name" />
+    </Stack>
+  );
+}
+```
+
 FormControlの中で使える入力欄（InputBase）は1つだけです。入力欄を2つ置くと、フォーカスやエラーの状態が共有されて表示が合わなくなります。
 
 ## 制御された入力と制御されない入力
@@ -262,6 +283,32 @@ export function TaskPriorityField() {
 }
 ```
 
+```html-embed
+<div class="mui-demo"><fieldset class="x0"><legend class="x1" id="task-priority-label">Priority</legend><div class="x2" role="radiogroup" aria-labelledby="task-priority-label"><label class="x3"><span class="x4"><input class="x5" type="radio" style=""><span class="x6"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"></path></svg><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"></path></svg></span></span><span class="x9">High</span></label><label class="x3"><span class="Mui-checked x4"><input class="x5" type="radio" checked="" style=""><span class="x6"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"></path></svg><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"></path></svg></span></span><span class="x9">Normal</span></label></div></fieldset></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x3,.x4{display:inline-flex}.x0{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.x3,.x4{align-items:center}.x3{vertical-align:middle;margin-left:-11px;margin-right:16px}.x4{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x1{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative}.x2{display:flex;flex-direction:column;flex-wrap:wrap;flex-direction:row}.x5{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x6{position:relative;display:flex}.x7,.x8,.xa{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x7{transform:scale(1)}.x8,.xa{left:0;position:absolute;transform:scale(0)}.xa{transform:scale(1)}.x9{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4.Mui-checked{color:var(--mui-palette-primary-main)}</style>
+```
+
+```tsx:TaskPriorityField.tsx
+import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormLabel from '@mui/material/FormLabel';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+
+export default function TaskPriorityField() {
+  return (
+    <FormControl component="fieldset">
+      <FormLabel component="legend" id="task-priority-label">
+        Priority
+      </FormLabel>
+      <RadioGroup row aria-labelledby="task-priority-label" name="priority" defaultValue="normal">
+        <FormControlLabel value="high" control={<Radio />} label="High" />
+        <FormControlLabel value="normal" control={<Radio />} label="Normal" />
+      </RadioGroup>
+    </FormControl>
+  );
+}
+```
+
 ## Number Field
 
 Number Fieldは、v9.6の公式ドキュメントの目次で「New」と付いているページです。Material UIには数の入力の部品は入っていません。ページには、Base UIのNumberFieldで組み立て、Material Designに合わせて見た目を整えた部品の例が載っています。`npm install @base-ui/react`でBase UIを入れてから、例のコードをプロジェクトにコピーして使います。outlinedの例の中身は、outlinedのTextFieldと同じFormControl、OutlinedInput、InputLabel、FormHelperTextです。増減のボタンが入力欄の末尾を使うので、単位や通貨の記号は`format`で指定します。
@@ -292,6 +339,43 @@ export function AddTaskForm({ onAdd }: { onAdd: (task: { name: string; assignee:
       event.preventDefault();
       if (!nameError) onAdd({ name, assignee, done });
     }}>
+      <TextField id="task-name" label="Name" required value={name} onChange={(event) => setName(event.target.value)} error={nameError} helperText={nameError ? 'Enter a task name' : ' '} />
+      <TextField id="task-assignee" label="Assignee" select value={assignee} onChange={(event) => setAssignee(event.target.value)}>
+        {assignees.map((person) => (
+          <MenuItem key={person} value={person}>{person}</MenuItem>
+        ))}
+      </TextField>
+      <FormControlLabel control={<Switch checked={done} onChange={(event) => setDone(event.target.checked)} />} label="Done" />
+      <Button type="submit" variant="contained">Add task</Button>
+    </Stack>
+  );
+}
+```
+
+```html-embed
+<div class="mui-demo"><div class="x2"><div class="x3"><label class="Mui-error x4" data-shrink="false" for="task-name" id="task-name-label">Name<span aria-hidden="true" class="Mui-error x5"> *</span></label><div class="MuiInputBase-root Mui-error MuiInputBase-formControl x6"><span aria-invalid="true" aria-describedby="task-name-helper-text" id="task-name" class="x7" style="overflow: hidden; white-space: nowrap;"></span><fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline x8"><legend class="x9"><span>Name *</span></legend></fieldset></div><p class="Mui-error xa" id="task-name-helper-text">Enter a task name</p></div><div class="x3"><div class="xb" data-shrink="true" id="task-assignee-label">Assignee</div><div class="MuiInputBase-root MuiInputBase-formControl x6"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="task-assignee-label" id="task-assignee" class="MuiSelect-select x0">Alex</div><svg class="xc" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline x8"><legend class="xd"><span>Assignee</span></legend></fieldset></div></div><label class="xe"><span class="xf"><span class="xg"><input role="switch" class="MuiSwitch-input xh" type="checkbox" style=""><span class="xi"></span></span><span class="xj"></span></span><span class="xk">Done</span></label><span class="x1" role="button" style="text-align: center;">Add task</span></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#000;--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-error-main:#d32f2f;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-palette-Switch-defaultColor:var(--mui-palette-common-white,#fff);--mui-opacity-inputPlaceholder:0.42;--mui-opacity-switchTrack:0.38;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#fff;--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-error-main:#f44336;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-palette-Switch-defaultColor:var(--mui-palette-grey-300,#e0e0e0);--mui-opacity-inputPlaceholder:0.5;--mui-opacity-switchTrack:0.3;color-scheme:dark}.MuiInputBase-root:has(> .x0){--_endAdornment:0px}.MuiInputBase-root:has(> .x0){--_caret:32px}.MuiInputBase-root:has(> .x0 ~ .MuiInputAdornment-root){--_endAdornment:28px}.x1{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{display:flex;flex-direction:column;width:100%;max-width:360px}.x3,.xe,.xg,.xf{display:inline-flex}.x3{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xe,.xg{align-items:center}.xe{vertical-align:middle;margin-left:-11px;margin-right:16px}.xg{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;position:absolute;top:0;left:0;z-index:1;color:var(--mui-palette-Switch-defaultColor)}.xf{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.x4,.xb,.xa{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x4,.xb{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1)}.x4{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}.xb{transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%;z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.xa{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;text-align:left;margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0;margin-left:14px;margin-right:14px}.x6{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:var(--mui-shape-borderRadius)}.x7{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px}.x8{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.x9,.xd{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}.xd{max-width:100%}.x0{-moz-appearance:none;-webkit-appearance:none;border-radius:0;border-radius:var(--mui-shape-borderRadius);font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px}.xc{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem;position:absolute;right:0;top:calc(50% - .5em);color:var(--mui-palette-action-active);right:7px}.xh{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.xi{box-shadow:var(--mui-shadows-1);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.xj{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:var(--mui-palette-common-onBackground);opacity:var(--mui-opacity-switchTrack)}.xk{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x4.Mui-error{color:var(--mui-palette-error-main)}.x5.Mui-error{color:var(--mui-palette-error-main)}.x6.Mui-error .MuiOutlinedInput-notchedOutline{border-color:var(--mui-palette-error-main)}.x7::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x7:invalid{box-shadow:none}.x7::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x7::-webkit-input-placeholder{opacity:0!important}.x7:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x7:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x7:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x9>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.xa.Mui-error{color:var(--mui-palette-error-main)}.xb.Mui-error{color:var(--mui-palette-error-main)}.x0[multiple]{height:auto}.x0:not([multiple]) option,.x0:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x0.x0.x0{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x0.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x0::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x0:invalid{box-shadow:none}.x0::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x0::-webkit-input-placeholder{opacity:0!important}.x0:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x0:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x0:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xd>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.xg .MuiSwitch-input{left:-100%;width:300%}@media (forced-colors: active){.xj{box-sizing:border-box;border:1px solid ButtonBorder}}</style>
+```
+
+```tsx:AddTaskForm.tsx
+import { useState } from 'react';
+import Button from '@mui/material/Button';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Stack from '@mui/material/Stack';
+import Switch from '@mui/material/Switch';
+import TextField from '@mui/material/TextField';
+
+const assignees = ['Alex', 'Sam', 'Kim'];
+
+// 章のAddTaskFormを、名前が空の最初の状態で描いたもの。名前の欄はエラーの見た目になる
+export default function AddTaskForm() {
+  const [name, setName] = useState('');
+  const [assignee, setAssignee] = useState(assignees[0]);
+  const [done, setDone] = useState(false);
+  const nameError = name.trim() === '';
+
+  return (
+    <Stack component="form" spacing={2} sx={{ width: '100%', maxWidth: 360 }} onSubmit={(event) => event.preventDefault()}>
       <TextField id="task-name" label="Name" required value={name} onChange={(event) => setName(event.target.value)} error={nameError} helperText={nameError ? 'Enter a task name' : ' '} />
       <TextField id="task-assignee" label="Assignee" select value={assignee} onChange={(event) => setAssignee(event.target.value)}>
         {assignees.map((person) => (
@@ -410,265 +494,3 @@ Menuは`anchorEl`の要素を基準に出ます。押されたボタンの要素
 | tooltip | 1500 |
 
 値は変えられますが、公式は1つだけ変えることを勧めていません。1つを変えるなら、ほかもそろえて変える必要が出ると書いています。
-
-## タスクを消す前の確認と、消したあとの通知
-
-開閉の状態と消す対象のタスクを分けて持ち、閉じる動きの間も題の下の文が空にならないようにします。通知は一覧の側に置き、消した行と一緒にアンマウントされないようにします。一覧の部品の組み合わせは[一覧と表を作る](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-screens#%E4%B8%80%E8%A6%A7%E3%81%A8%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B)で扱います。
-
-```tsx
-import { useState } from 'react';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import Snackbar from '@mui/material/Snackbar';
-
-type Task = { id: string; name: string };
-
-export function TaskList({ initialTasks }: { initialTasks: Task[] }) {
-  const [tasks, setTasks] = useState(initialTasks);
-  const [target, setTarget] = useState<Task | null>(null);
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [noticeOpen, setNoticeOpen] = useState(false);
-
-  const askDelete = (task: Task) => {
-    setTarget(task);
-    setConfirmOpen(true);
-  };
-  const confirmDelete = () => {
-    if (target) setTasks((prev) => prev.filter((task) => task.id !== target.id));
-    setConfirmOpen(false);
-    setNoticeOpen(true);
-  };
-  const handleNoticeClose = (_event: unknown, reason?: string) => {
-    if (reason === 'clickaway') return; // ほかの場所を押しただけでは消さない
-    setNoticeOpen(false);
-  };
-
-  return (
-    <>
-      <List>
-        {tasks.map((task) => (
-          <ListItem key={task.id} divider secondaryAction={<Button onClick={() => askDelete(task)}>Delete</Button>}>
-            <ListItemText primary={task.name} />
-          </ListItem>
-        ))}
-      </List>
-      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}
-        aria-labelledby="delete-task-title" aria-describedby="delete-task-description">
-        <DialogTitle id="delete-task-title">Delete this task?</DialogTitle>
-        <DialogContent>
-          <DialogContentText id="delete-task-description">
-            {target?.name} will be removed from Tasks.
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setConfirmOpen(false)}>Cancel</Button>
-          <Button onClick={confirmDelete}>Delete</Button>
-        </DialogActions>
-      </Dialog>
-      <Snackbar open={noticeOpen} autoHideDuration={6000} onClose={handleNoticeClose} message="Task deleted" />
-    </>
-  );
-}
-```
-
-## つまずきやすい点
-
-- `onClose`で`open`を`false`にしないと、EscapeやBackdropを押しても閉じません。逆に`reason`を見ずに閉じると、Snackbarは画面のどこを押しても消えます
-- 無効のButtonに直接Tooltipを付けると、hoverしても出ません。`span`で包みます
-- 題の要素に`id`を付け忘れると、`aria-labelledby`が何も指さず、読み上げでダイアログの名前が出ません
-
-## 確かめ方
-
-- キーボードだけで、開く、Escapeで閉じる、Tabでダイアログの外に出ないことを確かめます。Modalはフォーカスを中にとどめます。スクリーンリーダーでは、開いたときに題が読まれることを確かめます
-- 通知が`autoHideDuration`の時間で消えること、画面のほかの場所を押しても消えないことを確かめます
-
-## MUI公式のページ
-
-- [Dialog](https://mui.com/material-ui/react-dialog/)
-- [Drawer](https://mui.com/material-ui/react-drawer/)
-- [Menu](https://mui.com/material-ui/react-menu/)
-- [Popover](https://mui.com/material-ui/react-popover/)
-- [Snackbar](https://mui.com/material-ui/react-snackbar/)
-- [Alert](https://mui.com/material-ui/react-alert/)
-- [Tooltip](https://mui.com/material-ui/react-tooltip/)
-- [Modal](https://mui.com/material-ui/react-modal/)
-- [z-index](https://mui.com/material-ui/customization/z-index/)
-- [Dialog API](https://mui.com/material-ui/api/dialog/)
-- [Menu API](https://mui.com/material-ui/api/menu/)
-- [Snackbar API](https://mui.com/material-ui/api/snackbar/)
-
-# 一覧と表を作る
-
-## 何を扱うか
-
-タスクのような項目を縦に並べる部品として、MUIにはListとTableがあります。この章では2つの使い分け、それぞれの部品の組み合わせ、並べ替えとページ送り、行が多いときの対処、読み込み中の表示を説明します。
-
-## ListとTableの使い分け
-
-| 部品 | 公式の説明 | 向いている場面 |
-| --- | --- | --- |
-| List | 文字や画像を縦に続けて並べる。項目は主な操作と補助の操作を持つ | 1件ずつ押して開く、選ぶ、横に操作のボタンを置く一覧 |
-| Table | データの集まりを、見比べやすく並べる。ネイティブの`<table>`の要素にほぼそのまま対応する | 同じ項目（列）を行ごとに見比べ、列で並べ替える一覧 |
-
-## Listの部品
-
-- `List`: 項目を包む。既定で`<ul>`になる
-- `ListItem`: 項目。既定で`<li>`になる。`secondaryAction`で行の末尾に操作を置ける
-- `ListItemButton`: 項目の中に置く、押せる要素。`selected`で選んだ状態の見た目になり、`href`を渡すと`<a>`になる
-- `ListItemIcon`、`ListItemAvatar`、`ListItemText`: 先頭のアイコン、アバター、文字。`ListItemText`は`primary`と`secondary`の2行を持てる。ほかに区切りの`Divider`と、入れ子の一覧の見出しの`ListSubheader`がある
-
-押せる行は、`ListItem`に`disablePadding`を付けて余白を外し、中に`ListItemButton`を置きます。`secondaryAction`に置いたボタンは、行とは別の押す対象になります。行そのものをチェックボックスとして使うときは、公式の例のように`ListItemButton`に`role="checkbox"`と`aria-checked`を付けます。次の例は行の区切りを`divider`で付けています。余白や背景などを行に足すときは、`.map()`の中にsxを書かず、`TaskRow`のような名前の付いたstyledの部品にします（[ループの中のsxは、名前の付いたstyledの部品にする](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/loop-sx-to-styled)）。
-
-```tsx
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-
-type Task = { id: string; name: string; progress: number; done: boolean };
-type Props = { tasks: Task[]; selectedId: string | null; onSelect: (id: string) => void };
-
-export function TaskList({ tasks, selectedId, onSelect }: Props) {
-  return (
-    <List>
-      {tasks.map((task) => (
-        <ListItem key={task.id} disablePadding divider>
-          <ListItemButton selected={task.id === selectedId} onClick={() => onSelect(task.id)}>
-            <ListItemText primary={task.name} secondary={task.done ? 'Done' : `${task.progress}%`} />
-          </ListItemButton>
-        </ListItem>
-      ))}
-    </List>
-  );
-}
-```
-
-## Tableの部品
-
-`TableContainer`（横にスクロールさせる外枠）、`Table`（`<table>`）、`TableHead`、`TableBody`、`TableFooter`、`TableRow`、`TableCell`を組み合わせます。`TableCell`は`TableHead`の中では`<th>`、`TableBody`の中では`<td>`になります。
-
-- 並べ替え: 列の見出しの`TableCell`に`TableSortLabel`を置きます。`active`は並べ替えに使っている列で`true`にし、`direction`は`'asc'`か`'desc'`です（既定は`'asc'`）。`TableSortLabel`は見出しの見た目と押す操作を受け持つ部品で、データの並べ替えは自分で書きます
-- ページ送り: `TablePagination`に`count`、`page`、`rowsPerPage`、`onPageChange`を渡します（どれも必須）。`rowsPerPageOptions`の既定は`[10, 25, 50, 100]`で、`{ value: -1, label: 'All' }`のように`-1`の値にラベルを付けて入れると、全件を出す選択肢になります。件数が分からないサーバー側のページ送りでは`count`に`-1`を渡します。公式の「Sorting & selecting」の例は、`TablePagination`を`Table`の外に置き、表を横にスクロールしてもページ送りが動かないようにしています
-- 見出しを固定する: `Table`に`stickyHeader`を付けると、行をスクロールしても列の見出しが残ります
-- 詰めて表示する: `Table`の`size`を`'small'`にします（既定は`'medium'`）
-- 行の見出し: 行を見分ける名前のセルは`component="th"`と`scope="row"`にします。スクリーンリーダーが行と見出しを結び付けて読みます
-- `Pagination`との違い: 公式は、無限読み込みを使わない一般の項目のページ送り（SEOが大事なブログなど）には`Pagination`、大量の表のデータには`TablePagination`を使うよう書いています。`Pagination`の`page`は1から、`TablePagination`の`page`は0から数えます
-
-## 行が多いとき
-
-公式は、仮想化（見えている行だけを描く）を性能の問題への対処として挙げています。Listにはreact-windowを使う例があり、合わないときはreact-virtuosoを検討するよう書かれています。Tableにはreact-virtuosoを使う例があります。どちらの例も200行を描き、それ以上も扱えると書かれています。また公式は、Tableが`<table>`の要素に近い作りなので機能の多いデータの表を作るのは難しいとし、大量の表形式のデータにはMUI XのData Gridを案内しています。構造の自由さは減りますが、機能が多くなります。
-
-## 読み込み中の表示
-
-| 部品 | 公式の説明 | 使う場面 |
-| --- | --- | --- |
-| Skeleton | データが届く前に、内容の形を仮に描く | 一覧や表のように、出てくる形が決まっているとき |
-| CircularProgress、LinearProgress | 処理が進んでいることを示す。長さが分かるときは`variant="determinate"`と`value`、分からないときは既定の不定の表示 | 保存や書き出しのような処理を待つとき |
-
-Skeletonは`variant="text"`（既定）のとき文字の大きさから高さを決め、`children`を渡すとその大きさに合わせます。Progressには`aria-label`か`aria-labelledby`で名前を付ける必要があります。公式は、1秒を超える待ちから読み込みの表示を出すとよいと書いています。
-
-## タスクの表の例
-
-並べ替え、ページ送り、見出しの固定、読み込み中のSkeletonを1つにまとめた例です。`TableContainer`の`maxHeight`は、見出しを固定するためにスクロールの範囲を決める1か所だけの指定なので、sxのままにしています（[1か所だけの調整はsxのまま残す](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/one-off-sx)）。
-
-```tsx
-import { useState, type ChangeEvent } from 'react';
-import Skeleton from '@mui/material/Skeleton';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TablePagination from '@mui/material/TablePagination';
-import TableRow from '@mui/material/TableRow';
-import TableSortLabel from '@mui/material/TableSortLabel';
-
-type Task = { id: string; name: string; progress: number; done: boolean };
-type SortKey = 'name' | 'progress';
-const COLUMNS: { key: SortKey; label: string }[] = [{ key: 'name', label: 'Task' }, { key: 'progress', label: 'Progress' }];
-
-export function TaskTable({ tasks, loading }: { tasks: Task[]; loading: boolean }) {
-  const [orderBy, setOrderBy] = useState<SortKey>('name');
-  const [order, setOrder] = useState<'asc' | 'desc'>('asc');
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-  const sortBy = (key: SortKey) => {
-    setOrder(orderBy === key && order === 'asc' ? 'desc' : 'asc');
-    setOrderBy(key);
-  };
-  const changeRowsPerPage = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setRowsPerPage(Number(event.target.value));
-    setPage(0);
-  };
-  const sign = order === 'asc' ? 1 : -1;
-  const visible = [...tasks]
-    .sort((a, b) => sign * (orderBy === 'name' ? a.name.localeCompare(b.name) : a.progress - b.progress))
-    .slice(page * rowsPerPage, (page + 1) * rowsPerPage);
-
-  return (
-    <>
-      <TableContainer sx={{ maxHeight: 440 }}>
-        <Table stickyHeader size="small">
-          <TableHead>
-            <TableRow>
-              {COLUMNS.map((column) => (
-                <TableCell key={column.key}>
-                  <TableSortLabel active={orderBy === column.key} direction={orderBy === column.key ? order : 'asc'} onClick={() => sortBy(column.key)}>
-                    {column.label}
-                  </TableSortLabel>
-                </TableCell>
-              ))}
-              <TableCell>Status</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {loading
-              ? [0, 1, 2].map((i) => <TableRow key={i}><TableCell colSpan={3}><Skeleton /></TableCell></TableRow>)
-              : visible.map((task) => (
-                  <TableRow key={task.id}>
-                    <TableCell component="th" scope="row">{task.name}</TableCell>
-                    <TableCell>{task.progress}%</TableCell>
-                    <TableCell>{task.done ? 'Done' : 'In progress'}</TableCell>
-                  </TableRow>
-                ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-      <TablePagination component="div" count={tasks.length} page={page} rowsPerPage={rowsPerPage}
-        rowsPerPageOptions={[10, 25]} onPageChange={(_event, next) => setPage(next)} onRowsPerPageChange={changeRowsPerPage} />
-    </>
-  );
-}
-```
-
-## つまずきやすい点
-
-- `Pagination`と同じつもりで`TablePagination`の`page`を1から数えると、表示が1ページずれます。`TablePagination`は0から数えます
-- `TableSortLabel`を置いただけでは行の順は変わりません。`active`と`direction`に合わせて、データを自分で並べ替えます
-- 押せる行を作るときは、`ListItem`の中に`ListItemButton`を置きます。`selected`や`href`は`ListItemButton`のpropsです
-- 行の見た目を`.map()`の中のsxで書くと、件数ぶん同じ指定が並びます。名前の付いたstyledの部品にします
-
-## 確かめ方
-
-- キーボードだけで、行を選ぶ、列の見出しで並べ替える、ページを送ることを確かめます。スクリーンリーダーで、行の見出しのセルと列の見出しが読まれることを確かめます
-
-## MUI公式のページ
-
-- [Lists](https://mui.com/material-ui/react-list/)
-- [Table](https://mui.com/material-ui/react-table/)
-- [Pagination](https://mui.com/material-ui/react-pagination/)
-- [Skeleton](https://mui.com/material-ui/react-skeleton/)
-- [Progress](https://mui.com/material-ui/react-progress/)
-- [ListItem API](https://mui.com/material-ui/api/list-item/)
-- [ListItemButton API](https://mui.com/material-ui/api/list-item-button/)
-- [ListItemText API](https://mui.com/material-ui/api/list-item-text/)
-- [Table API](https://mui.com/material-ui/api/table/)
-- [TableSortLabel API](https://mui.com/material-ui/api/table-sort-label/)
-- [TablePagination API](https://mui.com/material-ui/api/table-pagination/)

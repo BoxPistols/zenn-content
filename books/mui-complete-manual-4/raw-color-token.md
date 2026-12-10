@@ -59,6 +59,59 @@ mui-migrateが自動で直すのは、置き換え先が決まっているもの
 <ListItem sx={{ '&:hover': { bgcolor: 'action.hover' } }} />
 ```
 
+```html-embed
+<div class="mui-demo"><div class="x0"><div class="x1" data-theme="light"><code class="x2">light / Anti-pattern: bgcolor: '#f5f7fa'</code><ul class="x3"><li class="x4">Write the release notes</li><li class="x5">Review the pull request (hover)</li><li class="x4">Fix the login bug</li></ul></div><div class="x1" data-theme="light"><code class="x2">light / Correct: bgcolor: 'action.hover'</code><ul class="x3"><li class="x4">Write the release notes</li><li class="x6">Review the pull request (hover)</li><li class="x4">Fix the login bug</li></ul></div><div class="x1" data-theme="dark"><code class="x2">dark / Anti-pattern: bgcolor: '#f5f7fa'</code><ul class="x3"><li class="x4">Write the release notes</li><li class="x5">Review the pull request (hover)</li><li class="x4">Fix the login bug</li></ul></div><div class="x1" data-theme="dark"><code class="x2">dark / Correct: bgcolor: 'action.hover'</code><ul class="x3"><li class="x4">Write the release notes</li><li class="x6">Review the pull request (hover)</li><li class="x4">Fix the login bug</li></ul></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-hover:rgba(0,0,0,0.04);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-hover:rgba(255,255,255,0.08);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x1{padding:calc(1.5 * var(--mui-spacing));border-radius:var(--mui-shape-borderRadius);border:1px solid;border-color:var(--mui-palette-divider);background-color:var(--mui-palette-background-default);color:var(--mui-palette-text-primary)}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;margin-bottom:var(--mui-spacing);font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x3{list-style:none;margin:0;padding:0;position:relative}.x4,.x5,.x6{display:flex;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.x5{background-color:#f5f7fa}.x6{background-color:var(--mui-palette-action-hover)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```
+
+```tsx:HoverColor.tsx
+import Box from '@mui/material/Box';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import Typography from '@mui/material/Typography';
+import type { SxProps, Theme } from '@mui/material/styles';
+
+// 見本は動かないので、2行めはポインターを乗せたときの面の色を最初から当てて描く
+const ROWS = [
+  { id: '1', name: 'Write the release notes', hovered: false },
+  { id: '2', name: 'Review the pull request (hover)', hovered: true },
+  { id: '3', name: 'Fix the login bug', hovered: false },
+];
+
+const COLUMNS: { label: string; hover: SxProps<Theme> }[] = [
+  { label: "Anti-pattern: bgcolor: '#f5f7fa'", hover: { bgcolor: '#f5f7fa' } },
+  { label: "Correct: bgcolor: 'action.hover'", hover: { bgcolor: 'action.hover' } },
+];
+
+// この見本の外側のテーマはcssVariables: { colorSchemeSelector: 'data-theme' }。
+// data-theme="light"とdata-theme="dark"を付けた箱の中は、それぞれの配色の変数で描かれる
+export default function HoverColor() {
+  return (
+    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+      {(['light', 'dark'] as const).flatMap((scheme) =>
+        COLUMNS.map((column) => (
+          <Box
+            key={`${scheme}-${column.label}`}
+            data-theme={scheme}
+            sx={{ p: 1.5, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: 'background.default', color: 'text.primary' }}
+          >
+            <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
+              {scheme} / {column.label}
+            </Typography>
+            <List disablePadding>
+              {ROWS.map((row) => (
+                <ListItem key={row.id} sx={row.hovered ? column.hover : undefined}>
+                  {row.name}
+                </ListItem>
+              ))}
+            </List>
+          </Box>
+        )),
+      )}
+    </Box>
+  );
+}
+```
+
 ## 確かめ方
 
 ライトとダークの両方で画面を見ます。`npm run compare`（手順は[はじめに](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/choosing)の「見た目が変わっていないか確かめる」）はライトとダークの両方を撮ります。

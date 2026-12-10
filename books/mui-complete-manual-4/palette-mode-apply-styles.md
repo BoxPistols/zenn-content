@@ -51,6 +51,49 @@ const Panel = styled(Paper)(({ theme }) => ({
 
 ダークの`#1c2320`は直書きの色のままです。どのテーマの色に当てるかは人が決めます（「直書きの色はテーマの色にする」を参照）。
 
+```html-embed
+<div class="mui-demo"><div class="x0"><div class="x1" data-theme="dark"><code class="x2">Dark / palette.mode branch</code><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><p class="x4">Review the pull request</p></div></div><div class="x1" data-theme="dark"><code class="x2">Dark / theme.applyStyles</code><div class="x5" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><p class="x4">Review the pull request</p></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x1{padding:calc(2 * var(--mui-spacing));border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-default);color:var(--mui-palette-text-primary)}.x2,.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;margin-bottom:calc(1.5 * var(--mui-spacing));font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x4{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x3,.x5{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);padding:calc(2 * var(--mui-spacing))}.x3{background-color:#ffffff}.x5{background-color:var(--mui-palette-common-white)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:where([data-theme="dark"]) .x5{background-color:#1c2320}</style>
+```
+
+```tsx:DarkPanel.tsx
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+
+// この見本の外側のテーマはcssVariables: { colorSchemeSelector: 'data-theme' }（CSS変数のテーマ）。
+// data-theme="dark"を付けた箱の中はダークの変数で描かれるが、JavaScriptから見えるpalette.modeは'light'のまま
+export default function DarkPanel() {
+  return (
+    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+      <Box data-theme="dark" sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
+        <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
+          Dark / palette.mode branch
+        </Typography>
+        {/* palette.modeが'light'のままなので'#ffffff'が当たり、ダークの白い文字が読めない */}
+        <Paper sx={{ p: 2, bgcolor: (t) => (t.palette.mode === 'dark' ? '#1c2320' : '#ffffff') }}>
+          <Typography variant="body2">Review the pull request</Typography>
+        </Paper>
+      </Box>
+      <Box data-theme="dark" sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
+        <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
+          Dark / theme.applyStyles
+        </Typography>
+        <Paper
+          sx={[
+            // 明るいときの見た目
+            { p: 2, bgcolor: 'common.white' },
+            // ダークのときだけ上書きする見た目
+            (theme) => theme.applyStyles('dark', { bgcolor: '#1c2320' }),
+          ]}
+        >
+          <Typography variant="body2">Review the pull request</Typography>
+        </Paper>
+      </Box>
+    </Box>
+  );
+}
+```
+
 ## 確かめ方
 
 `npm run compare`（手順は[はじめに](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/choosing)の「見た目が変わっていないか確かめる」）では、この直しをした手順のダークだけに差が出ます。これは直したことによる「意図した差」で、画面でも分けて表示します。ダークで文字が読めるようになったことを画面で確かめてください。

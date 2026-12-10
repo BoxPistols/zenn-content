@@ -43,6 +43,47 @@ Gridは列を数えて並べる部品です。公式のページには次のこ�
 
 行をまたぐ配置と、子を空いた場所へ自動で置く機能はありません。公式は、それが要るならCSS Gridを使うよう勧めています。
 
+```html-embed
+<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3"><code class="x4">size=6</code></div></div><div class="x2"><div class="x3"><code class="x4">size=6</code></div></div><div class="x5"><div class="x3"><code class="x4">size=4</code></div></div><div class="x5"><div class="x3"><code class="x4">size=4</code></div></div><div class="x5"><div class="x3"><code class="x4">size=4</code></div></div><div class="x6"><div class="x3"><code class="x4">size="auto"</code></div></div><div class="x7"><div class="x3"><code class="x4">size="grow"</code></div></div><div class="x8"><div class="x3"><code class="x4">size=3 offset=3</code></div></div><div class="x9"><div class="x3"><code class="x4">offset="auto"</code></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{width:100%}.x2,.x5,.x8,.x9{flex-grow:0;flex-basis:auto}.x2{width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x5{width:calc(100% * 4 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 4) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x8,.x9{width:calc(100% * 3 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 3) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x8{margin-left:calc(100% * 3 / var(--Grid-parent-columns) + var(--Grid-parent-columnSpacing) * 3 / var(--Grid-parent-columns))}.x9{margin-left:auto}.x3{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));padding-top:var(--mui-spacing);padding-bottom:var(--mui-spacing)}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:12px}.x6{flex-basis:auto;flex-grow:0;flex-shrink:0;max-width:none;width:auto;min-width:0;box-sizing:border-box}.x7{flex-basis:0;flex-grow:1;max-width:100%;min-width:0;box-sizing:border-box}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```
+
+```tsx:GridSizes.tsx
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import type { ReactNode } from 'react';
+
+function Cell({ children }: { children: ReactNode }) {
+  return (
+    <Paper variant="outlined" sx={{ px: 1.5, py: 1 }}>
+      <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12 }}>
+        {children}
+      </Typography>
+    </Paper>
+  );
+}
+
+// 12列を、sizeとoffsetで分ける
+export default function GridSizes() {
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Grid container spacing={2}>
+        <Grid size={6}><Cell>size=6</Cell></Grid>
+        <Grid size={6}><Cell>size=6</Cell></Grid>
+        <Grid size={4}><Cell>size=4</Cell></Grid>
+        <Grid size={4}><Cell>size=4</Cell></Grid>
+        <Grid size={4}><Cell>size=4</Cell></Grid>
+        <Grid size="auto"><Cell>size=&quot;auto&quot;</Cell></Grid>
+        <Grid size="grow"><Cell>size=&quot;grow&quot;</Cell></Grid>
+        <Grid size={3} offset={3}><Cell>size=3 offset=3</Cell></Grid>
+        <Grid size={3} offset="auto"><Cell>offset=&quot;auto&quot;</Cell></Grid>
+      </Grid>
+    </Box>
+  );
+}
+```
+
 ### 古い書き方との違い
 
 v7で、古いGridは`GridLegacy`という名前になり、非推奨になりました。今の`Grid`へ移るときの違いは次のとおりです。
@@ -103,6 +144,80 @@ function TaskRow({ task }: { task: Task }) {
 }
 
 export function TaskList({ tasks }: { tasks: Task[] }) {
+  const doneCount = tasks.filter((task) => task.done).length;
+  const summaries = [
+    { label: 'Tasks', value: tasks.length },
+    { label: 'In progress', value: tasks.length - doneCount },
+    { label: 'Done', value: doneCount },
+  ];
+
+  return (
+    <Container maxWidth="md">
+      <Stack spacing={3}>
+        <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <Typography variant="h5" component="h1">Tasks</Typography>
+          <Button variant="contained">Add task</Button>
+        </Stack>
+        <Grid container spacing={2}>
+          {summaries.map((summary) => (
+            <Grid key={summary.label} size={4}>
+              <SummaryCard>
+                <Typography variant="overline">{summary.label}</Typography>
+                <Typography variant="h4">{summary.value}</Typography>
+              </SummaryCard>
+            </Grid>
+          ))}
+        </Grid>
+        <Box component="section" aria-label="Task list">
+          <Stack spacing={1} divider={<Divider />}>
+            {tasks.map((task) => (
+              <TaskRow key={task.id} task={task} />
+            ))}
+          </Stack>
+        </Box>
+      </Stack>
+    </Container>
+  );
+}
+```
+
+```html-embed
+<div class="mui-demo"><div class="x2"><div class="x3"><div class="x4"><h1 class="x5">Tasks</h1><span class="x0" role="button" style="text-align: center;">Add task</span></div><div class="x1"><div class="x6"><div class="x7" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><span class="x8">Tasks</span><h4 class="x9">3</h4></div></div><div class="x6"><div class="x7" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><span class="x8">In progress</span><h4 class="x9">2</h4></div></div><div class="x6"><div class="x7" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><span class="x8">Done</span><h4 class="x9">1</h4></div></div></div><section aria-label="Task list"><div class="xa"><div class="xb"><p class="xc">Write the release notes</p><p class="xd">40%</p></div><hr class="xe"><div class="xb"><p class="xc">Review the pull request</p><p class="xd">Done</p></div><hr class="xe"><div class="xb"><p class="xc">Fix the login bug</p><p class="xd">10%</p></div></div></section></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.x1{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:100%;margin-left:auto;box-sizing:border-box;margin-right:auto;padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing))}.x3,.xa,.xb,.x4{display:flex}.x3,.xa{flex-direction:column}.xb,.x4{flex-direction:row}.x4{justify-content:space-between;align-items:center}.x5,.x8,.x9,.xc,.xd,.xe{margin:0}.x5,.x8,.x9,.xc,.xd{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x5{font-size:1.5rem;line-height:1.334;letter-spacing:0em}.x8{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase}.x9{font-size:2.125rem;line-height:1.235;letter-spacing:0.00735em}.xc{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.xd{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.xe{flex-shrink:0;border-width:0;border-style:solid;border-color:var(--mui-palette-divider);border-bottom-width:thin}.x6{flex-grow:0;flex-basis:auto;width:calc(100% * 4 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 4) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x7{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);padding:calc(2 * var(--mui-spacing))}.x1 > *{--Grid-parent-columns:12}.x1 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:600px){.x2{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (min-width:900px){.x2{max-width:900px}}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:calc(3 * var(--mui-spacing))}.x4>:not(style):not(style){margin:0}.x4>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}.xa>:not(style):not(style){margin:0}.xa>:not(style)~:not(style){margin-top:var(--mui-spacing)}.xb>:not(style):not(style){margin:0}.xb>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}</style>
+```
+
+```tsx:TaskListScreen.tsx
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Container from '@mui/material/Container';
+import Divider from '@mui/material/Divider';
+import Grid from '@mui/material/Grid';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+type Task = { id: string; name: string; progress: number; done: boolean };
+
+const tasks: Task[] = [
+  { id: '1', name: 'Write the release notes', progress: 40, done: false },
+  { id: '2', name: 'Review the pull request', progress: 100, done: true },
+  { id: '3', name: 'Fix the login bug', progress: 10, done: false },
+];
+
+// 集計のカードは3つ並ぶので、余白はstyledの部品に持たせる
+const SummaryCard = styled(Paper)(({ theme }) => ({ padding: theme.spacing(2) }));
+
+function TaskRow({ task }: { task: Task }) {
+  return (
+    <Stack direction="row" spacing={2}>
+      <Typography variant="body1">{task.name}</Typography>
+      <Typography variant="body2">{task.done ? 'Done' : `${task.progress}%`}</Typography>
+    </Stack>
+  );
+}
+
+// 章のTaskListに、3件のタスクを渡して描いたもの
+export default function TaskListScreen() {
   const doneCount = tasks.filter((task) => task.done).length;
   const summaries = [
     { label: 'Tasks', value: tasks.length },
@@ -294,6 +409,61 @@ export const TaskRowBody = styled('div')(({ theme }) => ({
   // TaskPanelの幅が600px以上なら横に並べる
   [theme.containerQueries.up('sm')]: { flexDirection: 'row' },
 }));
+```
+
+```html-embed
+<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">TaskPanel 660px</code><div class="x3"><section class="x4"><div class="x5"><p class="x6">Review the pull request</p><p class="x7">Due tomorrow</p><div><div class="x8"><span class="x9">In progress</span></div></div></div></section></div></div><div class="xa"><code class="x2">TaskPanel 260px</code><div class="x3"><section class="x4"><div class="x5"><p class="x6">Review the pull request</p><p class="x7">Due tomorrow</p><div><div class="x8"><span class="x9">In progress</span></div></div></div></section></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x5{display:flex;flex-direction:column}.x0{width:100%}.x5{gap:var(--mui-spacing)}.x1{width:660px;max-width:100%}.x2,.x6,.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2,.x6{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x2{display:block;margin-bottom:calc(0.5 * var(--mui-spacing));font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x6{flex:1}.x7{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}.x3{padding:calc(1.5 * var(--mui-spacing));border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius)}.x4{container-type:inline-size}.x8{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;height:24px}.x9{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:8px;padding-right:8px}.xa{width:260px;max-width:100%}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}@container (min-width:600px){.x5{flex-direction:row}}</style>
+```
+
+```tsx:ContainerQuery.tsx
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// 祖先のどれかにcontainer-typeが要る
+const TaskPanel = styled('section')({ containerType: 'inline-size' });
+
+const TaskRowBody = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(1),
+  // TaskPanelの幅が600px以上なら横に並べる
+  [theme.containerQueries.up('sm')]: { flexDirection: 'row' },
+}));
+
+function Row() {
+  return (
+    <TaskRowBody>
+      <Typography variant="body1" sx={{ flex: 1 }}>Review the pull request</Typography>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>Due tomorrow</Typography>
+      <Box>
+        <Chip label="In progress" size="small" />
+      </Box>
+    </TaskRowBody>
+  );
+}
+
+// 同じ部品を、幅660pxの入れ物と幅260pxの入れ物に置く。切り替えるのは画面の幅でなく入れ物の幅
+export default function ContainerQuery() {
+  return (
+    <Stack spacing={2} sx={{ width: '100%' }}>
+      {[660, 260].map((width) => (
+        <Box key={width} sx={{ width, maxWidth: '100%' }}>
+          <Typography component="code" sx={{ display: 'block', mb: 0.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
+            TaskPanel {width}px
+          </Typography>
+          <Box sx={{ p: 1.5, border: 1, borderColor: 'divider', borderRadius: 1 }}>
+            <TaskPanel>
+              <Row />
+            </TaskPanel>
+          </Box>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
 ```
 
 `theme.containerQueries.up('sm')`は`@container (min-width: 600px)`になります。名前を付けた入れ物を指すときは`theme.containerQueries('sidebar').up('500px')`と書き、`@container sidebar (min-width: 500px)`になります。`sx`では、テーマを参照せずに`@<幅>`か`@<幅>/<名前>`と書けます。`<Box sx={{ p: { '@': 1, '@sm': 2 } }}>`は、入れ物の幅が600px以上で余白を広げます。
