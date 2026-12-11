@@ -3,7 +3,7 @@ title: "MaxとUltraに付く月次のAPIクレジットを、GitHubのPRレビ�
 emoji: "🧾"
 type: "tech"
 topics: ["claude", "claudecode", "githubactions", "個人開発", "ai"]
-published: false
+published: true
 ---
 
 ## これは何か
