@@ -51,6 +51,10 @@ Sebastian Markbageが[指摘したように](https://2014.jsconf.eu/speakers/seb
 
 `disableRipple` propは、[`MenuItem`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-menus-3#menuitem-api) > [`ListItem`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-lists-4#listitem-api) > [`ButtonBase`](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-7#buttonbase-api)の順に渡っていきます。
 
+:::message
+【この本の注釈】補足：v9.6.0のMenuItemは、ListItemを通らず、ButtonBaseを直接のルート要素にしています。`disableRipple`は、MenuItemからButtonBaseへ渡ります（根拠：MUI v9.6.0のMenuItemの実装）。
+:::
+
 ### ネイティブのプロパティ（Native properties）
 
 [`className`](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-customize#%E3%82%AF%E3%83%A9%E3%82%B9%E5%90%8D%E3%81%A7%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%82%92%E4%B8%8A%E6%9B%B8%E3%81%8D%E3%81%99%E3%82%8B%EF%BC%88overriding-styles-with-class-names%EF%BC%89)のように、DOMがサポートするネイティブのプロパティはドキュメントに書かないようにしています。

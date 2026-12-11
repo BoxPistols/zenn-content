@@ -408,7 +408,7 @@ export default function ConfirmAndNotice() {
 
 - `onClose`で`open`を`false`にしないと、EscapeやBackdropを押しても閉じません。逆に`reason`を見ずに閉じると、Snackbarは画面のどこを押しても消えます
 - 無効のButtonに直接Tooltipを付けると、hoverしても出ません。`span`で包みます
-- 題の要素に`id`を付け忘れると、`aria-labelledby`が何も指さず、読み上げでダイアログの名前が出ません
+- 題にDialogTitle以外の要素を使うときは、その要素に`id`を付けます。付け忘れると、`aria-labelledby`が何も指さず、読み上げでダイアログの名前が出ません。DialogTitleは、Dialogの`aria-labelledby`の値を自分の`id`に使うので、`id`を書かなくても結び付きます
 
 ## 確かめ方
 
@@ -523,9 +523,3 @@ export default function SelectableList() {
 - 詰めて表示する: `Table`の`size`を`'small'`にします（既定は`'medium'`）
 - 行の見出し: 行を見分ける名前のセルは`component="th"`と`scope="row"`にします。スクリーンリーダーが行と見出しを結び付けて読みます
 - `Pagination`との違い: 公式は、無限読み込みを使わない一般の項目のページ送り（SEOが大事なブログなど）には`Pagination`、大量の表のデータには`TablePagination`を使うよう書いています。`Pagination`の`page`は1から、`TablePagination`の`page`は0から数えます
-
-## 行が多いとき
-
-公式は、仮想化（見えている行だけを描く）を性能の問題への対処として挙げています。Listにはreact-windowを使う例があり、合わないときはreact-virtuosoを検討するよう書かれています。Tableにはreact-virtuosoを使う例があります。どちらの例も200行を描き、それ以上も扱えると書かれています。
-
-また公式は、Tableが`<table>`の要素に近い作りなので機能の多いデータの表を作るのは難しいとし、大量の表形式のデータにはMUI XのData Gridを案内しています。構造の自由さは減りますが、機能が多くなります。
