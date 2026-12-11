@@ -230,21 +230,21 @@ const theme = createTheme({
 
 #### @mui/material
 
-- [Accordion](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-accordion-5#accordion-api) - `HTMLDivElement`
-- [Alert](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-alert-3#alert-api) - `HTMLDivElement`
-- [Avatar](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-data-display-5#avatar-api) - `HTMLDivElement`
-- [ButtonGroup](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-7#buttongroup-api) - `HTMLDivElement`
-- [Card](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-cards-2#card-api) - `HTMLDivElement`
-- [Dialog](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-dialogs-3#dialog-api) - `HTMLDivElement`
-- [ImageList](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-image-list-6#imagelist-api) - `HTMLUListElement`
-- [List](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-lists-4#list-api) - `HTMLUListElement`
-- [Tab](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-tabs-3#tab-api) - `HTMLDivElement`
-- [Tabs](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-tabs-4#tabs-api) - `HTMLDivElement`
-- [ToggleButton](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-7#togglebutton-api) - `HTMLButtonElement`
+- [Accordion](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-accordion-2#accordion-api) - `HTMLDivElement`
+- [Alert](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-alert-2#alert-api) - `HTMLDivElement`
+- [Avatar](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-data-display-2#avatar-api) - `HTMLDivElement`
+- [ButtonGroup](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-3#buttongroup-api) - `HTMLDivElement`
+- [Card](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-cards#card-api) - `HTMLDivElement`
+- [Dialog](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-dialogs-2#dialog-api) - `HTMLDivElement`
+- [ImageList](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-image-list-2#imagelist-api) - `HTMLUListElement`
+- [List](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-lists#list-api) - `HTMLUListElement`
+- [Tab](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-tabs-2#tab-api) - `HTMLDivElement`
+- [Tabs](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-tabs-2#tabs-api) - `HTMLDivElement`
+- [ToggleButton](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-buttons-3#togglebutton-api) - `HTMLButtonElement`
 
 #### @mui/lab
 
-- [Timeline](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-image-list-6#timeline-api) - `HTMLUListElement`
+- [Timeline](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-image-list-2#timeline-api) - `HTMLUListElement`
 
 ## スタイルのライブラリ（Style library）
 

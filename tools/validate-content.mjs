@@ -133,7 +133,8 @@ function validateBody(file, text) {
   const proseText = prose.join("\n");
 
   for (const m of proseText.matchAll(/!\[[^\]]*\]\((\/images\/[^)]+)\)/g)) {
-    const p = m[1].replace(/^\//, "");
+    // Zennは、URLの後ろに「 =250x」と書いて画像の幅を指定できる。ファイルの場所からは除く
+    const p = m[1].replace(/^\//, "").replace(/\s+=\d*x\d*$/, "");
     if (!existsSync(p)) err(file, `画像が存在しません: ${m[1]}`);
   }
   for (const m of proseText.matchAll(/!\[[^\]]*\]\(([^)]*(?:スクショ|URL_\d|TODO)[^)]*)\)/g)) {

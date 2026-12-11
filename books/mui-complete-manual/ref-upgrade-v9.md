@@ -189,7 +189,7 @@ APIの主な違いは次のとおりです。
 
 `Grid`コンポーネントは、`direction="column"`と`direction="column-reverse"`を受け付けなくなりました。これらの値は以前のバージョンでも実際には対応しておらず、今回TypeScriptの型とpropの検証から削除されました。
 
-`Grid`は、レイアウトを行ではなく列に分けるためのものです。縦に積み重ねるには、代わりに[`Stack`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout-3#%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF%EF%BC%88stack%EF%BC%89)コンポーネントを使ってください（必要であれば`Grid`のアイテムの中で使います）。詳しくは[Gridの列方向の制限](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout-3#%E5%88%97%E3%81%AE%E6%96%B9%E5%90%91%EF%BC%88column-direction%EF%BC%89)を見てください。
+`Grid`は、レイアウトを行ではなく列に分けるためのものです。縦に積み重ねるには、代わりに[`Stack`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout-2#%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF%EF%BC%88stack%EF%BC%89)コンポーネントを使ってください（必要であれば`Grid`のアイテムの中で使います）。詳しくは[Gridの列方向の制限](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-layout#%E5%88%97%E3%81%AE%E6%96%B9%E5%90%91%EF%BC%88column-direction%EF%BC%89)を見てください。
 
 ```diff
 -import Grid from '@mui/material/Grid';

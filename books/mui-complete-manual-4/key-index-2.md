@@ -1,148 +1,6 @@
 ---
-title: "テーマのキー：全キーの索引（2/3）"
+title: "テーマのキー：全キーの索引（2/2）font（14個）"
 ---
-
-| キー | 既定値 | 説明のある章 |
-|---|---|---|
-| `palette.Chip.defaultBorder` | `var(--mui-palette-grey-400, #bdbdbd)`（ダーク: `var(--mui-palette-grey-700, #616161)`） | [部品ごとの色（AlertからInputまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-1#palette.chip.defaultborder) |
-| `palette.Chip.defaultAvatarColor` | `var(--mui-palette-common-black, #000)`（ダーク: `var(--mui-palette-common-white, #fff)`） | [部品ごとの色（AlertからInputまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-1#palette.chip.defaultavatarcolor) |
-| `palette.Chip.defaultIconColor` | `var(--mui-palette-grey-700, #616161)`（ダーク: `var(--mui-palette-grey-300, #e0e0e0)`） | [部品ごとの色（AlertからInputまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-1#palette.chip.defaulticoncolor) |
-| `palette.FilledInput.bg` | `rgba(0, 0, 0, 0.06)`（ダーク: `rgba(255, 255, 255, 0.09)`） | [部品ごとの色（AlertからInputまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-1#palette.filledinput.bg) |
-| `palette.FilledInput.hoverBg` | `rgba(0, 0, 0, 0.09)`（ダーク: `rgba(255, 255, 255, 0.13)`） | [部品ごとの色（AlertからInputまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-1#palette.filledinput.hoverbg) |
-| `palette.FilledInput.disabledBg` | `rgba(0, 0, 0, 0.12)`（ダーク: `rgba(255, 255, 255, 0.12)`） | [部品ごとの色（AlertからInputまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-1#palette.filledinput.disabledbg) |
-| `palette.Input.autofillWebkitBoxShadow` | `none`（ダーク: `0 0 0 100px #266798 inset`） | [部品ごとの色（AlertからInputまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-1#palette.input.autofillwebkitboxshadow) |
-| `palette.LinearProgress.primaryBg` | `rgb(167, 202, 237)`（ダーク: `rgb(72, 101, 124)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.linearprogress.primarybg) |
-| `palette.LinearProgress.secondaryBg` | `rgb(217, 172, 224)`（ダーク: `rgb(103, 73, 108)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.linearprogress.secondarybg) |
-| `palette.LinearProgress.errorBg` | `rgb(238, 175, 175)`（ダーク: `rgb(122, 33, 27)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.linearprogress.errorbg) |
-| `palette.LinearProgress.infoBg` | `rgb(158, 209, 237)`（ダーク: `rgb(20, 91, 123)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.linearprogress.infobg) |
-| `palette.LinearProgress.successBg` | `rgb(175, 205, 177)`（ダーク: `rgb(51, 93, 53)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.linearprogress.successbg) |
-| `palette.LinearProgress.warningBg` | `rgb(248, 199, 158)`（ダーク: `rgb(127, 83, 19)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.linearprogress.warningbg) |
-| `palette.Skeleton.bg` | `rgba(var(--mui-palette-text-primaryChannel,…`（ダーク: `rgba(var(--mui-palette-text-primaryChannel,…`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.skeleton.bg) |
-| `palette.Slider.primaryTrack` | `rgb(167, 202, 237)`（ダーク: `rgb(72, 101, 124)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.slider.primarytrack) |
-| `palette.Slider.secondaryTrack` | `rgb(217, 172, 224)`（ダーク: `rgb(103, 73, 108)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.slider.secondarytrack) |
-| `palette.Slider.errorTrack` | `rgb(238, 175, 175)`（ダーク: `rgb(122, 33, 27)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.slider.errortrack) |
-| `palette.Slider.infoTrack` | `rgb(158, 209, 237)`（ダーク: `rgb(20, 91, 123)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.slider.infotrack) |
-| `palette.Slider.successTrack` | `rgb(175, 205, 177)`（ダーク: `rgb(51, 93, 53)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.slider.successtrack) |
-| `palette.Slider.warningTrack` | `rgb(248, 199, 158)`（ダーク: `rgb(127, 83, 19)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.slider.warningtrack) |
-| `palette.SnackbarContent.bg` | `rgb(50, 50, 50)`（ダーク: `rgb(250, 250, 250)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.snackbarcontent.bg) |
-| `palette.SnackbarContent.color` | `#fff`（ダーク: `rgba(0, 0, 0, 0.87)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.snackbarcontent.color) |
-| `palette.SpeedDialAction.fabHoverBg` | `rgb(216, 216, 216)`（ダーク: `rgb(53, 53, 53)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.speeddialaction.fabhoverbg) |
-| `palette.StepConnector.border` | `var(--mui-palette-grey-400, #bdbdbd)`（ダーク: `var(--mui-palette-grey-600, #757575)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.stepconnector.border) |
-| `palette.StepContent.border` | `var(--mui-palette-grey-400, #bdbdbd)`（ダーク: `var(--mui-palette-grey-600, #757575)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.stepcontent.border) |
-| `palette.Switch.defaultColor` | `var(--mui-palette-common-white, #fff)`（ダーク: `var(--mui-palette-grey-300, #e0e0e0)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.switch.defaultcolor) |
-| `palette.Switch.defaultDisabledColor` | `var(--mui-palette-grey-100, #f5f5f5)`（ダーク: `var(--mui-palette-grey-600, #757575)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.switch.defaultdisabledcolor) |
-| `palette.Switch.primaryDisabledColor` | `rgb(167, 202, 237)`（ダーク: `rgb(64, 90, 112)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.switch.primarydisabledcolor) |
-| `palette.Switch.secondaryDisabledColor` | `rgb(217, 172, 224)`（ダーク: `rgb(92, 66, 97)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.switch.secondarydisabledcolor) |
-| `palette.Switch.errorDisabledColor` | `rgb(238, 175, 175)`（ダーク: `rgb(109, 30, 24)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.switch.errordisabledcolor) |
-
-| キー | 既定値 | 説明のある章 |
-|---|---|---|
-| `palette.Switch.infoDisabledColor` | `rgb(158, 209, 237)`（ダーク: `rgb(18, 81, 110)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.switch.infodisabledcolor) |
-| `palette.Switch.successDisabledColor` | `rgb(175, 205, 177)`（ダーク: `rgb(45, 84, 47)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.switch.successdisabledcolor) |
-| `palette.Switch.warningDisabledColor` | `rgb(248, 199, 158)`（ダーク: `rgb(114, 75, 17)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.switch.warningdisabledcolor) |
-| `palette.TableCell.border` | `rgba(224, 224, 224, 1)`（ダーク: `rgba(81, 81, 81, 1)`） | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.tablecell.border) |
-| `palette.Tooltip.bg` | `rgba(97, 97, 97, 0.92)` | [部品ごとの色（LinearProgressからTooltipまで）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-tokens-2#palette.tooltip.bg) |
-| `palette.dividerChannel` | `0 0 0`（ダーク: `255 255 255`） | [palette.backgroundとpalette.divider](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-palette-background#palette.dividerchannel) |
-
-## opacity（4個）
-
-| キー | 既定値 | 説明のある章 |
-|---|---|---|
-| `opacity.inputPlaceholder` | `0.42`（ダーク: `0.5`） | [colorSchemes・opacity・overlays](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-color-schemes#opacity.inputplaceholder) |
-| `opacity.inputUnderline` | `0.42`（ダーク: `0.7`） | [colorSchemes・opacity・overlays](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-color-schemes#opacity.inputunderline) |
-| `opacity.switchTrackDisabled` | `0.12`（ダーク: `0.2`） | [colorSchemes・opacity・overlays](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-color-schemes#opacity.switchtrackdisabled) |
-| `opacity.switchTrack` | `0.38`（ダーク: `0.3`） | [colorSchemes・opacity・overlays](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-color-schemes#opacity.switchtrack) |
-
-## typography（80個）
-
-| キー | 既定値 | 説明のある章 |
-|---|---|---|
-| `typography.htmlFontSize` | `16` | [typographyの基本の値](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-base#typography.htmlfontsize) |
-| `typography.pxToRem` | （関数） | [typographyの基本の値](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-base#typography.pxtorem) |
-| `typography.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの基本の値](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-base#typography.fontfamily) |
-| `typography.fontSize` | `14` | [typographyの基本の値](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-base#typography.fontsize) |
-| `typography.fontWeightLight` | `300` | [typographyの基本の値](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-base#typography.fontweightlight) |
-| `typography.fontWeightRegular` | `400` | [typographyの基本の値](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-base#typography.fontweightregular) |
-| `typography.fontWeightMedium` | `500` | [typographyの基本の値](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-base#typography.fontweightmedium) |
-| `typography.fontWeightBold` | `700` | [typographyの基本の値](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-base#typography.fontweightbold) |
-| `typography.h1.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h1.fontfamily) |
-| `typography.h1.fontWeight` | `300` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h1.fontweight) |
-| `typography.h1.fontSize` | `6rem` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h1.fontsize) |
-| `typography.h1.lineHeight` | `1.167` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h1.lineheight) |
-| `typography.h1.letterSpacing` | `-0.01562em` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h1.letterspacing) |
-| `typography.h2.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h2.fontfamily) |
-| `typography.h2.fontWeight` | `300` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h2.fontweight) |
-| `typography.h2.fontSize` | `3.75rem` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h2.fontsize) |
-| `typography.h2.lineHeight` | `1.2` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h2.lineheight) |
-| `typography.h2.letterSpacing` | `-0.00833em` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h2.letterspacing) |
-| `typography.h3.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h3.fontfamily) |
-| `typography.h3.fontWeight` | `400` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h3.fontweight) |
-| `typography.h3.fontSize` | `3rem` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h3.fontsize) |
-| `typography.h3.lineHeight` | `1.167` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h3.lineheight) |
-| `typography.h3.letterSpacing` | `0em` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h3.letterspacing) |
-| `typography.h4.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h4.fontfamily) |
-| `typography.h4.fontWeight` | `400` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h4.fontweight) |
-| `typography.h4.fontSize` | `2.125rem` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h4.fontsize) |
-| `typography.h4.lineHeight` | `1.235` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h4.lineheight) |
-| `typography.h4.letterSpacing` | `0.00735em` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h4.letterspacing) |
-| `typography.h5.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h5.fontfamily) |
-| `typography.h5.fontWeight` | `400` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h5.fontweight) |
-
-| キー | 既定値 | 説明のある章 |
-|---|---|---|
-| `typography.h5.fontSize` | `1.5rem` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h5.fontsize) |
-| `typography.h5.lineHeight` | `1.334` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h5.lineheight) |
-| `typography.h5.letterSpacing` | `0em` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h5.letterspacing) |
-| `typography.h6.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h6.fontfamily) |
-| `typography.h6.fontWeight` | `500` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h6.fontweight) |
-| `typography.h6.fontSize` | `1.25rem` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h6.fontsize) |
-| `typography.h6.lineHeight` | `1.6` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h6.lineheight) |
-| `typography.h6.letterSpacing` | `0.0075em` | [typographyの見出し（h1〜h6）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-headings#typography.h6.letterspacing) |
-| `typography.subtitle1.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle1.fontfamily) |
-| `typography.subtitle1.fontWeight` | `400` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle1.fontweight) |
-| `typography.subtitle1.fontSize` | `1rem` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle1.fontsize) |
-| `typography.subtitle1.lineHeight` | `1.75` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle1.lineheight) |
-| `typography.subtitle1.letterSpacing` | `0.00938em` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle1.letterspacing) |
-| `typography.subtitle2.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle2.fontfamily) |
-| `typography.subtitle2.fontWeight` | `500` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle2.fontweight) |
-| `typography.subtitle2.fontSize` | `0.875rem` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle2.fontsize) |
-| `typography.subtitle2.lineHeight` | `1.57` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle2.lineheight) |
-| `typography.subtitle2.letterSpacing` | `0.00714em` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.subtitle2.letterspacing) |
-| `typography.body1.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body1.fontfamily) |
-| `typography.body1.fontWeight` | `400` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body1.fontweight) |
-| `typography.body1.fontSize` | `1rem` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body1.fontsize) |
-| `typography.body1.lineHeight` | `1.5` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body1.lineheight) |
-| `typography.body1.letterSpacing` | `0.00938em` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body1.letterspacing) |
-| `typography.body2.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body2.fontfamily) |
-| `typography.body2.fontWeight` | `400` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body2.fontweight) |
-| `typography.body2.fontSize` | `0.875rem` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body2.fontsize) |
-| `typography.body2.lineHeight` | `1.43` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body2.lineheight) |
-| `typography.body2.letterSpacing` | `0.01071em` | [typographyの本文（subtitle・body）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-body#typography.body2.letterspacing) |
-| `typography.button.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.button.fontfamily) |
-| `typography.button.fontWeight` | `500` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.button.fontweight) |
-
-| キー | 既定値 | 説明のある章 |
-|---|---|---|
-| `typography.button.fontSize` | `0.875rem` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.button.fontsize) |
-| `typography.button.lineHeight` | `1.75` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.button.lineheight) |
-| `typography.button.letterSpacing` | `0.02857em` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.button.letterspacing) |
-| `typography.button.textTransform` | `uppercase` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.button.texttransform) |
-| `typography.caption.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.caption.fontfamily) |
-| `typography.caption.fontWeight` | `400` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.caption.fontweight) |
-| `typography.caption.fontSize` | `0.75rem` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.caption.fontsize) |
-| `typography.caption.lineHeight` | `1.66` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.caption.lineheight) |
-| `typography.caption.letterSpacing` | `0.03333em` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.caption.letterspacing) |
-| `typography.overline.fontFamily` | `"Roboto", "Helvetica", "Arial", sans-serif` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.overline.fontfamily) |
-| `typography.overline.fontWeight` | `400` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.overline.fontweight) |
-| `typography.overline.fontSize` | `0.75rem` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.overline.fontsize) |
-| `typography.overline.lineHeight` | `2.66` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.overline.lineheight) |
-| `typography.overline.letterSpacing` | `0.08333em` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.overline.letterspacing) |
-| `typography.overline.textTransform` | `uppercase` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.overline.texttransform) |
-| `typography.inherit.fontFamily` | `inherit` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.inherit.fontfamily) |
-| `typography.inherit.fontWeight` | `inherit` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.inherit.fontweight) |
-| `typography.inherit.fontSize` | `inherit` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.inherit.fontsize) |
-| `typography.inherit.lineHeight` | `inherit` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.inherit.lineheight) |
-| `typography.inherit.letterSpacing` | `inherit` | [typographyのbutton・caption・overline・inherit](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-typography-labels#typography.inherit.letterspacing) |
 
 ## font（14個）
 
@@ -199,3 +57,161 @@ title: "テーマのキー：全キーの索引（2/3）"
 | `zIndex.modal` | `1300` | [zIndex](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-z-index#zindex.modal) |
 | `zIndex.snackbar` | `1400` | [zIndex](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-z-index#zindex.snackbar) |
 | `zIndex.tooltip` | `1500` | [zIndex](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-z-index#zindex.tooltip) |
+
+## transitions（13個）
+
+| キー | 既定値 | 説明のある章 |
+|---|---|---|
+| `transitions.getAutoHeightDuration` | （関数） | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.getautoheightduration) |
+| `transitions.create` | （関数） | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.create) |
+| `transitions.easing.easeInOut` | `cubic-bezier(0.4, 0, 0.2, 1)` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.easing.easeinout) |
+| `transitions.easing.easeOut` | `cubic-bezier(0.0, 0, 0.2, 1)` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.easing.easeout) |
+| `transitions.easing.easeIn` | `cubic-bezier(0.4, 0, 1, 1)` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.easing.easein) |
+| `transitions.easing.sharp` | `cubic-bezier(0.4, 0, 0.6, 1)` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.easing.sharp) |
+| `transitions.duration.shortest` | `150` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.duration.shortest) |
+| `transitions.duration.shorter` | `200` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.duration.shorter) |
+| `transitions.duration.short` | `250` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.duration.short) |
+| `transitions.duration.standard` | `300` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.duration.standard) |
+| `transitions.duration.complex` | `375` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.duration.complex) |
+| `transitions.duration.enteringScreen` | `225` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.duration.enteringscreen) |
+| `transitions.duration.leavingScreen` | `195` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#transitions.duration.leavingscreen) |
+
+## motion（1個）
+
+| キー | 既定値 | 説明のある章 |
+|---|---|---|
+| `motion.reducedMotion` | `never` | [transitions](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-transitions#motion.reducedmotion) |
+
+## mixins（3個）
+
+| キー | 既定値 | 説明のある章 |
+|---|---|---|
+| `mixins.toolbar.minHeight` | `56` | [mixins・direction・components](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-mixins-direction#mixins.toolbar.minheight) |
+| `mixins.toolbar.@media (min-width:0px).@media (orientation: landscape).minHeight` | `48` | [mixins・direction・components](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-mixins-direction#mixins.toolbar.%40media-(min-width%3A0px).%40media-(orientation%3A-landscape).minheight) |
+| `mixins.toolbar.@media (min-width:600px).minHeight` | `64` | [mixins・direction・components](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-mixins-direction#mixins.toolbar.%40media-(min-width%3A600px).minheight) |
+
+## unstable_sxConfig（87個）
+
+| キー | 既定値 | 説明のある章 |
+|---|---|---|
+| `unstable_sxConfig.border.themeKey` | `borders` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.border.themekey-unstable_sxconfig.border.transform) |
+| `unstable_sxConfig.border.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.border.themekey-unstable_sxconfig.border.transform) |
+| `unstable_sxConfig.borderTop.themeKey` | `borders` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.bordertop.themekey-unstable_sxconfig.bordertop.transform) |
+| `unstable_sxConfig.borderTop.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.bordertop.themekey-unstable_sxconfig.bordertop.transform) |
+| `unstable_sxConfig.borderRight.themeKey` | `borders` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderright.themekey-unstable_sxconfig.borderright.transform) |
+| `unstable_sxConfig.borderRight.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderright.themekey-unstable_sxconfig.borderright.transform) |
+| `unstable_sxConfig.borderBottom.themeKey` | `borders` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderbottom.themekey-unstable_sxconfig.borderbottom.transform) |
+| `unstable_sxConfig.borderBottom.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderbottom.themekey-unstable_sxconfig.borderbottom.transform) |
+| `unstable_sxConfig.borderLeft.themeKey` | `borders` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderleft.themekey-unstable_sxconfig.borderleft.transform) |
+| `unstable_sxConfig.borderLeft.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderleft.themekey-unstable_sxconfig.borderleft.transform) |
+| `unstable_sxConfig.borderColor.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.bordercolor.themekey) |
+| `unstable_sxConfig.borderTopColor.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.bordertopcolor.themekey) |
+| `unstable_sxConfig.borderRightColor.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderrightcolor.themekey) |
+| `unstable_sxConfig.borderBottomColor.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderbottomcolor.themekey) |
+| `unstable_sxConfig.borderLeftColor.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderleftcolor.themekey) |
+| `unstable_sxConfig.outline.themeKey` | `borders` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.outline.themekey-unstable_sxconfig.outline.transform) |
+| `unstable_sxConfig.outline.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.outline.themekey-unstable_sxconfig.outline.transform) |
+| `unstable_sxConfig.outlineColor.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.outlinecolor.themekey) |
+| `unstable_sxConfig.borderRadius.themeKey` | `shape.borderRadius` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderradius.themekey-unstable_sxconfig.borderradius.style) |
+| `unstable_sxConfig.borderRadius.style` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.borderradius.themekey-unstable_sxconfig.borderradius.style) |
+| `unstable_sxConfig.color.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.color.themekey-unstable_sxconfig.color.transform) |
+| `unstable_sxConfig.color.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.color.themekey-unstable_sxconfig.color.transform) |
+| `unstable_sxConfig.bgcolor.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.bgcolor.themekey-unstable_sxconfig.bgcolor.cssproperty-unstable_sxconfig.bgcolor.transform) |
+| `unstable_sxConfig.bgcolor.cssProperty` | `backgroundColor` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.bgcolor.themekey-unstable_sxconfig.bgcolor.cssproperty-unstable_sxconfig.bgcolor.transform) |
+| `unstable_sxConfig.bgcolor.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.bgcolor.themekey-unstable_sxconfig.bgcolor.cssproperty-unstable_sxconfig.bgcolor.transform) |
+| `unstable_sxConfig.backgroundColor.themeKey` | `palette` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.backgroundcolor.themekey-unstable_sxconfig.backgroundcolor.transform) |
+| `unstable_sxConfig.backgroundColor.transform` | （関数） | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.backgroundcolor.themekey-unstable_sxconfig.backgroundcolor.transform) |
+| `unstable_sxConfig.p.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.p.style-unstable_sxconfig.padding.style) |
+| `unstable_sxConfig.pt.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.pt.style-unstable_sxconfig.paddingtop.style) |
+| `unstable_sxConfig.pr.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.pr.style-unstable_sxconfig.paddingright.style) |
+
+| キー | 既定値 | 説明のある章 |
+|---|---|---|
+| `unstable_sxConfig.pb.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.pb.style-unstable_sxconfig.paddingbottom.style) |
+| `unstable_sxConfig.pl.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.pl.style-unstable_sxconfig.paddingleft.style) |
+| `unstable_sxConfig.px.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.px.style-unstable_sxconfig.paddingx.style) |
+| `unstable_sxConfig.py.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.py.style-unstable_sxconfig.paddingy.style) |
+| `unstable_sxConfig.padding.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.p.style-unstable_sxconfig.padding.style) |
+| `unstable_sxConfig.paddingTop.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.pt.style-unstable_sxconfig.paddingtop.style) |
+| `unstable_sxConfig.paddingRight.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.pr.style-unstable_sxconfig.paddingright.style) |
+| `unstable_sxConfig.paddingBottom.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.pb.style-unstable_sxconfig.paddingbottom.style) |
+| `unstable_sxConfig.paddingLeft.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.pl.style-unstable_sxconfig.paddingleft.style) |
+| `unstable_sxConfig.paddingX.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.px.style-unstable_sxconfig.paddingx.style) |
+| `unstable_sxConfig.paddingY.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.py.style-unstable_sxconfig.paddingy.style) |
+| `unstable_sxConfig.paddingInline.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.paddinginline.style-unstable_sxconfig.paddinginlinestart.style-unstable_sxconfig.paddinginlineend.style) |
+| `unstable_sxConfig.paddingInlineStart.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.paddinginline.style-unstable_sxconfig.paddinginlinestart.style-unstable_sxconfig.paddinginlineend.style) |
+| `unstable_sxConfig.paddingInlineEnd.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.paddinginline.style-unstable_sxconfig.paddinginlinestart.style-unstable_sxconfig.paddinginlineend.style) |
+| `unstable_sxConfig.paddingBlock.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.paddingblock.style-unstable_sxconfig.paddingblockstart.style-unstable_sxconfig.paddingblockend.style) |
+| `unstable_sxConfig.paddingBlockStart.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.paddingblock.style-unstable_sxconfig.paddingblockstart.style-unstable_sxconfig.paddingblockend.style) |
+| `unstable_sxConfig.paddingBlockEnd.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.paddingblock.style-unstable_sxconfig.paddingblockstart.style-unstable_sxconfig.paddingblockend.style) |
+| `unstable_sxConfig.m.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.m.style-unstable_sxconfig.margin.style) |
+| `unstable_sxConfig.mt.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.mt.style-unstable_sxconfig.margintop.style) |
+| `unstable_sxConfig.mr.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.mr.style-unstable_sxconfig.marginright.style) |
+| `unstable_sxConfig.mb.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.mb.style-unstable_sxconfig.marginbottom.style) |
+| `unstable_sxConfig.ml.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.ml.style-unstable_sxconfig.marginleft.style) |
+| `unstable_sxConfig.mx.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.mx.style-unstable_sxconfig.marginx.style) |
+| `unstable_sxConfig.my.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.my.style-unstable_sxconfig.marginy.style) |
+| `unstable_sxConfig.margin.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.m.style-unstable_sxconfig.margin.style) |
+| `unstable_sxConfig.marginTop.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.mt.style-unstable_sxconfig.margintop.style) |
+| `unstable_sxConfig.marginRight.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.mr.style-unstable_sxconfig.marginright.style) |
+| `unstable_sxConfig.marginBottom.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.mb.style-unstable_sxconfig.marginbottom.style) |
+| `unstable_sxConfig.marginLeft.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.ml.style-unstable_sxconfig.marginleft.style) |
+| `unstable_sxConfig.marginX.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.mx.style-unstable_sxconfig.marginx.style) |
+
+| キー | 既定値 | 説明のある章 |
+|---|---|---|
+| `unstable_sxConfig.marginY.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.my.style-unstable_sxconfig.marginy.style) |
+| `unstable_sxConfig.marginInline.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.margininline.style-unstable_sxconfig.margininlinestart.style-unstable_sxconfig.margininlineend.style) |
+| `unstable_sxConfig.marginInlineStart.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.margininline.style-unstable_sxconfig.margininlinestart.style-unstable_sxconfig.margininlineend.style) |
+| `unstable_sxConfig.marginInlineEnd.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.margininline.style-unstable_sxconfig.margininlinestart.style-unstable_sxconfig.margininlineend.style) |
+| `unstable_sxConfig.marginBlock.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.marginblock.style-unstable_sxconfig.marginblockstart.style-unstable_sxconfig.marginblockend.style) |
+| `unstable_sxConfig.marginBlockStart.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.marginblock.style-unstable_sxconfig.marginblockstart.style-unstable_sxconfig.marginblockend.style) |
+| `unstable_sxConfig.marginBlockEnd.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.marginblock.style-unstable_sxconfig.marginblockstart.style-unstable_sxconfig.marginblockend.style) |
+| `unstable_sxConfig.displayPrint.cssProperty` | `false` | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.displayprint.cssproperty-unstable_sxconfig.displayprint.transform) |
+| `unstable_sxConfig.displayPrint.transform` | （関数） | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.displayprint.cssproperty-unstable_sxconfig.displayprint.transform) |
+| `unstable_sxConfig.gap.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.gap.style) |
+| `unstable_sxConfig.rowGap.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.rowgap.style) |
+| `unstable_sxConfig.columnGap.style` | （関数） | [sxの余白（m・p・gap）](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-spacing#unstable_sxconfig.columngap.style) |
+| `unstable_sxConfig.zIndex.themeKey` | `zIndex` | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.zindex.themekey) |
+| `unstable_sxConfig.boxShadow.themeKey` | `shadows` | [sxの色と枠](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-color-border#unstable_sxconfig.boxshadow.themekey) |
+| `unstable_sxConfig.width.transform` | （関数） | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.width.transform) |
+| `unstable_sxConfig.maxWidth.style` | （関数） | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.maxwidth.style) |
+| `unstable_sxConfig.minWidth.transform` | （関数） | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.minwidth.transform) |
+| `unstable_sxConfig.height.transform` | （関数） | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.height.transform) |
+| `unstable_sxConfig.maxHeight.transform` | （関数） | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.maxheight.transform) |
+| `unstable_sxConfig.minHeight.transform` | （関数） | [sxの大きさと表示](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-sizing-display#unstable_sxconfig.minheight.transform) |
+| `unstable_sxConfig.font.themeKey` | `font` | [sxの文字](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-typography#unstable_sxconfig.font.themekey) |
+| `unstable_sxConfig.fontFamily.themeKey` | `typography` | [sxの文字](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-typography#unstable_sxconfig.fontfamily.themekey) |
+| `unstable_sxConfig.fontSize.themeKey` | `typography` | [sxの文字](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-typography#unstable_sxconfig.fontsize.themekey) |
+| `unstable_sxConfig.fontStyle.themeKey` | `typography` | [sxの文字](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-typography#unstable_sxconfig.fontstyle.themekey) |
+| `unstable_sxConfig.fontWeight.themeKey` | `typography` | [sxの文字](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-typography#unstable_sxconfig.fontweight.themekey) |
+| `unstable_sxConfig.typography.cssProperty` | `false` | [sxの文字](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-typography#unstable_sxconfig.typography.themekey-unstable_sxconfig.typography.cssproperty) |
+| `unstable_sxConfig.typography.themeKey` | `typography` | [sxの文字](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-sx-typography#unstable_sxconfig.typography.themekey-unstable_sxconfig.typography.cssproperty) |
+
+## テーマの直下のキー（23個）
+
+| キー | 既定値 | 説明のある章 |
+|---|---|---|
+| `overlays` | `[]`（ダーク: `["none","linear-gradient(rgba(255 255 255 /…`） | [colorSchemes・opacity・overlays](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-color-schemes#%E4%B8%AD%E8%BA%AB%E3%81%AFpalette%E3%83%BBopacity%E3%83%BBoverlays%E3%81%AE%E5%86%99%E3%81%97) |
+| `defaultColorScheme` | `light` | [colorSchemes・opacity・overlays](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-color-schemes#defaultcolorscheme) |
+| `colorSpace` | （未設定） | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#colorspace) |
+| `cssVarPrefix` | `mui` | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#cssvarprefix) |
+| `colorSchemeSelector` | `data-theme` | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#colorschemeselector) |
+| `rootSelector` | `:root` | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#rootselector) |
+| `spacing` | （関数） | [spacing](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-spacing#spacing) |
+| `shadows` | `["none","0px 2px 1px -1px rgba(0,0,0,0.2),0…` | [shadows](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-shadows#shadows) |
+| `containerQueries` | （関数） | [breakpoints](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-breakpoints#containerqueries) |
+| `direction` | `ltr` | [mixins・direction・components](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-mixins-direction#direction) |
+| `applyStyles` | （関数） | [テーマの関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-functions#applystyles) |
+| `unstable_sx` | （関数） | [テーマの関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-functions#unstable_sx) |
+| `toRuntimeSource` | （関数） | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#toruntimesource) |
+| `applyFocusVisible` | （関数） | [テーマの関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-functions#applyfocusvisible) |
+| `alpha` | （関数） | [テーマの関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-functions#alpha) |
+| `lighten` | （関数） | [テーマの関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-functions#lighten) |
+| `darken` | （関数） | [テーマの関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-functions#darken) |
+| `getCssVar` | （関数） | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#getcssvar) |
+| `generateThemeVars` | （関数） | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#generatethemevars) |
+| `generateStyleSheets` | （関数） | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#generatestylesheets) |
+| `generateSpacing` | （関数） | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#generatespacing) |
+| `getColorSchemeSelector` | （関数） | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#getcolorschemeselector) |
+| `shouldSkipGeneratingVar` | （関数） | [CSSテーマ変数の設定と関数](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/key-css-variables#shouldskipgeneratingvar) |

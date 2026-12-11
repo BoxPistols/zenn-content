@@ -1017,7 +1017,7 @@ Material Designのガイドラインに従うため、`anchorOrigin.vertical`の
 +<MenuItem classes={{...}}>
 ```
 
-[MenuItemのCSSのAPI](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-menus-3#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)も読んでください。
+[MenuItemのCSSのAPI](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-menus-2#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)も読んでください。
 
 ## Modal
 
