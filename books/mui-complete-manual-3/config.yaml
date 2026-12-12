@@ -1,7 +1,7 @@
 title: "MUI完全日本語マニュアル（3）部品：フィードバック・ナビゲーション・レイアウト"
 summary: "MUI（Material UI）v9.6の公式ドキュメントを日本語に訳し、注釈を足したリファレンスの3冊めです。部品のうち、フィードバック（Alert、Dialog、Progressなど）、サーフェス（Accordion、Card、Paperなど）、ナビゲーション（Drawer、Menu、Tabs、Stepperなど）、レイアウト（Box、Grid、Stackなど）、ユーティリティのページと、そのAPIリファレンスを収めています。デモは画面の見本とコードで載せています。MUI公式の翻訳ではなく、有志による非公式の翻訳です。"
 topics: ["mui", "react", "typescript", "css", "frontend"]
-published: true
+published: false
 price: 0
 chapters:
   - intro
