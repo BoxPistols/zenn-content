@@ -30,7 +30,7 @@ Pigment CSSは、現在、開発の初期のアルファの段階にあります
 
 Pigment CSSはどのReactのコンポーネントのライブラリとも組み合わせられ、ViteとNext.jsで使えます。
 
-既存のMaterial UIのプロジェクトがある場合は、[Pigment CSSへの移行](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-migrate-pigment#pigment-css%E3%81%B8%E3%81%AE%E7%A7%BB%E8%A1%8C%EF%BC%88migrating-to-pigment-css%EF%BC%89)のガイドを見てください。
+既存のMaterial UIのプロジェクトがある場合は、[Pigment CSSへの移行](https://mui.com/material-ui/migration/migrating-to-pigment-css/)のガイドを見てください。
 
 ## 前提（Prerequisites）
 

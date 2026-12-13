@@ -227,7 +227,7 @@ v7は新しいメジャーリリースなので、公開APIに影響する変更
    npx @mui/codemod@latest v7.0.0/grid-props <path/to/folder>
    ```
 
-   詳しくは[Gridのアップグレードガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-upgrade-v6#grid-v2%E3%81%B8%E3%81%AE%E3%82%A2%E3%83%83%E3%83%97%E3%82%B0%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%88upgrade-to-grid-v2%EF%BC%89)を見てください。
+   詳しくは[Gridのアップグレードガイド](https://mui.com/material-ui/migration/upgrade-to-grid-v2/)を見てください。
 
 2. 非推奨のグリッドを使っていて、そのまま使い続けたい場合は、`Grid`への参照を次のように更新します。
 

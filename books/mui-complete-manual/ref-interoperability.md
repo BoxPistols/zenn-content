@@ -603,7 +603,7 @@ export default function StyledComponentsTheme() {
 
 ### ポータル（Portals）
 
-[Portal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils#%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%EF%BC%88portal%EF%BC%89)コンポーネントは、親のコンポーネントのDOMの階層の外にあるDOMノードへ子をレンダーする方法を、標準の機能として提供します。styled-componentsがCSSの範囲を限定する仕組みのため、スタイルが当たらない問題が起きることがあります。
+[Portal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-2#%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%EF%BC%88portal%EF%BC%89)コンポーネントは、親のコンポーネントのDOMの階層の外にあるDOMノードへ子をレンダーする方法を、標準の機能として提供します。styled-componentsがCSSの範囲を限定する仕組みのため、スタイルが当たらない問題が起きることがあります。
 
 たとえば、[Tooltip](https://zenn.dev/ait/books/mui-complete-manual-2/viewer/ref-typography#%E3%83%84%E3%83%BC%E3%83%AB%E3%83%81%E3%83%83%E3%83%97%EF%BC%88tooltip%EF%BC%89)コンポーネントが生成する`tooltip`にスタイルを当てようとする場合は、DOMの階層の外にレンダーされる要素へ`className`のプロパティを渡す必要があります。回避する方法を次の例で示します。
 
@@ -1231,7 +1231,7 @@ export default function SliderThumbOverrides() {
 [TSS](https://docs.tss-react.dev)はMaterial UIとよく組み合わさり、JSSより良いTypeScriptのサポートがあります。
 
 :::message
-`@material-ui/core`（v4）から`@mui/material`（v5）へ上げる場合は、移行ガイドの[tss-reactの節](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-migrating-from-jss#2.-tss-react%E3%82%92%E4%BD%BF%E3%81%86%EF%BC%882.-use-tss-react%EF%BC%89)を参照してください。
+`@material-ui/core`（v4）から`@mui/material`（v5）へ上げる場合は、移行ガイドの[tss-reactの節](https://mui.com/material-ui/migration/migrating-from-jss/#2-use-tss-react)を参照してください。
 :::
 
 ```tsx

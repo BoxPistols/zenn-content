@@ -491,7 +491,7 @@ ReactDOM.createRoot(shadowRootElement).render(
 
 ### 2. テーマ（2. Theme）
 
-Menu、Dialog、PopoverなどのMaterial UIのコンポーネントは、[Portal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils#%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%EF%BC%88portal%EF%BC%89)コンポーネントを使い、いまのDOMの階層の外にあるコンテナーへ新しい「サブツリー」をレンダーします。既定では、このコンテナーは`document.body`です。しかし、スタイルはシャドウDOMの中にしか当たらないため、ポータルもシャドウDOMのコンテナーの中にレンダーする必要があります。
+Menu、Dialog、PopoverなどのMaterial UIのコンポーネントは、[Portal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-2#%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%EF%BC%88portal%EF%BC%89)コンポーネントを使い、いまのDOMの階層の外にあるコンテナーへ新しい「サブツリー」をレンダーします。既定では、このコンテナーは`document.body`です。しかし、スタイルはシャドウDOMの中にしか当たらないため、ポータルもシャドウDOMのコンテナーの中にレンダーする必要があります。
 
 ```tsx
 const theme = createTheme({

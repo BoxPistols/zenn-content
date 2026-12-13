@@ -933,7 +933,7 @@ export default function ColumnGroupingTable() {
 
 ## 折りたためるテーブル（Collapsible table）
 
-行を広げて、より多くの情報を表示できるテーブルの例です。[`Collapse`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-2#collapse-api)コンポーネントを使っています。
+行を広げて、より多くの情報を表示できるテーブルの例です。[`Collapse`](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-3#collapse-api)コンポーネントを使っています。
 
 デモ「CollapsibleTable」（[公式サイトで動きを見る](https://mui.com/material-ui/react-table/#collapsible-table)）
 

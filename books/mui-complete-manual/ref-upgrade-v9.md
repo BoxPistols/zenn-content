@@ -179,7 +179,7 @@ APIの主な違いは次のとおりです。
  </Grid>
 ```
 
-詳しくは[Grid v2の移行ガイド](https://zenn.dev/ait/books/mui-complete-manual/viewer/ref-upgrade-v6#grid-v2%E3%81%B8%E3%81%AE%E3%82%A2%E3%83%83%E3%83%97%E3%82%B0%E3%83%AC%E3%83%BC%E3%83%89%EF%BC%88upgrade-to-grid-v2%EF%BC%89)を見てください。
+詳しくは[Grid v2の移行ガイド](https://mui.com/material-ui/migration/upgrade-to-grid-v2/)を見てください。
 
 `MuiGridLegacy`は、テーマの`components`の型（`ComponentsProps`、`ComponentsOverrides`、`ComponentsVariants`）からも削除されました。
 

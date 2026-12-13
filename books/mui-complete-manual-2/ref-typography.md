@@ -1150,7 +1150,7 @@ import { Tooltip } from '@mui/material';
 | スロット名 | クラス名 | 既定のコンポーネント | 説明 |
 |---|---|---|---|
 | popper | .MuiTooltip-popper | Popper | popperに使うコンポーネントです。 |
-| transition |  | Grow | トランジションに使うコンポーネントです。[このガイドに沿って](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-2#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E3%82%B9%E3%83%AD%E3%83%83%E3%83%88%EF%BC%88transition-slots%EF%BC%89)、このコンポーネントの要件を確かめてください。 |
+| transition |  | Grow | トランジションに使うコンポーネントです。[このガイドに沿って](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-3#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E3%82%B9%E3%83%AD%E3%83%83%E3%83%88%EF%BC%88transition-slots%EF%BC%89)、このコンポーネントの要件を確かめてください。 |
 | tooltip | .MuiTooltip-tooltip |  | ツールチップに使うコンポーネントです。 |
 | arrow | .MuiTooltip-arrow |  | 矢印に使うコンポーネントです。 |
 

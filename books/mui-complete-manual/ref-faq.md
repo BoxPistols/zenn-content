@@ -159,7 +159,7 @@ const element = ref.current;
 
 ## コンポーネントXのpropに、refのオブジェクトではなくDOMのノードが要るのはなぜですか（Why does component X require a DOM node in a prop instead of a ref object?）
 
-[Portal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-2#props-7)や[Popper](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-2#props-6)などのコンポーネントは、それぞれ`container`か`anchorEl`のpropにDOMのノードを求めます。これらのpropにrefのオブジェクトをそのまま渡し、Material UIに現在の値を読ませるほうが便利に見えます。
+[Portal](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-3#props-7)や[Popper](https://zenn.dev/ait/books/mui-complete-manual-3/viewer/ref-utils-3#props-6)などのコンポーネントは、それぞれ`container`か`anchorEl`のpropにDOMのノードを求めます。これらのpropにrefのオブジェクトをそのまま渡し、Material UIに現在の値を読ませるほうが便利に見えます。
 
 単純な場面では、これでも動きます。
 
