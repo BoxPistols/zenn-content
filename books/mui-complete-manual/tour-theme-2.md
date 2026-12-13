@@ -1,26 +1,6 @@
 ---
-title: "早わかり：テーマ（2/2）公式の4段階との対応"
+title: "早わかり：テーマ（2/2）確かめ方"
 ---
-
-## 公式の4段階との対応
-
-公式の「How to customize」は、見た目を変える方法を、狭い範囲から広い範囲の順に4つ挙げています。この章が扱うのは3つめです。どれを選ぶかの判断は[sx・styled・テーマの使い分け](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/choosing)にあります。
-
-| 公式の段階 | 主な道具 | この本の章 |
-| --- | --- | --- |
-| 1. One-off customization | `sx`、`className` | [1か所だけの調整はsxのまま残す](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/one-off-sx) |
-| 2. Reusable component | `styled()` | [ループの中のsxは、名前の付いたstyledの部品にする](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/loop-sx-to-styled) |
-| 3. Global theme overrides | テーマの`components` | この章 |
-| 4. Global CSS override | `GlobalStyles`、`MuiCssBaseline`の`styleOverrides` | この章では扱いません |
-
-## つまずきやすい点
-
-- `styleOverrides`と`defaultProps`は、書き換えた箇所以外も含めて、`ThemeProvider`の下のすべての同じ部品に当たります
-- sxのスタイルは`styleOverrides`のスタイルと同じクラスの後ろに書き出されるので、使う側にsxが残っていると、テーマを変えてもその箇所の見た目は変わりません。`styleOverrides`の側で`&.Mui-disabled`のように詳細度を上げた指定には、sxの同じプロパティは勝ちません
-- `.Mui-disabled`のような状態のクラスを単独で対象にすると、その状態のすべての部品に影響します
-- `variants`で後ろに書いたものが優先されるので、優先したい指定を後ろに置きます
-- 自分の部品で`styled`に`name`と`slot`を渡していないか、`useThemeProps`を呼んでいないと、テーマの`components`に書いた値が当たりません
-- 使う側で`className`や`style`を渡すと、`mergeClassNameAndStyle`が`true`でない限り、`defaultProps`の`className`と`style`は使われません
 
 ## 確かめ方
 
@@ -366,6 +346,102 @@ MUIの型は、TypeScript 5以降で動きます。公式は`tsconfig.json`で�
 ## 場面ごとの宣言
 
 ### paletteに色を足し、Buttonの`color`で使う
+
+![見本「PaletteDeclarations」の画面](/images/mui-complete-manual/book/tour-theme-typescript/PaletteDeclarations.png =700x)
+
+:::details PaletteDeclarations.tsx（コード、89行）
+```tsx:PaletteDeclarations.tsx
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// paletteに色doneを足すときの3つの宣言と、それぞれが型を通す場所。1つ欠けると、その場所が型のエラーになる
+type Pair = { declaration: string; module: string; usage: string; where: string };
+
+const pairs: Pair[] = [
+  {
+    declaration: 'interface PaletteOptions { done?: … }',
+    module: "'@mui/material/styles'",
+    usage: 'createTheme({ palette: { done: { main: … } } })',
+    where: 'テーマを作るところ',
+  },
+  {
+    declaration: 'interface Palette { done: … }',
+    module: "'@mui/material/styles'",
+    usage: 'theme.palette.done.main',
+    where: 'テーマの値を読むところ',
+  },
+  {
+    declaration: 'interface ButtonPropsColorOverrides { done: true }',
+    module: "'@mui/material/Button'",
+    usage: '<Button color="done">',
+    where: '部品のcolorに渡すところ',
+  },
+];
+
+const Rows = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: '1fr 24px 1fr',
+  alignItems: 'stretch',
+  rowGap: theme.spacing(1),
+  width: '100%',
+}));
+
+const Card = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(1, 1.25),
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
+  gap: theme.spacing(0.5),
+}));
+
+const Code = styled('code')({ fontFamily: 'monospace', fontSize: 12, overflowWrap: 'anywhere' });
+
+const Note = styled(Typography)(({ theme }) => ({ fontSize: 12, color: theme.palette.text.secondary }));
+
+const Arrow = styled('span')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  color: theme.palette.text.secondary,
+  fontSize: 16,
+}));
+
+const Heading = styled(Typography)(({ theme }) => ({ fontSize: 12, fontWeight: 700, color: theme.palette.text.secondary }));
+
+function PairRow({ pair }: { pair: Pair }) {
+  return (
+    <>
+      <Card variant="outlined">
+        <Code>{pair.declaration}</Code>
+        <Note>declare module {pair.module}</Note>
+      </Card>
+      <Arrow aria-hidden>→</Arrow>
+      <Card variant="outlined">
+        <Code>{pair.usage}</Code>
+        <Note>{pair.where}</Note>
+      </Card>
+    </>
+  );
+}
+
+export default function PaletteDeclarations() {
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Rows>
+        <Heading>宣言</Heading>
+        <span />
+        <Heading>型が通るようになるところ</Heading>
+        {pairs.map((pair) => (
+          <PairRow key={pair.declaration} pair={pair} />
+        ))}
+      </Rows>
+    </Box>
+  );
+}
+```
+:::
 
 完了を表す色`done`を足し、`<Button color="done">`で使えるようにします。自分で足した色は、`light`、`dark`、`contrastText`が自動では作られません。すべて書くか、`augmentColor`で`main`から作ります。
 

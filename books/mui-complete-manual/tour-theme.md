@@ -653,3 +653,23 @@ export const TaskSummary = React.forwardRef<HTMLDivElement, TaskSummaryProps>(
 ```
 
 テーマの側では、`components.MuiTaskSummary`に`defaultProps`（たとえば`variant: 'outlined'`）や`styleOverrides`（`root`、`count`）を書けます。TypeScriptでは、`ComponentNameToClassKey`・`ComponentsPropsList`・`Components`の3つに型を足す必要があります。書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
+
+## 公式の4段階との対応
+
+公式の「How to customize」は、見た目を変える方法を、狭い範囲から広い範囲の順に4つ挙げています。この章が扱うのは3つめです。どれを選ぶかの判断は[sx・styled・テーマの使い分け](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/choosing)にあります。
+
+| 公式の段階 | 主な道具 | この本の章 |
+| --- | --- | --- |
+| 1. One-off customization | `sx`、`className` | [1か所だけの調整はsxのまま残す](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/one-off-sx) |
+| 2. Reusable component | `styled()` | [ループの中のsxは、名前の付いたstyledの部品にする](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/loop-sx-to-styled) |
+| 3. Global theme overrides | テーマの`components` | この章 |
+| 4. Global CSS override | `GlobalStyles`、`MuiCssBaseline`の`styleOverrides` | この章では扱いません |
+
+## つまずきやすい点
+
+- `styleOverrides`と`defaultProps`は、書き換えた箇所以外も含めて、`ThemeProvider`の下のすべての同じ部品に当たります
+- sxのスタイルは`styleOverrides`のスタイルと同じクラスの後ろに書き出されるので、使う側にsxが残っていると、テーマを変えてもその箇所の見た目は変わりません。`styleOverrides`の側で`&.Mui-disabled`のように詳細度を上げた指定には、sxの同じプロパティは勝ちません
+- `.Mui-disabled`のような状態のクラスを単独で対象にすると、その状態のすべての部品に影響します
+- `variants`で後ろに書いたものが優先されるので、優先したい指定を後ろに置きます
+- 自分の部品で`styled`に`name`と`slot`を渡していないか、`useThemeProps`を呼んでいないと、テーマの`components`に書いた値が当たりません
+- 使う側で`className`や`style`を渡すと、`mergeClassNameAndStyle`が`true`でない限り、`defaultProps`の`className`と`style`は使われません
