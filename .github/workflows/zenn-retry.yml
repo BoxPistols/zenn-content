@@ -1,0 +1,55 @@
+name: zenn-retry
+
+# Zennは、投稿数の上限で止まった本を、上限が解けても自動では公開しない（次のpushで判定し直す）。
+# published: true の本のうち、Zennで開けないものがあるときだけ空のコミットをpushして、判定をやり直させる。
+# すべて開けるときは何もしない
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 毎日 09:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zenn-retry
+  cancel-in-progress: false
+
+env:
+  ZENN_USER: ait
+  # 本の上限は直近1週間で判定されるという報告がある。2冊めの公開（2026-12-11）から1週間たつまでは押さない
+  NOT_BEFORE: '2026-12-18'
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 開けない本を探す
+        id: check
+        run: |
+          today=$(TZ=Asia/Tokyo date +%F)
+          if [[ "$today" < "$NOT_BEFORE" ]]; then
+            echo "$NOT_BEFORE より前なので何もしません"
+            echo "missing=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          missing=""
+          for config in books/*/config.yaml; do
+            grep -qE '^published:[[:space:]]*true' "$config" || continue
+            slug=$(basename "$(dirname "$config")")
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://zenn.dev/${ZENN_USER}/books/${slug}")
+            echo "${slug}: ${code}"
+            [[ "$code" == "200" ]] || missing="${missing} ${slug}"
+          done
+          echo "missing=${missing# }" >> "$GITHUB_OUTPUT"
+      - name: 空のコミットをpushして判定をやり直させる
+        if: steps.check.outputs.missing != ''
+        env:
+          MISSING: ${{ steps.check.outputs.missing }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --allow-empty -m "Zennの公開をやり直す: ${MISSING}"
+          git push
