@@ -32,6 +32,7 @@ mui-migrateは、`sx`で書かれた見た目のうち、場所が合ってい�
 | 文字の大きさ | Typographyの`variant`属性 | 見出しの大きさ | [文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/typography-variant) |
 | 色・余白の値 | テーマの値（色の名前、間隔の数） | `'#333'`ではなく`'text.primary'` | [直書きの色](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/raw-color-token)、[余白](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/raw-length-spacing) |
 | ダークのときだけ変える | `theme.applyStyles('dark', ...)` | ダークで背景を暗くする | [ダークの見た目はtheme.applyStylesで書く](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/palette-mode-apply-styles) |
+| アイコン | Material Iconsをパスから読み込み、無いものだけ`createSvgIcon` | 削除のボタンのアイコン、一覧に無い独自のアイコン | [アイコンはMaterial Iconsから選び、無いものだけcreateSvgIconで作る](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/icons) |
 
 迷ったときの既定の手は次のとおりです。
 
