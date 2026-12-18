@@ -495,3 +495,190 @@ open -na "Google Chrome" --args --force-device-scale-factor=1.25 --user-data-dir
 - 描画に使う比は1か所で決め、描画先を作った後の実際の比を、線の太さ・素材・クリックの換算に配る
 - DPRは開いている間にも変わる。描画先と線の太さは必ず追い、素材をどこまで追うかは決めて書いておく
 - macOSだけで確かめない。DPR 1と、1.25・1.5のような端数のDPRでも見る
+
+## おまけ：AIのコーディングエージェントに守らせる
+
+ここまでの決まりは、知っていても書くときに抜けます。AIのコーディングエージェントにコードを書かせる場合は、なおさらです。そこで、決まりをClaude Codeのスキル（エージェントが読む指示書）にまとめ、書いたコードを検査するスクリプトをフックで動かしています。
+
+スキルは、`~/.claude/skills/hidpi-rendering/SKILL.md`に置きます。descriptionに並べた語（にじむ、devicePixelRatioなど）が会話やコードに出ると、エージェントが読み込みます。本文には決まりだけを書き、理由はこの記事に任せます。
+
+:::details SKILL.md（決まりの部分）
+```markdown
+---
+name: hidpi-rendering
+description: Retina・4K・Windowsの125%・150%の画面で、canvasとWebGLの文字や線がにじむ・太さが変わる・クリックがずれるのを防ぐ決まりと検査。Triggers: Retina, 高DPI, devicePixelRatio, DPR, にじむ, ぼやける, 線が太い, canvasがにじむ, WebGLがにじむ, setPixelRatio, drawingBufferWidth, lineWidth, ミップマップ, ラベルがにじむ, Windowsでぼやける, クリック位置がずれる, readPixels, will-change
+---
+
+# 高DPIの画面で、canvasとWebGLをにじませない
+
+## canvas
+- 画素数は表示サイズ×DPRを丸めた値にする。表示サイズはstyleで決める
+- 画素数はResizeObserverのdevicePixelContentBoxSizeで取り、無ければcontentBoxSize×DPRを丸める
+- 1画素の線は、画面の画素の境目から0.5ずらして描く
+
+## WebGLの描画先
+- 比には上限を決める（2が目安）
+- 実際の比はgl.drawingBufferWidth / canvas.clientWidthで求める
+- gl.viewportには描画先の画素数を渡す
+- 線の太さはgl.lineWidthに頼らず、三角形で描いてシェーダーで決める
+- 細い線は1画素未満にせず、細さは透明度で表す
+
+## ラベルや文字の素材
+- 素材は画面上で占める画素数（表示サイズ×実際の比）で作る。大きめに作って縮めない
+- ラベルは画面に正対させ、大きさを固定する
+- 地面に貼る素材は、ミップマップと異方性フィルタに任せる
+- アトラスの中でUVを分岐で切り替えるときは、分岐の前の微分をtextureGradに渡す
+
+## CSSの合成
+- will-change: transformの要素を拡大しない。拡大が終わったら外す
+- 層を画素の途中の位置に置かない
+
+## ポインターとDPRの変化
+- ポインターの座標はdrawingBufferWidth / rect.widthで換算し、WebGLでは上下を反転する
+- DPRの変化はmatchMedia('(resolution: …dppx)')のchangeで追う
+- 比は1か所で決めて配る
+
+## 検査
+- 書いたらscripts/hidpi-lint.mjsを当てる。意図どおりの箇所は「hidpi-ok: 理由」と書く
+```
+:::
+
+検査のスクリプトは、上の決まりのうち、コードの文字の並びで見つけられるものを探します。canvasやWebGLを使っていないファイルは見ません。手元の約2,100ファイルに当てたところ、出たのは2件で、どちらもDPRの変化を追っていない箇所でした。文字の並びで探すだけなので、別のファイルで比を決めて渡している場合などは見落とします。見つからないことは、正しいことの証明にはなりません。
+
+:::details scripts/hidpi-lint.mjs
+```js
+#!/usr/bin/env node
+// canvasとWebGLのコードから、DPR（devicePixelRatio）の扱いでにじみやずれが出やすい書き方を探す。
+// 使い方:
+//   hidpi-lint.mjs <ファイルかフォルダ>...   見つかったものを行番号つきで出す。1つでもあれば終了コード1
+//   hidpi-lint.mjs --hook                    Claude CodeのPostToolUseフックとして動く。標準入力のJSONから書いたファイルを読む
+// 文字の並びで探すだけなので、型や実行時の値は見ない。見つけたものは「確かめる場所」として扱う。
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, extname } from "node:path";
+
+const EXTS = new Set([".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".html"]);
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", ".git", ".next", "coverage", "storybook-static"]);
+// 描画に関わるファイルだけを見る。ほかのファイルで width や lineWidth が出ても関係が無いため
+const RELEVANT = /getContext\(|WebGL|webgl|devicePixelRatio|<canvas|HTMLCanvasElement|THREE\.|three|maplibre|mapbox|deck\.gl|regl|pixi/i;
+
+const RULES = [
+  {
+    id: "canvas-size-css-only",
+    test: (src) => !/devicePixelRatio|devicePixelContentBox|pixelRatio|dpr/i.test(src),
+    line: /\.(width|height)\s*=\s*[^;\n=]*\b(clientWidth|clientHeight|offsetWidth|offsetHeight|innerWidth|innerHeight)\b/,
+    msg: "canvasの画素数を表示サイズ（CSSピクセル）のまま決めています。DPRが2の画面では2倍に引き伸ばされてにじみます。表示サイズ×DPRを丸めた値にし、style側で表示サイズを決めてください",
+  },
+  {
+    id: "dpr-unclamped",
+    line: /setPixelRatio\(\s*(window\.)?devicePixelRatio\s*\)|pixelRatio\s*:\s*(window\.)?devicePixelRatio\b|dpr=\{\s*(window\.)?devicePixelRatio\s*\}/,
+    msg: "WebGLの描画先の比にDPRをそのまま渡しています。DPR 3の機種では描く画素が9倍になります。Math.min(devicePixelRatio, 2)のように上限を決め、実際の比はdrawingBufferWidth / clientWidthで求めてください",
+  },
+  {
+    id: "gl-linewidth",
+    line: /\b\w*gl\w*\.lineWidth\(\s*(?!1(?:\.0+)?\s*\))[^)\s]/i,
+    msg: "gl.lineWidthで1以外の太さを指定しています。1より太い線を描けるかは実装しだいで、多くの環境で1に丸められます。線は三角形で描き、太さはシェーダーでCSSピクセル×比として決めてください",
+  },
+  {
+    id: "viewport-css-size",
+    line: /\.viewport\(\s*0\s*,\s*0\s*,\s*[^,)]*\b(clientWidth|offsetWidth|innerWidth)\b/,
+    msg: "gl.viewportに表示サイズ（CSSピクセル）を渡しています。描画先の画素数（gl.drawingBufferWidth / drawingBufferHeight）を渡してください",
+  },
+  {
+    id: "pointer-without-buffer-scale",
+    test: (src) => /readPixels\(/.test(src) && !/drawingBufferWidth|devicePixelRatio|pixelRatio/i.test(src),
+    line: /\b(offsetX|offsetY|clientX|clientY)\b/,
+    msg: "ポインターの座標（CSSピクセル）で描画先の画素を読んでいます。drawingBufferWidth / rect.widthを掛けて換算し、WebGLでは上下を反転してください（原点が左下）",
+  },
+  {
+    id: "dpr-not-watched",
+    test: (src) => /devicePixelRatio/.test(src) && !/matchMedia|ResizeObserver|['"]resize['"]|onresize|subscribe/.test(src),
+    line: /devicePixelRatio/,
+    once: true,
+    msg: "DPRを読んでいますが、変わったときに描き直す仕組みが見当たりません。ウィンドウを別の画面へ移す・ブラウザのズームでDPRは変わります。matchMedia(`(resolution: ${dpr}dppx)`)のchangeで追ってください",
+  },
+  {
+    id: "will-change-scale",
+    test: (src) => /scale\(/.test(src),
+    line: /will-change\s*:\s*transform|willChange\s*[:=]\s*['"]transform['"]/,
+    msg: "will-change: transformの要素を拡大していないか確かめてください。Chromeは原則として描き直さず、描いたときの画素数のまま引き伸ばすので、拡大後もぼやけます。拡大が終わったら外してください",
+  },
+];
+
+function lintSource(src) {
+  if (!RELEVANT.test(src)) return [];
+  const lines = src.split("\n");
+  const found = [];
+  for (const rule of RULES) {
+    if (rule.test && !rule.test(src)) continue;
+    for (let i = 0; i < lines.length; i++) {
+      if (/^\s*(\/\/|\*|#)/.test(lines[i])) continue;
+      if (/hidpi-ok/.test(lines[i]) || (i > 0 && /hidpi-ok/.test(lines[i - 1]))) continue;
+      if (rule.line.test(lines[i])) {
+        found.push({ id: rule.id, line: i + 1, text: lines[i].trim().slice(0, 100), msg: rule.msg });
+        if (rule.once) break;
+      }
+    }
+  }
+  return found.sort((a, b) => a.line - b.line);
+}
+
+function walk(p, out) {
+  let st;
+  // 権限の無いファイル（.envなど）で全体を止めない
+  try { st = statSync(p); } catch { return; }
+  if (st.isDirectory()) {
+    for (const name of readdirSync(p)) if (!SKIP_DIRS.has(name)) walk(join(p, name), out);
+  } else if (EXTS.has(extname(p))) out.push(p);
+}
+
+function format(file, found) {
+  return found.map((f) => `${file}:${f.line} [${f.id}] ${f.msg}\n    ${f.text}`).join("\n");
+}
+
+if (process.argv.includes("--hook")) {
+  // フックでは止めずに知らせる。誤検出で作業を止めないため、結果はClaudeへの追加の文脈として渡す
+  let input = "";
+  for await (const chunk of process.stdin) input += chunk;
+  let file;
+  try { file = JSON.parse(input)?.tool_input?.file_path; } catch { process.exit(0); }
+  if (!file || !EXTS.has(extname(file)) || !existsSync(file) || file.includes("/node_modules/")) process.exit(0);
+  const found = lintSource(readFileSync(file, "utf8"));
+  if (found.length === 0) process.exit(0);
+  const text = `hidpi-rendering: DPRの扱いで確かめる場所が${found.length}件あります。意図どおりなら行かその前の行に「hidpi-ok: 理由」と書くと出なくなります。\n${format(file, found)}`;
+  console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: text } }));
+  process.exit(0);
+}
+
+const targets = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+if (targets.length === 0) {
+  console.error("使い方: hidpi-lint.mjs <ファイルかフォルダ>... | --hook");
+  process.exit(2);
+}
+const files = [];
+for (const t of targets) walk(t, files);
+let total = 0;
+for (const file of files) {
+  const found = lintSource(readFileSync(file, "utf8"));
+  if (found.length) { console.log(format(file, found)); total += found.length; }
+}
+console.log(`hidpi-lint: ${files.length}ファイルを見て、確かめる場所が${total}件`);
+process.exit(total > 0 ? 1 : 0);
+```
+:::
+
+フックには、ファイルを書いた直後に動くPostToolUseを使い、`~/.claude/settings.json`に登録します。見つかったときも作業は止めず、エージェントに知らせるだけにしています。誤検出で作業が止まると、検査そのものが外されてしまうためです。
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "node \"$HOME/.claude/skills/hidpi-rendering/scripts/hidpi-lint.mjs\" --hook", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
+```

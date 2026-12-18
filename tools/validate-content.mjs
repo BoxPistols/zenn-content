@@ -117,7 +117,7 @@ function validateFrontmatter(file, fm, { isBook = false } = {}) {
 }
 
 // --- リポジトリ固有の規約 ---
-function validateBody(file, text) {
+function validateBody(file, text, { checkVisuals = false } = {}) {
   const lines = text.split("\n");
 
   const fenceCount = lines.filter((l) => l.startsWith("```")).length;
@@ -147,6 +147,52 @@ function validateBody(file, text) {
   for (const l of prose) {
     if (/^:::(details|message)\S/.test(l)) err(file, `:::の記法の後ろに空白がありません: ${l.slice(0, 40)}`);
   }
+
+  if (checkVisuals || ALL_VISUALS) for (const run of findTextOnlyRuns(lines)) {
+    const range = run.from === run.to ? `「${run.from}」` : `「${run.from}」から「${run.to}」まで`;
+    warn(file, `${range}、図・表の無い本文が${run.chars}字続いています (目安 ${TEXT_ONLY_LIMIT}字)`);
+  }
+}
+
+// 文章だけで説明が続くと、仕組みや画面の話が読み手に伝わりにくい。書いている途中で気づけるよう、
+// 画像・Mermaid・表の無いまま本文が続く区間を警告する。図の要らない節もあるのでエラーにはしない
+// 対象は書いている途中の下書きだけ。公開済みも見るときは --all-visuals を付ける
+const TEXT_ONLY_LIMIT = 1500;
+const ALL_VISUALS = process.argv.includes("--all-visuals");
+
+function findTextOnlyRuns(lines) {
+  const runs = [];
+  let heading = "冒頭";
+  let run = { from: heading, to: heading, chars: 0 };
+  const close = () => {
+    if (run.chars >= TEXT_ONLY_LIMIT) runs.push(run);
+    run = { from: heading, to: heading, chars: 0 };
+  };
+  let fence = null;
+  let inFrontmatter = lines[0] === "---";
+  for (let i = inFrontmatter ? 1 : 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (inFrontmatter) { if (l === "---") inFrontmatter = false; continue; }
+    if (fence) { if (l.startsWith("```")) fence = null; continue; }
+    if (l.startsWith("```")) {
+      fence = l;
+      // コードは本文の字数に数えない。Mermaidだけは図として扱う
+      if (/^```mermaid/.test(l)) close();
+      continue;
+    }
+    const h = l.match(/^#{1,6}\s+(.+)$/);
+    if (h) {
+      heading = h[1].trim();
+      if (run.chars === 0) run.from = heading;
+      run.to = heading;
+      continue;
+    }
+    if (/^\s*!\[/.test(l) || /^\s*\|/.test(l)) { close(); continue; }
+    if (/^\s*<!--/.test(l) || /^:::/.test(l)) continue;
+    run.chars += l.replace(/\s+/g, "").length;
+  }
+  close();
+  return runs;
 }
 
 // --- 記事 ---
@@ -160,8 +206,9 @@ for (const f of readdirSync(ARTICLES_DIR)) {
     err(file, `slug の値（${slug}）が不正です。a-z0-9 とハイフン・アンダースコアの12〜50字にしてください`);
   }
   const text = readFileSync(file, "utf8");
-  validateFrontmatter(file, parseFrontmatter(text));
-  validateBody(file, text);
+  const fm = parseFrontmatter(text);
+  validateFrontmatter(file, fm);
+  validateBody(file, text, { checkVisuals: fm?.published === false });
 }
 
 // config.yaml の chapters (文字列の配列) だけを読む。無ければ null
@@ -191,10 +238,13 @@ if (existsSync(BOOKS_DIR)) {
     if (!SLUG_RE.test(b)) err(dir, `本の slug（${b}）が不正です`);
 
     const cfgPath = join(dir, "config.yaml");
+    let bookDraft = false;
     if (!existsSync(cfgPath)) {
       err(dir, "config.yaml がありません");
     } else {
-      validateFrontmatter(cfgPath, parseFrontmatter("---\n" + readFileSync(cfgPath, "utf8") + "\n---"), { isBook: true });
+      const cfg = parseFrontmatter("---\n" + readFileSync(cfgPath, "utf8") + "\n---");
+      validateFrontmatter(cfgPath, cfg, { isBook: true });
+      bookDraft = cfg?.published === false;
     }
 
     // 表紙 (cover.png / cover.jpg、1MB 以内、縦横比 1:1.4 推奨) が無いと Zenn の連携で invalid になる
@@ -225,7 +275,7 @@ if (existsSync(BOOKS_DIR)) {
       } else if (!NUMBERED_CHAPTER_RE.test(slug)) {
         err(file, "config.yaml の chapters に列挙するか、ファイル名を「チャプター番号.スラッグ.md」にしてください");
       }
-      validateBody(file, readFileSync(file, "utf8"));
+      validateBody(file, readFileSync(file, "utf8"), { checkVisuals: bookDraft });
     }
   }
 }
