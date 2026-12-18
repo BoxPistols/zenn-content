@@ -29,6 +29,7 @@ mui-migrateは、`sx`で書かれた見た目のうち、場所が合ってい�
 | `.map()`で件数ぶん並ぶ要素 | `styled`で名前を付けた部品 | タスク一覧の各行 | [ループの中のsxは、名前の付いたstyledの部品にする](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/loop-sx-to-styled) |
 | 行のデータで見た目が変わる | 状態はpropsとvariants、連続した値はCSS変数 | 進み具合で色が変わるChip、割合で幅が変わるバー | [ループの変数で変わる見た目は、propsかCSS変数で渡す](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/dynamic-sx-in-loop) |
 | 複数の画面で同じ見た目 | テーマの`styleOverrides`か`variants` | どの画面でも同じ角の丸さのChip | [何度も出てくる見た目は、テーマのvariantsにまとめる](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/theme-variants) |
+| テーマや部品の指定に勝ちたい | テーマの`styleOverrides`か`variants`を直す。`!important`とクラスの重ね書きは使わない | テーマが決めたChipの角の丸みを、一部の画面で変える | [テーマを強さで打ち消さず、テーマの側を直す](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/theme-override) |
 | 文字の大きさ | Typographyの`variant`属性 | 見出しの大きさ | [文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/typography-variant) |
 | 色・余白の値 | テーマの値（色の名前、間隔の数） | `'#333'`ではなく`'text.primary'` | [直書きの色](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/raw-color-token)、[余白](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/raw-length-spacing) |
 | ダークのときだけ変える | `theme.applyStyles('dark', ...)` | ダークで背景を暗くする | [ダークの見た目はtheme.applyStylesで書く](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/palette-mode-apply-styles) |
