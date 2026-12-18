@@ -3,7 +3,7 @@ title: "Retina・4K・Windowsの150%：液晶の画素からWebGLの地図まで
 emoji: "🖥️"
 type: "tech"
 topics: ["css", "canvas", "webgl", "frontend", "map"]
-published: false
+published: true
 ---
 「Retinaだときれいなのに、普通のモニターだとぼやける」「Windowsのノートで見ると文字がにじむ」「外付けのモニターに移したら地図の文字が荒くなった」という報告を受けたことがあると思います。原因の多くは、画面の解像度とブラウザの描画の対応を取り違えていることにあります。
 
