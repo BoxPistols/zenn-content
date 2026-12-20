@@ -515,13 +515,13 @@ ChromeとEdgeは、すべての項目で画素の単位まで同じ結果でし�
 
 文字と線は、撮った画面をそのまま拡大して比べました。
 
-![拡大縮小125%のWindowsで、HTMLの文字・不透明なcanvasの文字・透明なcanvasの文字を撮って12倍に拡大した図。上の2つは縁に色の付いた画素が出て、透明なcanvasは灰色だけになる](/images/display-resolution-dpr-webgl-map/win-text.png)
+![拡大縮小125%のWindowsで、HTMLの文字・不透明なcanvasの文字・透明なcanvasの文字を撮って12倍に拡大した図。色の付いた画素は、HTMLの文字と不透明なcanvasの文字で1344、透明なcanvasの文字で0](/images/display-resolution-dpr-webgl-map/win-text.png)
 
 ![DPR 1.25と1.5で、幅1 CSSピクセルの横線をそのまま描いた場合と画素の境目にそろえた場合を、撮った画面の画素ごとに拡大した図](/images/display-resolution-dpr-webgl-map/win-line.png)
 
 ズームでのDPRの変化も確かめました。
 
-![拡大縮小125%のWindowsで、ズーム90%・100%・110%・125%と2本指の拡大2倍のときのDPRを棒で比べた図。ズームではDPRが変わってmatchMediaのchangeが届き、2本指の拡大ではDPRが1.25のままでイベントも無い](/images/display-resolution-dpr-webgl-map/win-zoom.png)
+![拡大縮小125%のWindowsで、ズーム90%・100%・110%・125%と2本指の拡大2倍のときのDPRを棒で比べた図。DPRはズーム90%で1.125、100%で1.25、110%で1.375、125%で1.5625になり、そのたびにmatchMediaのchangeが届く。2本指の拡大2倍ではDPRが1.25のままでイベントも無い](/images/display-resolution-dpr-webgl-map/win-zoom.png)
 
 ズームを変えるたびに、`matchMedia`の`change`と`resize`が届きました。描画先を作り直さないと、canvasの`width`は最初の値のままで、実際の比は1.25から動きません。2本指の拡大は、CDPの`Emulation.setPageScaleFactor`で代わりに確かめています。
 
@@ -529,7 +529,7 @@ ChromeとEdgeは、すべての項目で画素の単位まで同じ結果でし�
 
 - 描画先の上限は`MAX_TEXTURE_SIZE`では分からない。この環境では16384と返るのに、描画先は8192で止まった。描画先の大きさは、作った後に`gl.drawingBufferWidth`で確かめる
 
-![WebGL 2の描画先を8192・16384・20000・32767の正方形で要求したとき、実際の大きさを同じ縮尺で並べた図。16384と20000は8192に縮められ、32767は作れない](/images/display-resolution-dpr-webgl-map/win-buffer.png)
+  ![WebGL 2の描画先を8192・16384・20000・32767の正方形で要求したとき、実際の大きさを同じ縮尺で並べた図。16384と20000は8192に縮められ、32767は作れない](/images/display-resolution-dpr-webgl-map/win-buffer.png)
 
 - `--force-device-scale-factor`で起動すると、`screen.width`がずれる。1.5を指定すると、2560を1.5で2回割った1138になった。この起動のしかたで確かめるときは、`screen`の値を使わない
 
