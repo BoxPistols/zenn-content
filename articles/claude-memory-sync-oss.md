@@ -1,5 +1,5 @@
 ---
-title: "Claude Codeに永続記憶を持たせるOSS「claude-memory-sync」を作った — 設計と、踏んだ問題"
+title: "Claude Codeに永続記憶を持たせるOSS「claude-memory-sync」を作った — 設計と、起きた問題"
 emoji: "🧠"
 type: "tech"
 topics: ["claudecode", "ai", "shellscript", "git", "oss"]
@@ -208,7 +208,7 @@ cat >> ~/.claude/CLAUDE.md  # 途中で死ぬとファイルが半端な状態
 
 ### 公式以外のリポジトリはデフォルト拒否
 
-`install.sh` に `CLAUDE_MEMORY_SYNC_REPO` 環境変数でカスタムリポジトリを指定した場合、デフォルトでは**インストールを拒否**します。hookは毎セッション自動実行されるため、「素性不明のリポジトリから取ったskillが毎回シェルを叩く」状態を避けるためです。fork / private mirrorが必要な場合は `CLAUDE_MEMORY_ALLOW_CUSTOM_REPO=1` でopt-inできます。
+`install.sh` に `CLAUDE_MEMORY_SYNC_REPO` 環境変数でカスタムリポジトリを指定した場合、デフォルトでは**インストールを拒否**します。hookは毎セッション自動実行されるため、「素性不明のリポジトリから取ったskillが毎回シェルのコマンドを実行する」状態を避けるためです。fork / private mirrorが必要な場合は `CLAUDE_MEMORY_ALLOW_CUSTOM_REPO=1` でopt-inできます。
 
 正当なopt-inユースケースとしては:
 
