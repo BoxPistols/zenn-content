@@ -1,5 +1,6 @@
 ---
 title: "DESIGN.mdの現在地：トークンは思った以上に効く。ただし丸投げはできない"
+emoji: "📐"
 type: "tech"
 topics: ["ai", "designsystem", "frontend", "llm"]
 published: false
