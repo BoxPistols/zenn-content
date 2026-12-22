@@ -18,7 +18,7 @@ published: true
 
 人生の多くの時間を、トークンの残量確認に使っていました。名前は「腹八分」から取っています。
 
-メニューバーにも出せます。いちばん幅を取らない「週枠のメーター」では、アイコンの斜めの切れ目が週枠の使用率に合わせて動き、使った側に黄や赤の色が付きます。
+メニューバーにも出せます。表示は、アイコンのみ、週枠のメーター、使用率、状態の全文から選べます。使用率の分かる表示の中でいちばん幅を取らない「週枠のメーター」では、アイコンの斜めの切れ目が週枠の使用率に合わせて動き、使った側に黄や赤の色が付きます。
 
 ![メニューバーの表示。上4つが週枠のメーター、下が状態の全文](https://raw.githubusercontent.com/BoxPistols/hachibu/main/docs/images/menubar.png)
 
@@ -26,7 +26,7 @@ published: true
 
 [リリース](https://github.com/BoxPistols/hachibu/releases/latest)から`Hachibu-macos.zip`を落として、`Hachibu.app`をアプリケーションフォルダへ移します。Developer IDでの署名と公証はまだ受けていないので、初回は「“Hachibu.app”は開いていません」と止められます。「完了」を押してから、「システム設定」＞「プライバシーとセキュリティ」＞「セキュリティ」で「このまま開く」を押してください。画像付きの手順はREADMEにあります。
 
-使用率を出すには、statusLineの設定も要ります。`statusline.sh`を`~/.claude/settings.json`のstatusLineから呼ぶと、Claude Codeが渡すJSONがアプリに届きます。既存のstatusLineを使っている場合は、そのコマンドを引数に渡せば併用できます。
+使用率の出し方は2つあります。1つは初回の起動時に使用率APIを有効にする方法で、ほかの設定は要りません。ただし規約上の注意があるので、「使用率をどこから取るか」を読んでから決めてください。もう1つはstatusLineを設定する方法です。`statusline.sh`を`~/.claude/settings.json`のstatusLineから呼ぶと、Claude Codeが渡すJSONがアプリに届きます。既存のstatusLineを使っている場合は、そのコマンドを引数に渡せば併用できます。
 
 ## 作った経緯
 
@@ -163,8 +163,9 @@ Developer IDでの署名と公証はまだ受けていません。ダウンロ�
 ## 今後
 
 - Developer IDでの署名と公証
-- macOS 13への対応（ビルドは通りますが、実機では確かめていません）
-- WindowsとWSL2（検討の段階です）
+- Homebrew caskとMac App Storeでの配布
+
+macOS 13とWindowsには、公開後に対応しました。Windows 10と11では[Hachibu for Windows](https://github.com/BoxPistols/hachibu/blob/main/windows/README.md)を使います。WSLの中のClaude Codeでも動きます。
 
 issueとプルリクエストを歓迎します。Claude Codeの周辺ツールを作っている方は、使用率のエンドポイントを使う前に、規約の「Authentication and credential use」の節を読むことをおすすめします。
 

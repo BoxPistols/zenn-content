@@ -134,7 +134,13 @@ Next.js dev server (:4191)
 
 ### フレームワークごとの注意点
 
-Next.jsは`PORT`環境変数をデフォルトで読むのでそのまま動きますが、**Viteは`PORT`を読みません**。PortlessがセットしたポートとViteが実際に使うポートがずれて、プロキシが正しく転送できなくなります。
+Next.jsは`PORT`環境変数をデフォルトで読むのでそのまま動きますが、**Viteは`PORT`を読みません**。そのため現在のPortlessは、Viteを起動するコマンドだと分かると、`--port`と`--strictPort`、`--host`を自動で付けます（0.19.0で確認）。次のように起動する場合、追加の設定は要りません。
+
+```bash
+portless my-app vite
+```
+
+`sh -c`や`nr`、独自のスクリプトを経由してPortlessがViteの起動だと判別できない場合は、フラグが付きません。PortlessがセットしたポートとViteが実際に使うポートがずれて、プロキシが正しく転送できなくなります。
 
 ```
 # Portlessが PORT=4247 をセットして起動
@@ -147,7 +153,7 @@ Vite     → localhost:5175 で実際に起動している
 
 #### 個人利用(git差分なし): CLIで`--port`を渡す
 
-`vite.config.ts`を変更せず、シェル経由で`PORT`環境変数を`--port`に渡します。
+フラグが自動で付かない構成では、`vite.config.ts`を変更せず、シェル経由で`PORT`環境変数を`--port`に渡します。
 
 ```bash
 portless my-app sh -c 'vite --port $PORT'
@@ -158,7 +164,7 @@ portless my-app sh -c 'nr dev -- --port $PORT'
 
 #### チーム利用: `vite.config.ts`に設定を入れる
 
-チーム全員でPortlessを使う場合は、`vite.config.ts`に設定を入れるのが確実です。
+起動の方法が人によって違うチームでPortlessを使う場合は、`vite.config.ts`に設定を入れるのが確実です。
 
 ```ts
 export default defineConfig({
@@ -173,7 +179,7 @@ export default defineConfig({
 | フレームワーク | `PORT`環境変数 | 追加設定 |
 |---------------|---------------|---------|
 | Next.js | 対応済み | 不要 |
-| Vite | 非対応 | CLI`--port`渡しまたは`vite.config.ts`で設定 |
+| Vite | 非対応 | 直接起動なら不要。判別できない経由ではCLI`--port`渡しまたは`vite.config.ts`で設定 |
 | Create React App | 対応済み | 不要 |
 
 #### Turborepoやカスタムスクリプト経由の場合

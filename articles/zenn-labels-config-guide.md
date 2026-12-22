@@ -351,7 +351,7 @@ labels-export() {
 
   local output="${1:-labels-exported.json}"
   echo "エクスポート元: $repo"
-  labels-config export --owner "$owner" --repo "$repo_name" --output "$output"
+  labels-config export --owner "$owner" --repo "$repo_name" --file "$output"
   echo "保存先: $output"
 }
 ```
@@ -515,13 +515,17 @@ labels-export my-labels.json       # カスタムファイル名で出力
 REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 OWNER=$(echo $REPO | cut -d'/' -f1)
 REPO_NAME=$(echo $REPO | cut -d'/' -f2)
-labels-config export --owner $OWNER --repo $REPO_NAME --output exported-labels.json
+labels-config export --owner $OWNER --repo $REPO_NAME --file exported-labels.json
 
 # 手動指定
-labels-config export --owner myorg --repo myrepo --output exported-labels.json
+labels-config export --owner myorg --repo myrepo --file exported-labels.json
 ```
 
 他のリポジトリにラベルをコピーしたいときに便利です。
+
+:::message alert
+出力先は`--file`で指定します。この記事では以前`--output`と書いていましたが、このオプションは無く、付けてもエラーになりません。`--file`が無いと既定の`labels.json`に書き出すため、同じフォルダにある`labels.json`が上書きされます（0.3.1で確認）。以前の`labels-export`関数を`~/.zshrc`などに追記した方は、`--output`を`--file`に直してください。
+:::
 
 # 設定ファイルのフォーマット
 
@@ -626,7 +630,7 @@ labels-sync              # 実行
 
 ```bash
 # 1. 既存リポジトリからエクスポート
-labels-config export --owner myorg --repo main-project --output labels.json
+labels-config export --owner myorg --repo main-project --file labels.json
 
 # 2. 別リポジトリに同期
 labels-config sync --owner myorg --repo sub-project --file labels.json

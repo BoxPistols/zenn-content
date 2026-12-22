@@ -48,53 +48,70 @@ python3 --version   # 3.x が表示されればOK
 ## インストール
 
 ```bash
-npm install -g uipro-cli
+npm install -g ui-ux-pro-max-cli
 cd /path/to/your/project
 uipro init --ai claude   # 使う環境を指定(指定名は下表)
 uipro init --ai all      # 対応する全環境に一括インストール
 ```
 
 ```bash
-uipro versions              # 利用可能なバージョン一覧
-uipro update                # 最新バージョンにアップデート
-uipro init --version v1.0.0 # 特定バージョンをインストール
+uipro versions                          # 利用可能なバージョン一覧
+uipro update                            # CLIを最新バージョンに更新
+uipro init --ai claude --force          # 更新後のCLIでスキルファイルを作り直す
+npm install -g ui-ux-pro-max-cli@2.15.0 # 特定バージョンのCLIを入れる
 ```
+
+:::message
+以前のパッケージ名`uipro-cli`は更新が止まっています。入れている場合は`npm uninstall -g uipro-cli`で外してから、`ui-ux-pro-max-cli`を入れてください。コマンド名は`uipro`のままです。
+:::
 
 ### 対応環境とインストール先
 
-`--ai` の指定名とインストール先の対応です。手動で入れる場合も、GitHubリポジトリからこのインストール先へ配置します。
+`--ai`の指定名とインストール先の対応です（2.15.0で確認）。ファイルはCLIが環境ごとに生成するので、リポジトリから手で写さず、CLIで入れてください。
 
 | 環境 | `--ai` 指定 | インストール先 |
 |---|---|---|
 | Claude Code | `claude` | `.claude/skills/ui-ux-pro-max/` |
 | Cursor | `cursor` | `.cursor/skills/ui-ux-pro-max/` |
 | Windsurf | `windsurf` | `.windsurf/skills/ui-ux-pro-max/` |
-| Antigravity | `antigravity` | `.agent/skills/ui-ux-pro-max/` |
-| GitHub Copilot | `copilot` | `.github/prompts/ui-ux-pro-max/` |
+| Antigravity | `antigravity` | `.agents/skills/ui-ux-pro-max/` |
+| GitHub Copilot | `copilot` | `.github/prompts/ui-ux-pro-max/`と`.github/prompts/ui-ux-pro-max.prompt.md` |
 | Kiro | `kiro` | `.kiro/steering/ui-ux-pro-max/` |
 | CodeBuddy | `codebuddy` | `.codebuddy/skills/ui-ux-pro-max/` |
-| Codex | `codex` | `.codex/skills/ui-ux-pro-max/` |
+| Codex | `codex` | `.agents/skills/ui-ux-pro-max/` |
 | Continue | `continue` | `.continue/skills/ui-ux-pro-max/` |
 | Gemini | `gemini` | `.gemini/skills/ui-ux-pro-max/` |
 | OpenCode | `opencode` | `.opencode/skills/ui-ux-pro-max/` |
 | Qoder | `qoder` | `.qoder/skills/ui-ux-pro-max/` |
-| Roo Code | `roo` | `.roo/skills/ui-ux-pro-max/` |
+| Roo Code | `roocode` | `.roo/skills/ui-ux-pro-max/` |
 | Trae | `trae` | `.trae/skills/ui-ux-pro-max/` |
+| Droid | `droid` | `.factory/skills/ui-ux-pro-max/` |
+| KiloCode | `kilocode` | `.kilocode/skills/ui-ux-pro-max/` |
+| Warp | `warp` | `.warp/skills/ui-ux-pro-max/` |
+| Augment | `augment` | `.augment/skills/ui-ux-pro-max/` |
+| CodeWhale | `codewhale` | `.codewhale/skills/ui-ux-pro-max/` |
+| 共通の置き場所 | `universal` | `.agents/skills/ui-ux-pro-max/` |
 
 ### .gitignoreの設定
 
-スキルファイルはCLIで生成されるため、リポジトリにはコミットせず、各開発者がローカルで `uipro init` を実行する運用が推奨です。上表のインストール先を `.gitignore` に入れます。Claude Codeだけで使う場合は次の2行で足ります。
+スキルファイルはCLIで生成されるため、リポジトリにはコミットせず、各開発者がローカルで `uipro init` を実行する運用が推奨です。2.15.0の`uipro init`は、`ui-ux-pro-max/`と同じ階層に、関連するスキルのフォルダを6つ作ります。それも含めて`.gitignore`に入れます。Claude Codeだけで使う場合は次のとおりです。
 
 ```gitignore
 # UI/UX PRO MAX
+.claude/skills/banner-design/
+.claude/skills/brand/
+.claude/skills/design/
+.claude/skills/design-system/
+.claude/skills/slides/
+.claude/skills/ui-styling/
 .claude/skills/ui-ux-pro-max/
 .claude/settings.local.json
 ```
 
-`--ai all` で入れる場合は上表の全インストール先を同様に列挙します。順序に注意してください。`.gitignore` への追記を `uipro init` より先に済ませないと、`git add` で誤ってステージされる場合があります。
+`--ai all`で入れる場合は、上表の全インストール先について同様に列挙します。順序に注意してください。`.gitignore` への追記を `uipro init` より先に済ませないと、`git add` で誤ってステージされる場合があります。
 
 :::message
-`.github/` や `.claude/` など他の用途と共有するディレクトリは、ディレクトリ全体ではなく `ui-ux-pro-max/` ディレクトリ単位で指定してください。`.github/` 全体をignoreするとGitHub ActionsやIssueテンプレートに影響します。
+`.github/` や `.claude/` など他の用途と共有するディレクトリは、ディレクトリ全体ではなく、`ui-ux-pro-max/`などスキルのディレクトリ単位で指定してください。`.github/` 全体をignoreするとGitHub ActionsやIssueテンプレートに影響します。
 :::
 
 :::details git addを先にしてしまった場合の解除
@@ -103,20 +120,21 @@ uipro init --version v1.0.0 # 特定バージョンをインストール
 ```bash
 # ステージ済みの ui-ux-pro-max ファイルを追跡対象から除外(ファイル自体は削除されない)
 git rm --cached -r .github/prompts/ui-ux-pro-max/ 2>/dev/null
+git rm --cached .github/prompts/ui-ux-pro-max.prompt.md 2>/dev/null
 git rm --cached -r .claude/skills/ui-ux-pro-max/ 2>/dev/null
-# 他にステージされたツールがあれば同様に実行
+# 同時に作られたスキルや、他のツールのフォルダがあれば同様に実行
 ```
 :::
 
 ## 使い方
 
-Claude CodeではUI/UX作業を依頼すると自動的にスキルが起動します。
+Claude Code、Cursor、Windsurf、Antigravity、Codexなど多くの環境では、UI/UX作業を依頼すると自動的にスキルが起動します。
 
 ```
 SaaS製品用のランディングページを構築して
 ```
 
-その他の環境(Cursor、Windsurf、Antigravity、Kiro、GitHub Copilotなど)では、スラッシュコマンドに依頼を続けます。コマンド名はどの環境でも同じです。
+Kiro、GitHub Copilot、Roo Code、KiloCodeでは、スラッシュコマンドに依頼を続けます。コマンド名はどの環境でも同じです。Traeは、先にSOLOモードへ切り替えると自動で起動します。
 
 ```
 /ui-ux-pro-max SaaS製品用のランディングページを構築して
@@ -130,12 +148,13 @@ SaaS製品用のランディングページを構築して
 Eコマース用のモバイルアプリUIを作成して
 ```
 
-内部の動きは4段階です。
+内部の動きは5段階です。
 
 1. リクエスト - UI/UXタスクを依頼(build、design、create、implement、review、fix、improve)
 2. スキル起動 - AIがデザインデータベースから関連するスタイル、カラー、タイポグラフィ、ガイドラインを検索
 3. 推奨 - 製品タイプと要件に基づいてデザインシステムを選定
 4. コード生成 - 選ばれたカラー、フォント、スペーシング、ガイドラインでUIを実装
+5. 納品前の確認 - よくあるUI/UXのアンチパターンに当たらないかを確認
 
 スタックはプロンプトで指定します。指定がなければHTML + Tailwindが使われます。
 
@@ -176,8 +195,8 @@ CLIのインストールに失敗する場合の再インストール手順で�
 
 ```bash
 npm cache clean --force
-npm uninstall -g uipro-cli
-npm install -g uipro-cli
+npm uninstall -g uipro-cli ui-ux-pro-max-cli
+npm install -g ui-ux-pro-max-cli
 ```
 
 スキルが起動しない場合は次の3点を確認してください。
@@ -188,4 +207,4 @@ npm install -g uipro-cli
 
 ## まとめ
 
-UI/UX PRO MAXは、スタイル79・パレット192・UXガイドライン119件のデザインデータベースをAIの検索対象にするスキルです。導入は `uipro init` の1コマンドで、14のAI環境で同じデータベースが使えます。デザインの引き出しを増やしたいときと、生成UIの品質を揃えたいときに役立ちます。
+UI/UX PRO MAXは、スタイル79・パレット192・UXガイドライン119件（2026年8月時点）のデザインデータベースをAIの検索対象にするスキルです。導入は `uipro init` の1コマンドで、20種類の指定先で同じデータベースが使えます。デザインの引き出しを増やしたいときと、生成UIの品質を揃えたいときに役立ちます。

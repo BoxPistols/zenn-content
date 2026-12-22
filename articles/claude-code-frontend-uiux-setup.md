@@ -186,7 +186,7 @@ Claude Code内で `/statusline` を実行し、「コンテキスト使用率を
 ### インストール
 
 ```bash
-npm install -g uipro-cli
+npm install -g ui-ux-pro-max-cli
 cd /path/to/your/project
 uipro init --ai claude
 ```
@@ -213,7 +213,13 @@ uipro init --ai claude
 
 プロジェクトに置く場合は `.gitignore` に追加：
 ```gitignore
-# Claude Code のみ
+# Claude Code のみ (2.15.0が作る7つのフォルダ)
+.claude/skills/banner-design/
+.claude/skills/brand/
+.claude/skills/design/
+.claude/skills/design-system/
+.claude/skills/slides/
+.claude/skills/ui-styling/
 .claude/skills/ui-ux-pro-max/
 ```
 
