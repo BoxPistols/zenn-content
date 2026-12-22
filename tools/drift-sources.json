@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "claude-code-frontend-uiux-setup": {
+      "npm": ["@mui/mcp", "@playwright/mcp", "figma-developer-mcp", "chromatic", "ui-ux-pro-max-cli"],
+      "repos": ["nextlevelbuilder/ui-ux-pro-max-skill"]
+    },
+    "claude-code-mod-work-log": { "repos": ["BoxPistols/claude-work-log"] },
+    "claude-hook-audit-oss": { "repos": ["BoxPistols/claude-hook-audit"] },
+    "claude-memory-sync-oss": { "repos": ["BoxPistols/claude-memory-sync"] },
+    "claude-monthly-api-credits-pr-review": { "npm": ["@anthropic-ai/sdk", "@anthropic-ai/claude-agent-sdk"] },
+    "claude-peers-mcp-quickstart": { "repos": ["louislva/claude-peers-mcp"] },
+    "design-md-current-state": { "npm": ["@google/design.md"], "repos": ["google-labs-code/design.md"] },
+    "google-design-md-measured": {
+      "npm": ["@google/design.md"],
+      "repos": ["google-labs-code/design.md", "BoxPistols/design-md-docs"]
+    },
+    "hachibu-claude-code-usage-bar": { "repos": ["BoxPistols/hachibu"] },
+    "nanyo-prompt-app": { "repos": ["BoxPistols/nanyo-prompt-app", "nanyo-line/prompt"] },
+    "portless-local-dev-named-url": { "npm": ["portless"], "repos": ["vercel-labs/portless"] },
+    "ui-ux-pro-max-quickstart": { "npm": ["ui-ux-pro-max-cli"], "repos": ["nextlevelbuilder/ui-ux-pro-max-skill"] },
+    "ux-writing-dead-cliche": {
+      "npm": ["textlint-rule-ux-writing-dead-cliche"],
+      "repos": ["BoxPistols/ux-writing-dead-cliche"]
+    },
+    "volta-ai-cli-batch-update": { "npm": ["@github/copilot", "@google/gemini-cli", "@anthropic-ai/claude-code"] },
+    "zenn-labels-config-guide": { "npm": ["@asagiri-design/labels-config"], "repos": ["BoxPistols/labels-config"] }
+  },
+  "selfContained": [
+    "5ad7053daa6ffd",
+    "banner-ai-paused",
+    "display-resolution-dpr-webgl-map",
+    "fable-emu-opus-harness",
+    "git-multi-repo-update-script",
+    "github-star-lists-graphql",
+    "laravel-rust-hello-world-pitfalls",
+    "openai-browser-cors-401"
+  ]
+}
