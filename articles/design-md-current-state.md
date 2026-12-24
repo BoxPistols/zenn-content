@@ -3,7 +3,7 @@ title: "DESIGN.mdの現在地：トークンは思った以上に効く。ただ
 emoji: "📐"
 type: "tech"
 topics: ["ai", "designsystem", "frontend", "llm"]
-published: false
+published: true
 ---
 
 DESIGN.mdを置けば、AIがいい感じのHTMLとCSSを書いてくれる。そう期待して読み始めた方に向けて、先に結論と、DESIGN.mdのお手本を書きます。

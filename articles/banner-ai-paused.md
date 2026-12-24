@@ -3,7 +3,7 @@ title: "画像生成AIで広告バナーを直す方式を8つ試し、使える
 emoji: "🖼"
 type: "tech"
 topics: ["openai", "generativeai", "nextjs", "typescript", "design"]
-published: false
+published: true
 ---
 
 ## 何に困っている人向けか
