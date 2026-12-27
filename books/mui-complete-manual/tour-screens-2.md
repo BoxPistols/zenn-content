@@ -109,7 +109,7 @@ Menuは`anchorEl`の要素を基準に出ます。押されたボタンの要素
 
 ## タスクを消す前の確認と、消したあとの通知
 
-開閉の状態と消す対象のタスクを分けて持ち、閉じる動きの間も題の下の文が空にならないようにします。通知は一覧の側に置き、消した行と一緒にアンマウントされないようにします。一覧の部品の組み合わせは[一覧と表を作る](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-screens#%E4%B8%80%E8%A6%A7%E3%81%A8%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B)で扱います。
+開閉の状態と消す対象のタスクを分けて持ち、閉じる動きの間も題の下の文が空にならないようにします。通知は一覧の側に置き、消した行と一緒にアンマウントされないようにします。一覧の部品の組み合わせは[一覧と表を作る](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-screens-2#%E4%B8%80%E8%A6%A7%E3%81%A8%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B)で扱います。
 
 ```tsx
 import { useState } from 'react';

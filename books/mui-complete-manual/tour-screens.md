@@ -37,7 +37,7 @@ export function TaskHelpLink() {
 }
 ```
 
-TypeScriptで、自分の部品のpropsに`component`を含めたいときは、`TypographyProps<'a', { component: 'a' }>`のように、propsの型に型引数を渡します。型引数を渡さないと`component`がpropsに現れません。こう書くと、`<a>`の属性とTypographyのpropsの両方を受け取れます。テーマの型を広げる方法は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
+TypeScriptで、自分の部品のpropsに`component`を含めたいときは、`TypographyProps<'a', { component: 'a' }>`のように、propsの型に型引数を渡します。型引数を渡さないと`component`がpropsに現れません。こう書くと、`<a>`の属性とTypographyのpropsの両方を受け取れます。テーマの型を広げる方法は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
 
 `component`に渡せるのは、`ref`を受け取れる部品です。公式が挙げているのは、MUIの部品、クラスの部品、`div`や`button`のようなDOMの要素、`React.forwardRef`・`React.lazy`・`React.memo`で作った部品です。これ以外の関数の部品を渡すと、Reactが「Function components cannot be given refs」という警告を出します。
 

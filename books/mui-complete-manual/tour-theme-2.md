@@ -143,7 +143,7 @@ export const TaskRow = styled('li')(({ theme }) => ({
 }));
 ```
 
-TypeScriptで`theme.vars`を使うには型の宣言が要ります。書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。`ThemeProvider`の外でも描かれる部品では、`(theme.vars || theme).palette.primary.main`のように、`vars`が無いときの値を用意します。MUIの外のCSSファイルからは`var(--mui-palette-primary-main)`のように直接参照できます。
+TypeScriptで`theme.vars`を使うには型の宣言が要ります。書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。`ThemeProvider`の外でも描かれる部品では、`(theme.vars || theme).palette.primary.main`のように、`vars`が無いときの値を用意します。MUIの外のCSSファイルからは`var(--mui-palette-primary-main)`のように直接参照できます。
 
 半透明の色を作るために、`mainChannel`のような名前で、透明度を除いた色の数値だけを持つ値も書き出されます。使うときは`` `rgba(${theme.vars.palette.primary.mainChannel} / 0.12)` ``のように区切りを`/`にします。`,`で区切ると効きません。
 
@@ -532,7 +532,7 @@ export const theme = createTheme({ taskStatus: { overdue: red[700] } });
 
 ### theme.varsを型で使う
 
-`cssVariables: true`のテーマで`theme.vars`を使うには、次のimportを書きます。公式は、このimportを`tsconfig.json`に含まれるどのファイルに書いてもよいとしています。`colorSchemes`の`palette`に自分の値を足したときは、上の`Palette`と`PaletteOptions`を同じように広げます。`theme.vars`がどういう値かは[ダークモードとCSS変数のテーマ](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%80%E3%83%BC%E3%82%AF%E3%83%A2%E3%83%BC%E3%83%89%E3%81%A8css%E5%A4%89%E6%95%B0%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E)にあります。
+`cssVariables: true`のテーマで`theme.vars`を使うには、次のimportを書きます。公式は、このimportを`tsconfig.json`に含まれるどのファイルに書いてもよいとしています。`colorSchemes`の`palette`に自分の値を足したときは、上の`Palette`と`PaletteOptions`を同じように広げます。`theme.vars`がどういう値かは[ダークモードとCSS変数のテーマ](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%80%E3%83%BC%E3%82%AF%E3%83%A2%E3%83%BC%E3%83%89%E3%81%A8css%E5%A4%89%E6%95%B0%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E)にあります。
 
 ```tsx
 import type {} from '@mui/material/themeCssVarsAugmentation';

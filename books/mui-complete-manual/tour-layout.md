@@ -516,7 +516,7 @@ export const theme = createTheme({
 });
 ```
 
-決めた名前は、Gridの`size={{ mobile: 12, tablet: 6 }}`のように、ブレークポイントごとの値を書くすべての場所で使えます。TypeScriptでは、上の例のように`BreakpointOverrides`を広げないと、新しい名前が型のエラーになります。宣言の書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
+決めた名前は、Gridの`size={{ mobile: 12, tablet: 6 }}`のように、ブレークポイントごとの値を書くすべての場所で使えます。TypeScriptでは、上の例のように`BreakpointOverrides`を広げないと、新しい名前が型のエラーになります。宣言の書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
 
 ## つまずきやすい点
 

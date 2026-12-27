@@ -247,8 +247,8 @@ PopoverとModalは、画面に重ねて出す部品ですが、公式の分類�
 部品の使い方は、それぞれ次の章にあります。
 
 - 入力の部品: [フォームを作る](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-screens#%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%82%92%E4%BD%9C%E3%82%8B)
-- Dialog、Menu、Snackbarなど重ねて出す部品: [ダイアログ・メニュー・通知を出す](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-screens#%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AD%E3%82%B0%E3%83%BB%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%BB%E9%80%9A%E7%9F%A5%E3%82%92%E5%87%BA%E3%81%99)
-- ListとTable: [一覧と表を作る](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-screens#%E4%B8%80%E8%A6%A7%E3%81%A8%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B)
+- Dialog、Menu、Snackbarなど重ねて出す部品: [ダイアログ・メニュー・通知を出す](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-screens-2#%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AD%E3%82%B0%E3%83%BB%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%BB%E9%80%9A%E7%9F%A5%E3%82%92%E5%87%BA%E3%81%99)
+- ListとTable: [一覧と表を作る](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-screens-2#%E4%B8%80%E8%A6%A7%E3%81%A8%E8%A1%A8%E3%82%92%E4%BD%9C%E3%82%8B)
 - Box、Stack、Grid、Container: [Box・Stack・Grid・Containerで並べる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-layout#box%E3%83%BBstack%E3%83%BBgrid%E3%83%BBcontainer%E3%81%A7%E4%B8%A6%E3%81%B9%E3%82%8B)
 
 ## 重ねて出す部品の選び方

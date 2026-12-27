@@ -94,7 +94,7 @@ export default function PrimaryColor() {
 | `transitions` | 部品が動くときの時間などの値 |
 | `components` | 部品ごとの既定のpropsと見た目。[部品の既定値と見た目をテーマで決める](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E9%83%A8%E5%93%81%E3%81%AE%E6%97%A2%E5%AE%9A%E5%80%A4%E3%81%A8%E8%A6%8B%E3%81%9F%E7%9B%AE%E3%82%92%E3%83%86%E3%83%BC%E3%83%9E%E3%81%A7%E6%B1%BA%E3%82%81%E3%82%8B)で扱う |
 
-これ以外のキー（たとえば`status: { danger: ... }`）を足して、自分の値をテーマに持たせることもできます。ただし`vars`はCSS変数のために自動で作られる名前で、値を渡すとエラーになります。TypeScriptで新しいキーを使うには型の宣言が要ります。書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
+これ以外のキー（たとえば`status: { danger: ... }`）を足して、自分の値をテーマに持たせることもできます。ただし`vars`はCSS変数のために自動で作られる名前で、値を渡すとエラーになります。TypeScriptで新しいキーを使うには型の宣言が要ります。書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
 
 ## paletteの色を決める
 
@@ -274,7 +274,7 @@ export default function TaskHeader() {
 ```
 :::
 
-画面の幅で文字の大きさを変えたいときは、variantの中にメディアクエリを書くか、`responsiveFontSizes(theme)`を使います。新しいvariant（たとえば`poster`）を足したり、使わないvariantを`undefined`で外したりもできます。その場合の型の宣言は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。部品の側で文字の大きさを選ぶ書き方は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/typography-variant)を見てください。
+画面の幅で文字の大きさを変えたいときは、variantの中にメディアクエリを書くか、`responsiveFontSizes(theme)`を使います。新しいvariant（たとえば`poster`）を足したり、使わないvariantを`undefined`で外したりもできます。その場合の型の宣言は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。部品の側で文字の大きさを選ぶ書き方は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](https://zenn.dev/ait/books/mui-complete-manual-4/viewer/typography-variant)を見てください。
 
 ## spacingとshape
 
@@ -319,7 +319,7 @@ sxでは、`{ height: (theme) => theme.spacing(10) }`のように値の位置に
 
 ## ダークモード
 
-ライトとダークの両方の色を1つのテーマに持たせるには`colorSchemes`を使い、`cssVariables: true`にするとテーマの値がCSS変数として書き出されます。どちらも[ダークモードとCSS変数のテーマ](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%80%E3%83%BC%E3%82%AF%E3%83%A2%E3%83%BC%E3%83%89%E3%81%A8css%E5%A4%89%E6%95%B0%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E)で扱います。新しい色やキーを足したときの型の宣言は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
+ライトとダークの両方の色を1つのテーマに持たせるには`colorSchemes`を使い、`cssVariables: true`にするとテーマの値がCSS変数として書き出されます。どちらも[ダークモードとCSS変数のテーマ](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%80%E3%83%BC%E3%82%AF%E3%83%A2%E3%83%BC%E3%83%89%E3%81%A8css%E5%A4%89%E6%95%B0%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E)で扱います。新しい色やキーを足したときの型の宣言は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
 
 ## つまずきやすい点
 
@@ -652,7 +652,7 @@ export const TaskSummary = React.forwardRef<HTMLDivElement, TaskSummaryProps>(
 );
 ```
 
-テーマの側では、`components.MuiTaskSummary`に`defaultProps`（たとえば`variant: 'outlined'`）や`styleOverrides`（`root`、`count`）を書けます。TypeScriptでは、`ComponentNameToClassKey`・`ComponentsPropsList`・`Components`の3つに型を足す必要があります。書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
+テーマの側では、`components.MuiTaskSummary`に`defaultProps`（たとえば`variant: 'outlined'`）や`styleOverrides`（`root`、`count`）を書けます。TypeScriptでは、`ComponentNameToClassKey`・`ComponentsPropsList`・`Components`の3つに型を足す必要があります。書き方は[テーマの型を広げる](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%86%E3%83%BC%E3%83%9E%E3%81%AE%E5%9E%8B%E3%82%92%E5%BA%83%E3%81%92%E3%82%8B)にあります。
 
 ## 公式の4段階との対応
 

@@ -2,10 +2,6 @@
 title: "mui-migrateで直す"
 ---
 
-:::message
-道具mui-migrateのリポジトリは、この章を書いた時点（2026年12月）ではまだ公開していません。この章のコマンドの`<owner>`は、公開したときに実際の場所に書き換えます。それまでは、道具が何を検査してどう直すかを知るための資料として読んでください。
-:::
-
 ## 道具を入れる
 
 mui-migrateはnpmのレジストリには公開していません。GitHubのリポジトリとリリースから入れます。
@@ -28,7 +24,7 @@ npx github:BoxPistols/mui-migrate audit src
 続けて使うときは、リリースのファイルをプロジェクトに入れます。CLIとESLintのプラグインが一緒に入ります。
 
 ```bash
-npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.5.0/mui-migrate-0.5.0.tgz
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.6.0/mui-migrate-0.6.0.tgz
 ```
 
 CLIは、対象のプロジェクトに入っている`typescript`（5か6）でコードを読みます。入っていないときや対応していないときは、同梱の`typescript`を使います。

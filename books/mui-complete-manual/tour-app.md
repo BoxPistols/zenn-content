@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 ```
 
-`cssVariables: true`はCSS変数のテーマを使うときの指定です。ダークとライトの切り替えと、最初の表示でダークがちらつくのを防ぐ`InitColorSchemeScript`は、[ダークモードとCSS変数のテーマ](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme#%E3%83%80%E3%83%BC%E3%82%AF%E3%83%A2%E3%83%BC%E3%83%89%E3%81%A8css%E5%A4%89%E6%95%B0%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E)で扱います。App Routerでは、`InitColorSchemeScript`をこの`layout.tsx`の`<body>`の最初の子に置きます。
+`cssVariables: true`はCSS変数のテーマを使うときの指定です。ダークとライトの切り替えと、最初の表示でダークがちらつくのを防ぐ`InitColorSchemeScript`は、[ダークモードとCSS変数のテーマ](https://zenn.dev/ait/books/mui-complete-manual/viewer/tour-theme-2#%E3%83%80%E3%83%BC%E3%82%AF%E3%83%A2%E3%83%BC%E3%83%89%E3%81%A8css%E5%A4%89%E6%95%B0%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E)で扱います。App Routerでは、`InitColorSchemeScript`をこの`layout.tsx`の`<body>`の最初の子に置きます。
 
 `AppRouterCacheProvider`の`options`には、Emotionのキャッシュの設定を渡せます。たとえば`options={{ key: 'css' }}`でCSSのクラス名の接頭辞を変えられます（既定は`mui`）。
 
