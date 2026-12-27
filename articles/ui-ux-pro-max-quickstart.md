@@ -6,6 +6,10 @@ topics: ["uiux", "claude", "cursor", "ai", "frontend"]
 published: true
 ---
 
+:::message
+2026-12-28に訂正しました。`uipro update`を「CLIを最新バージョンに更新」と説明していましたが、更新されるのはスキルファイルだけです。CLI本体は`npm install -g ui-ux-pro-max-cli@latest`で更新します。
+:::
+
 ## はじめに
 
 本記事は、**nextlevelbuilder**氏が開発・公開している「**UI/UX PRO MAX**」スキルの紹介記事です。公式ドキュメントを日本語に翻訳し、内容を再構成してまとめたものです。
@@ -56,7 +60,8 @@ uipro init --ai all      # 対応する全環境に一括インストール
 
 ```bash
 uipro versions                          # 利用可能なバージョン一覧
-uipro update                            # CLIを最新バージョンに更新
+npm install -g ui-ux-pro-max-cli@latest # CLI本体を最新バージョンに更新
+uipro update                            # 入っているCLIの内容でスキルファイルを更新
 uipro init --ai claude --force          # 更新後のCLIでスキルファイルを作り直す
 npm install -g ui-ux-pro-max-cli@2.15.0 # 特定バージョンのCLIを入れる
 ```
