@@ -1,7 +1,7 @@
 name: zenn-retry
 
-# Zennは、投稿数の上限で止まった本を、上限が解けても自動では公開しない（次のpushで判定し直す）。
-# published: true の本のうち、Zennで開けないものがあるときだけ空のコミットをpushして、判定をやり直させる。
+# Zennは、投稿数の上限で止まった本や記事を、上限が解けても自動では公開しない（次のpushで判定し直す）。
+# published: true の本と記事のうち、Zennで開けないものがあるときだけ空のコミットをpushして、判定をやり直させる。
 # すべて開けるときは何もしない
 on:
   schedule:
@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: 開けない本を探す
+      - name: 開けない本と記事を探す
         id: check
         run: |
           today=$(TZ=Asia/Tokyo date +%F)
@@ -40,6 +40,14 @@ jobs:
             grep -qE '^published:[[:space:]]*true' "$config" || continue
             slug=$(basename "$(dirname "$config")")
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://zenn.dev/${ZENN_USER}/books/${slug}")
+            echo "${slug}: ${code}"
+            [[ "$code" == "200" ]] || missing="${missing} ${slug}"
+          done
+          for article in articles/*.md; do
+            # 本文のコード例に同じ行があっても拾わないよう、frontmatterだけを見る
+            awk '/^---/{n++; next} n==1' "$article" | grep -qE '^published:[[:space:]]*true' || continue
+            slug=$(basename "$article" .md)
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://zenn.dev/${ZENN_USER}/articles/${slug}")
             echo "${slug}: ${code}"
             [[ "$code" == "200" ]] || missing="${missing} ${slug}"
           done
