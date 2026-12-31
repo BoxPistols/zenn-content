@@ -3,7 +3,7 @@ title: "UI/UXを診断するAIツールを3週間開発し、公開せずに中�
 emoji: "🛑"
 type: "tech"
 topics: ["claudecode", "ai", "ux", "design", "llm"]
-published: true
+published: false
 ---
 
 ## 対象読者
