@@ -32,7 +32,7 @@ https://mui.com/material-ui/migration/upgrade-to-v7/
 - パッケージレイアウトの更新
   パッケージレイアウトが更新され、`package.json`の`exports`フィールドにより、有効なESM（ECMAScript Modules）とCommonJSの両方が明確にサポートされるようになりました。
   これにより、Viteやwebpackなどの人気バンドラーで発生していた問題が解決され、Node.js環境下でもESモジュールからMUIパッケージを正しく読み込むことが可能になります。
-  詳細はNode.jsのドキュメントhttps://nodejs.org/api/packages.htmlをご参照ください。
+  詳細は[Node.jsのドキュメント](https://nodejs.org/api/packages.html)をご参照ください。
 
 ### 2. 品質向上の改善
 
